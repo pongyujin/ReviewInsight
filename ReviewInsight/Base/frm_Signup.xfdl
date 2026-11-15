@@ -37,18 +37,10 @@
           <Column id="USER_PW" type="STRING" size="100"/>
         </ColumnInfo>
       </Dataset>
-      <Dataset id="ds_TakenId">
+      <Dataset id="ds_Check">
         <ColumnInfo>
-          <Column id="USER_ID" type="STRING" size="30"/>
+          <Column id="EXIST_YN" type="STRING" size="1"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="USER_ID">admin01</Col></Row>
-          <Row><Col id="USER_ID">demo01</Col></Row>
-          <Row><Col id="USER_ID">demo02</Col></Row>
-          <Row><Col id="USER_ID">demo03</Col></Row>
-          <Row><Col id="USER_ID">demo04</Col></Row>
-          <Row><Col id="USER_ID">demo05</Col></Row>
-        </Rows>
       </Dataset>
     </Objects>
     <Script type="xscript5.1"><![CDATA[
@@ -100,9 +92,17 @@ this.btn_CheckId_onclick = function(obj, e)
         this.fn_idMsg("아이디는 영문 · 숫자 4~20자로 만들어 주세요.", false);
         return;
     }
-    // [서버 연결 후 사용] this.transaction("checkId", "svcUrl::member/checkId.do", "", "", "userId=" + nexacro.wrapQuote(id), "fn_callback");
-    var taken = this.ds_TakenId.findRow("USER_ID", id) >= 0;
-    this.checkedId = taken ? "" : id;
+    // 서버(DB)에 같은 아이디가 있는지 확인 → ds_Check.EXIST_YN (Y / N)
+    this.reqId = id;
+    this.transaction("checkId", "svcUrl::member/checkId.do", "", "ds_Check=ds_Check",
+                     "userId=" + nexacro.wrapQuote(id), "fn_callback");
+};
+
+/* 중복 확인 결과 */
+this.fn_afterCheckId = function()
+{
+    var taken = this.ds_Check.getColumn(0, "EXIST_YN") == "Y";
+    this.checkedId = taken ? "" : this.reqId;
     this.fn_idMsg(taken ? "이미 쓰고 있는 아이디예요." : "쓸 수 있는 아이디예요.", !taken);
 };
 
@@ -131,16 +131,14 @@ this.btn_Join_onclick = function(obj, e)
     this.ds_JoinIn.setColumn(r, "USER_NM", nm);
     this.ds_JoinIn.setColumn(r, "USER_PW", pw);   // 서버에서 암호화해서 저장
 
-    // [서버 연결 후 사용]
-    // this.transaction("join", "svcUrl::member/join.do", "ds_JoinIn=ds_JoinIn", "", "", "fn_callback");
-    // return;
-    this.alert("가입했어요. 로그인해 주세요. (예시)");
-    this.fn_goForm("frm_Login");
+    // 서버에서 규칙을 한 번 더 검사하고, 비밀번호는 BCrypt 해시로 바꿔 저장한다
+    this.transaction("join", "svcUrl::member/join.do", "ds_JoinIn=ds_JoinIn", "", "", "fn_callback");
 };
 
 this.fn_callback = function(svcId, errorCode, errorMsg)
 {
     if (errorCode < 0) { this.alert(errorMsg || "요청 중 오류가 발생했어요."); return; }
+    if (svcId == "checkId") this.fn_afterCheckId();
     if (svcId == "join") { this.alert("가입했어요. 로그인해 주세요."); this.fn_goForm("frm_Login"); }
 };
 

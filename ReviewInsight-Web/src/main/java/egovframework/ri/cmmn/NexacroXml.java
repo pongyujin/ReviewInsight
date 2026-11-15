@@ -1,20 +1,13 @@
 package egovframework.ri.cmmn;
 
 import java.io.IOException;
-import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.xml.parsers.DocumentBuilderFactory;
-
-import org.w3c.dom.Document;
-import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
 
 /**
  * 넥사크로가 알아듣는 XML 형식으로 응답을 만든다 (X-API 라이브러리 없이 직접 작성).
@@ -96,33 +89,6 @@ public class NexacroXml {
 
         response.setContentType("text/xml; charset=UTF-8");
         response.getOutputStream().write(sb.toString().getBytes(StandardCharsets.UTF_8));
-    }
-
-    /**
-     * 넥사크로가 보낸 인자 읽기.
-     * transaction 의 인자("itemKey=...")는 주소(쿼리)가 아니라 요청 본문 XML 의 <Parameter> 로 온다.
-     * 주소에 붙여 보낸 경우도 있으니 둘 다 확인한다.
-     */
-    public static Map<String, String> readParams(HttpServletRequest request) {
-        Map<String, String> out = new LinkedHashMap<>();
-        request.getParameterMap().forEach((k, v) -> out.put(k, v.length > 0 ? v[0] : ""));
-        try (InputStream in = request.getInputStream()) {
-            byte[] body = in.readAllBytes();
-            if (body.length > 0 && new String(body, 0, Math.min(body.length, 200), StandardCharsets.UTF_8).contains("<")) {
-                DocumentBuilderFactory f = DocumentBuilderFactory.newInstance();
-                f.setNamespaceAware(true);                                                     // 넥사크로 XML 은 네임스페이스가 있음
-                f.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);   // XXE 방지
-                Document doc = f.newDocumentBuilder().parse(new java.io.ByteArrayInputStream(body));
-                NodeList list = doc.getElementsByTagNameNS("*", "Parameter");
-                for (int i = 0; i < list.getLength(); i++) {
-                    Element p = (Element) list.item(i);
-                    out.put(p.getAttribute("id"), p.getTextContent());
-                }
-            }
-        } catch (Exception ignore) {
-            // 본문이 없거나 XML 이 아니면 쿼리 값만 쓴다
-        }
-        return out;
     }
 
     /** XML 특수문자 바꾸기 + XML 에 넣을 수 없는 제어문자 제거 */

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- USERS 테이블. namespace = 인터페이스 전체 이름, id = 메서드 이름 -->
+<mapper namespace="egovframework.ri.member.service.impl.MemberMapper">
+
+    <!-- 로그인용: 해시까지 가져와서 서비스에서 비교 -->
+    <select id="selectMember" parameterType="string" resultType="egovframework.ri.member.service.MemberVO">
+        SELECT USER_ID, USER_PW, USER_NM, EMAIL, USER_ROLE, USE_YN
+          FROM USERS
+         WHERE USER_ID = #{userId}
+    </select>
+
+    <select id="countMember" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM USERS WHERE USER_ID = #{userId}
+    </select>
+
+    <insert id="insertMember" parameterType="egovframework.ri.member.service.MemberVO">
+        INSERT INTO USERS (USER_ID, USER_PW, USER_NM, EMAIL, USER_ROLE)
+        VALUES (#{userId}, #{userPw}, #{userNm}, #{email}, #{userRole})
+    </insert>
+
+    <update id="updateLastLogin" parameterType="string">
+        UPDATE USERS SET LAST_LOGIN_DT = NOW() WHERE USER_ID = #{userId}
+    </update>
+</mapper>

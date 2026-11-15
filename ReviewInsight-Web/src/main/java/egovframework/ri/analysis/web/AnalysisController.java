@@ -1,7 +1,6 @@
 package egovframework.ri.analysis.web;
 
 import java.util.List;
-import java.util.Map;
 
 import javax.annotation.Resource;
 import javax.servlet.http.HttpServletRequest;
@@ -11,6 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import egovframework.ri.analysis.service.AnalysisService;
+import egovframework.ri.cmmn.NexacroRequest;
 import egovframework.ri.cmmn.NexacroXml;
 
 /**
@@ -32,7 +32,7 @@ public class AnalysisController {
     public void selectScreen(HttpServletRequest request, HttpServletResponse response) throws Exception {
         NexacroXml out = new NexacroXml();
         try {
-            String productId = NexacroXml.readParams(request).getOrDefault("productId", "");
+            String productId = NexacroRequest.parse(request).param("productId");
             out.dataset("ds_Screen", List.of(analysisService.selectScreen(productId)));
             out.dataset("ds_Item", analysisService.selectItems(productId));
         } catch (Exception e) {
@@ -45,10 +45,10 @@ public class AnalysisController {
     public void selectEvidence(HttpServletRequest request, HttpServletResponse response) throws Exception {
         NexacroXml out = new NexacroXml();
         try {
-            Map<String, String> p = NexacroXml.readParams(request);
+            NexacroRequest req = NexacroRequest.parse(request);
             out.dataset("ds_Evid",
                     List.of("ITEM_KEY", "RATING", "REVIEWED_AT", "CONTENT", "QUOTE", "DECO"), List.of("RATING"),
-                    analysisService.selectEvidence(p.getOrDefault("productId", ""), p.get("itemKey")));
+                    analysisService.selectEvidence(req.param("productId"), req.param("itemKey")));
         } catch (Exception e) {
             out.error("원문 리뷰를 불러오지 못했어요: " + e.getMessage());
         }

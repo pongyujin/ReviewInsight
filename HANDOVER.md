@@ -1,4 +1,4 @@
-# Review Insight 진행 메모 (2026-11-16 새벽 기준)
+# Review Insight 진행 메모 (2026-11-16 02시 기준)
 
 새 대화를 시작할 때 이 파일을 먼저 보여 주면 이어서 작업할 수 있다.
 
@@ -35,13 +35,27 @@ tools/                Tomcat 9.0.124 (git 제외)
    - 결과는 analysis_minix.json 의 `screen` 칸에 저장, 다시 실행해도 Gemini 안 부름
 3. 넥사크로 결과 화면 frm_AnalysisResult: 한 줄 판단 + 3칸(고장 / 아쉬운 점 / 좋은 점) + 원문 팝업
 4. 서버 연결: `/analysis/selectScreen.do`, `/analysis/selectEvidence.do` (현재 JSON 파일 읽음) → 집에서 동작 확인
+5. DB 설계: `db/schema.sql` 8개 테이블 (USERS, PRODUCTS, REVIEWS, ANALYSIS_HISTORY, ANALYSIS_RESULTS, ANALYSIS_ITEMS(CON/PRO/FAIL), ANALYSIS_EVIDENCE, WATCHLIST) → 집 MariaDB 11.4에 생성 완료
+6. 로그인·회원가입 코드 작성 (**집에서 아직 실행 확인 전**)
+   - 서버: `member/` (Controller·Service·Mapper), MyBatis + MariaDB, 비밀번호 BCrypt
+   - URL: `/member/login.do`, `/member/checkId.do`, `/member/join.do`, `/member/logout.do`
+   - 넥사크로 frm_Login, frm_Signup 의 transaction 활성화
+   - DB 비밀번호는 `ReviewInsight-Web/src/main/resources/egovframework/db-local.properties` (`db.password=...`, git 제외)
 
 ## 다음 할 일
-1. 집 윈도우에 MariaDB 11.4 + DBeaver 설치 → `db/schema.sql` 실행 (진행 중)
-2. 로그인·회원가입 (USERS)
-3. 분석 결과를 JSON 대신 DB에서 조회 (AnalysisServiceImpl만 교체, MyBatis)
+1. 로그인·회원가입 실행 확인 (Pull → db-local.properties 만들기 → Maven Update Project → Tomcat Clean·Start → 가입·로그인)
+2. 분석 결과를 JSON 대신 DB에서 조회 (AnalysisServiceImpl만 교체, MyBatis)
+   - `db/seed.sql`(시연 계정) + analysis_minix.json → DB 불러오기 기능도 함께
+3. (2와 함께) 학교에서도 같은 DB를 만들 수 있게: schema → seed → 불러오기
 4. 새 상품 분석: 네이버 상품 URL → 수집 → AI 분석 → DB 저장
 5. 대시보드, 비교 목록, 내 계정, 관리자 2개 화면
+
+## 집 환경 메모 (Parallels Windows 11 ARM)
+- JDK 17 (Temurin x64), eGovFrameDev 4.3.1, Tomcat 9.0.124, MariaDB 11.4, DBeaver
+- MariaDB는 ARM 윈도우에서 SSL 인증서 생성 실패로 안 켜져서 `my.ini` [mysqld]에 `skip-ssl` 추가함
+- 윈도우 MariaDB는 테이블 이름을 소문자로 보여 줌 (대소문자 구분 안 함, SQL은 대문자로 써도 됨)
+- DB 데이터는 컴퓨터마다 따로라서, DB를 만드는 재료(SQL·불러오기)를 git에 둔다
+- 맥에서 school(exFAT)에 파일을 쓰면 `._*` 숨김 파일이 생김 → `dot_clean /Volumes/school` 또는 삭제
 
 ## 지켜야 할 것
 - API 키는 환경변수(GEMINI_API_KEY, APIFY_TOKEN)로만. 코드·제출 파일에 넣지 않음

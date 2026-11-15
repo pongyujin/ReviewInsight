@@ -114,16 +114,10 @@ this.btn_Login_onclick = function(obj, e)
     this.ds_LoginIn.setColumn(r, "USER_ID", id);
     this.ds_LoginIn.setColumn(r, "USER_PW", pw);
 
-    // [서버 연결 후 사용] 비밀번호 확인은 반드시 서버에서 (DB에는 암호화된 값만 저장)
-    // this.transaction("login", "svcUrl::member/login.do", "ds_LoginIn=ds_LoginIn",
-    //                  "ds_User=ds_User", "", "fn_callback");
-    // return;
-
-    // 시연용: 아이디만 맞으면 통과 (서버 연결 전 임시)
-    var row = this.ds_DemoUser.findRow("USER_ID", id);
-    this.ds_User.clearData();
-    if (row >= 0) this.ds_User.copyRow(this.ds_User.addRow(), this.ds_DemoUser, row);
-    this.fn_afterLogin();
+    // 비밀번호 확인은 서버에서 (DB에는 BCrypt 해시만 저장).
+    // 틀리면 서버가 빈 ds_User 를 돌려줘서 fn_afterLogin 에서 안내한다.
+    this.transaction("login", "svcUrl::member/login.do", "ds_LoginIn=ds_LoginIn",
+                     "ds_User=ds_User", "", "fn_callback");
 };
 
 this.fn_callback = function(svcId, errorCode, errorMsg)

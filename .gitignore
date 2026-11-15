@@ -27,3 +27,6 @@ ReviewInsight-Core/analysis_minix_*.json
 
 # 이클립스 실행 설정에 API 키가 들어갈 수 있으므로 제외
 *.launch
+
+# DB 비밀번호 (컴퓨터마다 따로 만들어 씀)
+**/db-local.properties
