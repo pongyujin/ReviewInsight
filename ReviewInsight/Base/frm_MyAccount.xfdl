@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frm_MyAccount" width="1228" height="700" titletext="내 계정" background="#FFFFFF" onload="frm_MyAccount_onload">
+    <Layouts>
+      <Layout width="1228" height="700">
+        <Static id="sta_Path1" text="계정" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_PathSep" text="/" left="64" top="22" width="14" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="center"/>
+        <Static id="sta_Path2" text="내 계정" left="80" top="22" width="120" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Button id="btn_Logout" text="로그아웃" left="1104" top="12" width="96" height="40" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" onclick="btn_Logout_onclick" taborder="0"/>
+        <Static id="sta_HeadLine" left="0" top="64" width="1228" height="1" background="#EDEDED" border="0px none" borderRadius="0px"/>
+        <Static id="sta_Title" text="내 계정" left="28" top="88" width="300" height="28" font="bold 18px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_InfoBg" left="28" top="136" width="904" height="120" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_InfoTitle" text="회원 정보" left="52" top="156" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_InfoLbl0" text="아이디" left="52" top="190" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_InfoVal0" text="" left="52" top="210" width="200" height="24" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_InfoLbl1" text="이름" left="268" top="190" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_InfoVal1" text="" left="268" top="210" width="200" height="24" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_InfoLbl2" text="권한" left="484" top="190" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_InfoVal2" text="" left="484" top="210" width="200" height="24" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_InfoLbl3" text="가입일" left="700" top="190" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_InfoVal3" text="" left="700" top="210" width="200" height="24" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseBg0" left="28" top="276" width="288" height="150" background="#E3F5FF" border="0px none" borderRadius="16px"/>
+        <Static id="sta_UseLbl0" text="" left="52" top="296" width="240" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseVal0" text="" left="52" top="322" width="240" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseTrack0" left="52" top="366" width="240" height="6" background="#FFFFFF" border="0px none" borderRadius="3px"/>
+        <Static id="sta_UseFill0" left="52" top="366" width="0" height="6" background="#1C1C1C" border="0px none" borderRadius="3px"/>
+        <Static id="sta_UseNote0" text="" left="52" top="384" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_UseBg1" left="336" top="276" width="288" height="150" background="#E5ECF6" border="0px none" borderRadius="16px"/>
+        <Static id="sta_UseLbl1" text="" left="360" top="296" width="240" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseVal1" text="" left="360" top="322" width="240" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseTrack1" left="360" top="366" width="240" height="6" background="#FFFFFF" border="0px none" borderRadius="3px"/>
+        <Static id="sta_UseFill1" left="360" top="366" width="0" height="6" background="#1C1C1C" border="0px none" borderRadius="3px"/>
+        <Static id="sta_UseNote1" text="" left="360" top="384" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_UseBg2" left="644" top="276" width="288" height="150" background="#E3F5FF" border="0px none" borderRadius="16px"/>
+        <Static id="sta_UseLbl2" text="" left="668" top="296" width="240" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseVal2" text="" left="668" top="322" width="240" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseTrack2" left="668" top="366" width="240" height="6" background="#FFFFFF" border="0px none" borderRadius="3px"/>
+        <Static id="sta_UseFill2" left="668" top="366" width="0" height="6" background="#1C1C1C" border="0px none" borderRadius="3px"/>
+        <Static id="sta_UseNote2" text="" left="668" top="384" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_PwBg" left="28" top="446" width="904" height="200" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_PwTitle" text="비밀번호 변경" left="52" top="466" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_PwNowLbl" text="현재 비밀번호" left="52" top="498" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Edit id="edt_PwNow" left="52" top="520" width="270" height="44" password="true" displaynulltext="현재 비밀번호" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="1"/>
+        <Static id="sta_PwNewLbl" text="새 비밀번호" left="342" top="498" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Edit id="edt_PwNew" left="342" top="520" width="270" height="44" password="true" displaynulltext="8자 이상, 영문 · 숫자 포함" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="2"/>
+        <Static id="sta_PwNew2Lbl" text="새 비밀번호 확인" left="632" top="498" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Edit id="edt_PwNew2" left="632" top="520" width="270" height="44" password="true" displaynulltext="한 번 더 입력" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="3"/>
+        <Button id="btn_ChangePw" text="비밀번호 변경" left="776" top="584" width="132" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_ChangePw_onclick" taborder="4"/>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="ds_MyInfo">
+        <ColumnInfo>
+          <Column id="JOIN_DT" type="STRING" size="20"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="JOIN_DT">2026.11.01</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_Usage">
+        <ColumnInfo>
+          <Column id="LABEL" type="STRING" size="50"/>
+          <Column id="VALUE_TXT" type="STRING" size="50"/>
+          <Column id="PCT" type="INT" size="10"/>
+          <Column id="NOTE" type="STRING" size="100"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="LABEL">오늘 분석 요청</Col><Col id="VALUE_TXT">4 / 10회</Col><Col id="PCT">40</Col><Col id="NOTE">자정에 다시 10회로 채워져요</Col></Row>
+          <Row><Col id="LABEL">이번 달 분석</Col><Col id="VALUE_TXT">23개 상품</Col><Col id="PCT">100</Col><Col id="NOTE">재사용 결과 7개 포함</Col></Row>
+          <Row><Col id="LABEL">비교 목록</Col><Col id="VALUE_TXT">4 / 20개</Col><Col id="PCT">20</Col><Col id="NOTE">최대 20개까지 담을 수 있어요</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_PwIn">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="30"/>
+          <Column id="CUR_PW" type="STRING" size="100"/>
+          <Column id="NEW_PW" type="STRING" size="100"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[
+/***********************************************************************
+ * 화면명 : 내 계정 (frm_MyAccount)
+ * 설명   : 회원 정보, 사용량(오늘 요청 · 이번 달 분석 · 비교 목록),
+ *          비밀번호 변경, 로그아웃.
+ ***********************************************************************/
+
+/* 왼쪽 메뉴 열기/닫기 · 작업 화면 바꾸기
+ * 프레임 구조: mainframe > HFrameSet00 > LeftFrame / WorkFrame */
+this.fn_frameSet = function() { return nexacro.getApplication().mainframe.HFrameSet00; };
+this.fn_showMenu = function(show) { this.fn_frameSet().set_separatesize(show ? "212,*" : "0,*"); };
+this.fn_goForm   = function(name) { this.fn_frameSet().WorkFrame.set_formurl("Base::" + name + ".xfdl"); };
+
+this.frm_MyAccount_onload = function(obj, e)
+{
+    var app = nexacro.getApplication();
+    // [서버 연결 후 사용] 가입일 · 사용량 조회
+    // this.transaction("selectMy", "svcUrl::member/selectMyAccount.do", "",
+    //                  "ds_MyInfo=ds_MyInfo ds_Usage=ds_Usage", "", "fn_callback");
+
+    var vals = [app.gv_userId || "-", app.gv_userNm || "-",
+                app.gv_roleCd == "ADMIN" ? "관리자" : "일반 회원", this.ds_MyInfo.getColumn(0, "JOIN_DT")];
+    for (var i = 0; i < 4; i++) this["sta_InfoVal" + i].set_text(vals[i]);
+
+    for (var k = 0; k < 3; k++) {
+        this["sta_UseLbl"  + k].set_text(this.ds_Usage.getColumn(k, "LABEL"));
+        this["sta_UseVal"  + k].set_text(this.ds_Usage.getColumn(k, "VALUE_TXT"));
+        this["sta_UseNote" + k].set_text(this.ds_Usage.getColumn(k, "NOTE"));
+        this["sta_UseFill" + k].set_width(Math.round(240 * (this.ds_Usage.getColumn(k, "PCT") || 0) / 100));
+    }
+};
+
+this.btn_ChangePw_onclick = function(obj, e)
+{
+    var cur = this.edt_PwNow.value || "", nw = this.edt_PwNew.value || "", nw2 = this.edt_PwNew2.value || "";
+    if (cur == "") { this.alert("현재 비밀번호를 입력해 주세요."); return; }
+    if (!(nw.length >= 8 && /[A-Za-z]/.test(nw) && /[0-9]/.test(nw))) {
+        this.alert("새 비밀번호는 8자 이상, 영문과 숫자를 모두 넣어 주세요."); return;
+    }
+    if (nw != nw2)  { this.alert("새 비밀번호 확인이 일치하지 않아요."); return; }
+    if (nw == cur)  { this.alert("지금 쓰는 비밀번호와 다르게 정해 주세요."); return; }
+
+    this.ds_PwIn.clearData();
+    var r = this.ds_PwIn.addRow();
+    this.ds_PwIn.setColumn(r, "USER_ID", nexacro.getApplication().gv_userId);
+    this.ds_PwIn.setColumn(r, "CUR_PW", cur);
+    this.ds_PwIn.setColumn(r, "NEW_PW", nw);
+    // [서버 연결 후 사용] 서버가 현재 비밀번호를 확인한 뒤 바꾼다
+    // this.transaction("changePw", "svcUrl::member/changePw.do", "ds_PwIn=ds_PwIn", "", "", "fn_callback");
+    // return;
+    this.alert("비밀번호를 바꿨어요. (예시)");
+    this.edt_PwNow.set_value(""); this.edt_PwNew.set_value(""); this.edt_PwNew2.set_value("");
+};
+
+this.fn_callback = function(svcId, errorCode, errorMsg)
+{
+    if (errorCode < 0) { this.alert(errorMsg || "요청 중 오류가 발생했어요."); return; }
+    if (svcId == "changePw") this.alert("비밀번호를 바꿨어요.");
+};
+
+/* 로그아웃: 회원 정보 지우고 메뉴 숨긴 뒤 로그인 화면으로 */
+this.btn_Logout_onclick = function(obj, e)
+{
+    if (!this.confirm("로그아웃할까요?")) return;
+    // [서버 연결 후 사용] this.transaction("logout", "svcUrl::member/logout.do", "", "", "", "");
+    var app = nexacro.getApplication();
+    app.gv_userId = ""; app.gv_userNm = ""; app.gv_roleCd = "";
+    this.fn_showMenu(false);
+    this.fn_goForm("frm_Login");
+};
+]]></Script>
+  </Form>
+</FDL>

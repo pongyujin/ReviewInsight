@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ReviewInsight-Web : 넥사크로 화면에 분석 결과를 돌려주는 웹 서버 (eGovFrame 구조, Spring MVC)
+  - 학교: eGovFrameDev 에서 Import → Existing Maven Projects 로 열고 Tomcat 9 에 올려 실행
+  - 집  : 어떤 이클립스든 Maven 으로 war 를 만들어 Tomcat 9 의 webapps 에 넣어 실행
+  - Tomcat 9 = Servlet 4 (javax.*) 이므로 Spring 5.3 을 쓴다 (eGovFrame 4.x 와 같은 세대)
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>egovframework.ri</groupId>
+  <artifactId>ReviewInsight-Web</artifactId>
+  <version>1.0.0</version>
+  <packaging>war</packaging>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <spring.version>5.3.39</spring.version>
+  </properties>
+
+  <dependencies>
+    <!-- Spring MVC (eGovFrame 의 웹 계층) -->
+    <dependency>
+      <groupId>org.springframework</groupId>
+      <artifactId>spring-webmvc</artifactId>
+      <version>${spring.version}</version>
+    </dependency>
+    <!-- JSON 읽기 (analysis_minix.json) -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+      <version>2.17.2</version>
+    </dependency>
+    <!-- @Resource (JDK 11 부터 JDK 에서 빠짐) -->
+    <dependency>
+      <groupId>javax.annotation</groupId>
+      <artifactId>javax.annotation-api</artifactId>
+      <version>1.3.2</version>
+    </dependency>
+    <!-- 서블릿 API: Tomcat 이 제공하므로 provided -->
+    <dependency>
+      <groupId>javax.servlet</groupId>
+      <artifactId>javax.servlet-api</artifactId>
+      <version>4.0.1</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <finalName>ReviewInsight-Web</finalName>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-war-plugin</artifactId>
+        <version>3.4.0</version>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frm_Signup" width="1440" height="900" titletext="회원가입" background="#F9F9FA" onload="frm_Signup_onload" onsize="frm_Signup_onsize">
+    <Layouts>
+      <Layout width="1440" height="900">
+        <Div id="div_Card" taborder="0" left="520" top="80" width="400" height="640" background="transparent" border="0px none">
+          <Layouts>
+            <Layout>
+            <Static id="sta_LogoMark" text="R" left="0" top="0" width="28" height="28" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="8px" border="0px none"/>
+            <Static id="sta_LogoTxt" text="Review Insight" left="36" top="4" width="200" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+            <Static id="sta_CardBg" left="0" top="52" width="400" height="560" background="#FFFFFF" border="1px solid #EDEDED" borderRadius="16px"/>
+            <Static id="sta_Title" text="회원가입" left="32" top="84" width="300" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+            <Static id="sta_Sub" text="가입하면 일반 회원으로 시작해요. 분석 요청은 하루 10회까지예요." left="32" top="114" width="340" height="36" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
+            <Static id="sta_IdLbl" text="아이디" left="32" top="160" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+            <Edit id="edt_Id" left="32" top="182" width="240" height="44" displaynulltext="영문 · 숫자 4~20자" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="0"/>
+            <Button id="btn_CheckId" text="중복 확인" left="280" top="182" width="88" height="44" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" taborder="1"/>
+            <Static id="sta_IdMsg" text="" left="32" top="230" width="336" height="16" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+            <Static id="sta_NmLbl" text="이름" left="32" top="250" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+            <Edit id="edt_Nm" left="32" top="272" width="336" height="44" displaynulltext="이름" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="2"/>
+            <Static id="sta_PwLbl" text="비밀번호" left="32" top="324" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+            <Edit id="edt_Pw" left="32" top="346" width="336" height="44" displaynulltext="8자 이상, 영문 · 숫자 포함" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="3"/>
+            <Static id="sta_Pw2Lbl" text="비밀번호 확인" left="32" top="398" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+            <Edit id="edt_Pw2" left="32" top="420" width="336" height="44" displaynulltext="비밀번호를 한 번 더" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="4"/>
+            <Button id="btn_Join" text="가입하기" left="32" top="484" width="336" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" taborder="5"/>
+            <Static id="sta_HasAcct" text="이미 계정이 있나요?" left="72" top="552" width="160" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+            <Static id="sta_GoLogin" text="로그인" left="240" top="552" width="80" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer"/>
+            </Layout>
+          </Layouts>
+        </Div>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="ds_JoinIn">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="30"/>
+          <Column id="USER_NM" type="STRING" size="50"/>
+          <Column id="USER_PW" type="STRING" size="100"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="ds_TakenId">
+        <ColumnInfo>
+          <Column id="USER_ID" type="STRING" size="30"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="USER_ID">admin01</Col></Row>
+          <Row><Col id="USER_ID">demo01</Col></Row>
+          <Row><Col id="USER_ID">demo02</Col></Row>
+          <Row><Col id="USER_ID">demo03</Col></Row>
+          <Row><Col id="USER_ID">demo04</Col></Row>
+          <Row><Col id="USER_ID">demo05</Col></Row>
+        </Rows>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[
+/***********************************************************************
+ * 화면명 : 회원가입 (frm_Signup)
+ * 설명   : 아이디 중복 확인 → 입력값 검사 → 가입 요청 → 로그인 화면으로.
+ ***********************************************************************/
+
+/* 왼쪽 메뉴 열기/닫기 · 작업 화면 바꾸기
+ * 프레임 구조: mainframe > HFrameSet00 > LeftFrame / WorkFrame */
+this.fn_frameSet = function() { return nexacro.getApplication().mainframe.HFrameSet00; };
+this.fn_showMenu = function(show) { this.fn_frameSet().set_separatesize(show ? "212,*" : "0,*"); };
+this.fn_goForm   = function(name) { this.fn_frameSet().WorkFrame.set_formurl("Base::" + name + ".xfdl"); };
+
+/* 창 크기가 바뀌면 카드를 가운데로 (WorkFrame 너비가 바뀌어도 가운데 유지) */
+this.fn_center = function()
+{
+    var w = this.getOffsetWidth();
+    this.div_Card.set_left(Math.max(20, Math.round((w - this.div_Card.getOffsetWidth()) / 2)));
+};
+
+this.checkedId = "";   // 중복 확인을 통과한 아이디
+
+this.frm_Signup_onload = function(obj, e)
+{
+    // Div 안 컴포넌트 이벤트 연결
+    var f = this.div_Card.form;
+    f.btn_CheckId.addEventHandler("onclick", this.btn_CheckId_onclick, this);
+    f.btn_Join.addEventHandler("onclick", this.btn_Join_onclick, this);
+    f.sta_GoLogin.addEventHandler("onclick", this.sta_GoLogin_onclick, this);
+    // 아이디를 고치면 중복 확인을 다시 하도록
+    f.edt_Id.addEventHandler("onchanged", function() { this.checkedId = ""; this.fn_idMsg("", true); }, this);
+
+    this.fn_showMenu(false);
+    this.fn_center();
+};
+this.frm_Signup_onsize = function(obj, e) { this.fn_center(); };
+
+/* 아이디 규칙: 영문 · 숫자 4~20자 */
+this.fn_validId = function(id) { return /^[A-Za-z0-9]{4,20}$/.test(id); };
+/* 비밀번호 규칙: 8자 이상, 영문과 숫자를 모두 포함 */
+this.fn_validPw = function(pw) { return pw.length >= 8 && /[A-Za-z]/.test(pw) && /[0-9]/.test(pw); };
+
+this.btn_CheckId_onclick = function(obj, e)
+{
+    var f = this.div_Card.form;
+    var id = nexacro.trim(f.edt_Id.value || "");
+    if (!this.fn_validId(id)) {
+        this.fn_idMsg("아이디는 영문 · 숫자 4~20자로 만들어 주세요.", false);
+        return;
+    }
+    // [서버 연결 후 사용] this.transaction("checkId", "svcUrl::member/checkId.do", "", "", "userId=" + nexacro.wrapQuote(id), "fn_callback");
+    var taken = this.ds_TakenId.findRow("USER_ID", id) >= 0;
+    this.checkedId = taken ? "" : id;
+    this.fn_idMsg(taken ? "이미 쓰고 있는 아이디예요." : "쓸 수 있는 아이디예요.", !taken);
+};
+
+this.fn_idMsg = function(msg, ok)
+{
+    var s = this.div_Card.form.sta_IdMsg;
+    s.set_text(msg);
+    s.set_color(ok ? "#146C3E" : "#9B1C1C");
+};
+
+this.btn_Join_onclick = function(obj, e)
+{
+    var f  = this.div_Card.form;
+    var id = nexacro.trim(f.edt_Id.value || "");
+    var nm = nexacro.trim(f.edt_Nm.value || "");
+    var pw = f.edt_Pw.value || "", pw2 = f.edt_Pw2.value || "";
+
+    if (id != this.checkedId) { this.alert("아이디 중복 확인을 해 주세요."); return; }
+    if (nm == "")              { this.alert("이름을 입력해 주세요."); f.edt_Nm.setFocus(); return; }
+    if (!this.fn_validPw(pw))  { this.alert("비밀번호는 8자 이상, 영문과 숫자를 모두 넣어 주세요."); f.edt_Pw.setFocus(); return; }
+    if (pw != pw2)             { this.alert("비밀번호 확인이 일치하지 않아요."); f.edt_Pw2.setFocus(); return; }
+
+    this.ds_JoinIn.clearData();
+    var r = this.ds_JoinIn.addRow();
+    this.ds_JoinIn.setColumn(r, "USER_ID", id);
+    this.ds_JoinIn.setColumn(r, "USER_NM", nm);
+    this.ds_JoinIn.setColumn(r, "USER_PW", pw);   // 서버에서 암호화해서 저장
+
+    // [서버 연결 후 사용]
+    // this.transaction("join", "svcUrl::member/join.do", "ds_JoinIn=ds_JoinIn", "", "", "fn_callback");
+    // return;
+    this.alert("가입했어요. 로그인해 주세요. (예시)");
+    this.fn_goForm("frm_Login");
+};
+
+this.fn_callback = function(svcId, errorCode, errorMsg)
+{
+    if (errorCode < 0) { this.alert(errorMsg || "요청 중 오류가 발생했어요."); return; }
+    if (svcId == "join") { this.alert("가입했어요. 로그인해 주세요."); this.fn_goForm("frm_Login"); }
+};
+
+this.sta_GoLogin_onclick = function(obj, e) { this.fn_goForm("frm_Login"); };
+]]></Script>
+  </Form>
+</FDL>

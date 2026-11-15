@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frm_Dashboard" width="1228" height="1240" titletext="대시보드" background="#FFFFFF" onload="frm_Dashboard_onload">
+    <Layouts>
+      <Layout width="1228" height="1240">
+        <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_PathSep" text="/" left="64" top="22" width="14" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="center"/>
+        <Static id="sta_Path2" text="대시보드" left="80" top="22" width="100" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Edit id="edt_Search" left="600" top="14" width="240" height="36" displaynulltext="상품 검색" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#F2F2F3" border="0px none" borderRadius="8px" padding="0px 12px" taborder="0"/>
+        <Button id="btn_Noti" text="알림" left="852" top="14" width="68" height="36" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="transparent" border="0px none" borderRadius="8px" taborder="1"/>
+        <Static id="sta_HeadLine" left="0" top="64" width="948" height="1" background="#EDEDED" border="0px none" borderRadius="0px"/>
+        <Static id="sta_RightLine" left="948" top="0" width="1" height="1240" background="#EDEDED" border="0px none" borderRadius="0px"/>
+        <Static id="sta_Title" text="개요" left="28" top="88" width="200" height="28" font="bold 18px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_TitleSub" text="예시 데이터 · 최근 30일" left="720" top="92" width="200" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Static id="sta_StatBg0" left="28" top="128" width="208" height="104" background="#E3F5FF" border="0px none" borderRadius="16px"/>
+        <Static id="sta_StatLbl0" text="" left="48" top="148" width="168" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatVal0" text="" left="48" top="176" width="110" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote0" text="" left="138" top="184" width="78" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
+        <Static id="sta_StatBg1" left="256" top="128" width="208" height="104" background="#E5ECF6" border="0px none" borderRadius="16px"/>
+        <Static id="sta_StatLbl1" text="" left="276" top="148" width="168" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatVal1" text="" left="276" top="176" width="110" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote1" text="" left="366" top="184" width="78" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
+        <Static id="sta_StatBg2" left="484" top="128" width="208" height="104" background="#E3F5FF" border="0px none" borderRadius="16px"/>
+        <Static id="sta_StatLbl2" text="" left="504" top="148" width="168" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatVal2" text="" left="504" top="176" width="110" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote2" text="" left="594" top="184" width="78" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
+        <Static id="sta_StatBg3" left="712" top="128" width="208" height="104" background="#E5ECF6" border="0px none" borderRadius="16px"/>
+        <Static id="sta_StatLbl3" text="" left="732" top="148" width="168" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatVal3" text="" left="732" top="176" width="110" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote3" text="" left="822" top="184" width="78" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
+        <Static id="sta_TrendBg" left="28" top="252" width="576" height="300" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_TrendTitle" text="긍정 · 부정 리뷰 추이" left="52" top="272" width="180" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_LegPosDot" text="" left="240" top="278" width="8" height="8" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" background="#1C1C1C" borderRadius="4px" border="0px none"/>
+        <Static id="sta_LegPos" text="긍정" left="254" top="272" width="40" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_LegNegDot" text="" left="300" top="278" width="8" height="8" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" background="#95A4FC" borderRadius="4px" border="0px none"/>
+        <Static id="sta_LegNeg" text="부정" left="314" top="272" width="40" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_TrendUnit" text="주별 분석 리뷰 수" left="440" top="272" width="140" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Static id="sta_TrendBase" left="52" top="512" width="528" height="1" background="#E6E6E8" border="0px none" borderRadius="0px"/>
+        <Static id="sta_IssueBg" left="624" top="252" width="296" height="300" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_IssueTitle" text="주요 불만 유형" left="648" top="272" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_IssueNote" text="AI가 분류한 불만 유형을 DB에서 집계" left="648" top="520" width="248" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_RecentBg" left="28" top="572" width="892" height="268" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_RecentTitle" text="최근 분석한 상품" left="52" top="592" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_RecentMore" text="전체 보기" left="800" top="592" width="96" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="right" cursor="pointer" onclick="sta_RecentMore_onclick"/>
+        <Grid id="grd_Recent" taborder="2" left="52" top="628" width="844" height="196" binddataset="ds_Recent" background="transparent" border="0px none" autofittype="col" oncelldblclick="grd_Recent_oncelldblclick">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="260"/><Column size="130"/><Column size="130"/><Column size="200"/><Column size="124"/></Columns>
+              <Rows><Row size="36" band="head"/><Row size="40"/></Rows>
+              <Band id="head"><Cell col="0" text="상품명" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="분석 리뷰" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="긍정 비율" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="3" text="주요 불만" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="4" text="분석일" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
+              <Band id="body"><Cell col="0" text="bind:PRODUCT_NM" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="1" text="bind:REVIEW_CNT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="2" text="bind:POS_RATE" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="3" text="bind:MAIN_ISSUE" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="4" text="bind:ANALYZED_DT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="sta_NewBg" left="28" top="860" width="892" height="148" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_NewTitle" text="새 상품 분석" left="52" top="880" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UrlLbl" text="쿠팡 상품 URL" left="52" top="906" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Edit id="edt_Url" left="52" top="930" width="700" height="44" displaynulltext="https://www.coupang.com/vp/products/..." font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="3"/>
+        <Button id="btn_Analyze" text="분석 시작" left="768" top="930" width="128" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Analyze_onclick" taborder="4"/>
+        <Static id="sta_NewNote" text="별점 비율대로 리뷰 400개를 표본으로 분석해요. 이미 분석한 상품은 저장된 결과를 다시 보여 줘요." left="52" top="982" width="844" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_ActTitle" text="최근 활동" left="968" top="24" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Grid id="grd_Activity" taborder="5" left="968" top="56" width="240" height="220" binddataset="ds_Activity" background="transparent" border="0px none" selecttype="none" scrollbartype="none none">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="240"/></Columns>
+              <Rows><Row size="22"/><Row size="32"/></Rows>
+              <Band id="body"><Cell row="0" text="bind:MSG" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" background="transparent" border="0px none" textAlign="left" padding="0px"/><Cell row="1" text="bind:TIME_TXT" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none" textAlign="left" padding="0px" verticalAlign="top"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="sta_WatchTitle" text="비교 목록" left="968" top="300" width="120" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_WatchCnt" text="" left="1128" top="300" width="80" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Grid id="grd_Watch" taborder="6" left="968" top="332" width="240" height="150" binddataset="ds_Watch" background="transparent" border="0px none" autoenter="select" scrollbartype="none none">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="36"/><Column size="124"/><Column size="80"/></Columns>
+              <Rows><Row size="48"/></Rows>
+              <Band id="body"><Cell displaytype="checkboxcontrol" edittype="checkbox" text="bind:CHK" background="#F9F9FA" border="0px none"/><Cell col="1" text="bind:PRODUCT_NM" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" background="#F9F9FA" border="0px none" textAlign="left"/><Cell col="2" text="expr:'긍정 ' + POS_RATE" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" background="#F9F9FA" border="0px none" textAlign="right" padding="0px 12px 0px 0px"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Button id="btn_Compare" text="선택한 상품 비교하기" left="968" top="494" width="240" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" onclick="btn_Compare_onclick" taborder="7"/>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="ds_Stat">
+        <ColumnInfo>
+          <Column id="LABEL" type="STRING" size="50"/>
+          <Column id="VALUE" type="STRING" size="50"/>
+          <Column id="NOTE" type="STRING" size="50"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="LABEL">분석한 상품</Col><Col id="VALUE">12개</Col><Col id="NOTE">이번 달 +3</Col></Row>
+          <Row><Col id="LABEL">분석 리뷰</Col><Col id="VALUE">4,820건</Col><Col id="NOTE">표본 기준</Col></Row>
+          <Row><Col id="LABEL">평균 긍정 비율</Col><Col id="VALUE">76.4%</Col><Col id="NOTE">전체 상품</Col></Row>
+          <Row><Col id="LABEL">가장 많은 불만</Col><Col id="VALUE">소음</Col><Col id="NOTE">34% 언급</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_Trend">
+        <ColumnInfo>
+          <Column id="WEEK" type="STRING" size="10"/>
+          <Column id="POS_CNT" type="INT" size="10"/>
+          <Column id="NEG_CNT" type="INT" size="10"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="WEEK">9/1</Col><Col id="POS_CNT">320</Col><Col id="NEG_CNT">90</Col></Row>
+          <Row><Col id="WEEK">9/8</Col><Col id="POS_CNT">410</Col><Col id="NEG_CNT">130</Col></Row>
+          <Row><Col id="WEEK">9/15</Col><Col id="POS_CNT">380</Col><Col id="NEG_CNT">110</Col></Row>
+          <Row><Col id="WEEK">9/22</Col><Col id="POS_CNT">520</Col><Col id="NEG_CNT">170</Col></Row>
+          <Row><Col id="WEEK">9/29</Col><Col id="POS_CNT">610</Col><Col id="NEG_CNT">150</Col></Row>
+          <Row><Col id="WEEK">10/6</Col><Col id="POS_CNT">560</Col><Col id="NEG_CNT">190</Col></Row>
+          <Row><Col id="WEEK">10/13</Col><Col id="POS_CNT">690</Col><Col id="NEG_CNT">160</Col></Row>
+          <Row><Col id="WEEK">10/20</Col><Col id="POS_CNT">720</Col><Col id="NEG_CNT">140</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_Issue">
+        <ColumnInfo>
+          <Column id="ISSUE_NM" type="STRING" size="50"/>
+          <Column id="PCT" type="INT" size="10"/>
+          <Column id="COLOR" type="STRING" size="10"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="ISSUE_NM">소음</Col><Col id="PCT">34</Col><Col id="COLOR">#1C1C1C</Col></Row>
+          <Row><Col id="ISSUE_NM">배터리</Col><Col id="PCT">22</Col><Col id="COLOR">#95A4FC</Col></Row>
+          <Row><Col id="ISSUE_NM">누수</Col><Col id="PCT">14</Col><Col id="COLOR">#A1E3CB</Col></Row>
+          <Row><Col id="ISSUE_NM">필터·소모품</Col><Col id="PCT">12</Col><Col id="COLOR">#B1E3FF</Col></Row>
+          <Row><Col id="ISSUE_NM">기타</Col><Col id="PCT">18</Col><Col id="COLOR">#A8C5DA</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_Recent">
+        <ColumnInfo>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+          <Column id="PRODUCT_NM" type="STRING" size="100"/>
+          <Column id="REVIEW_CNT" type="STRING" size="20"/>
+          <Column id="POS_RATE" type="STRING" size="10"/>
+          <Column id="MAIN_ISSUE" type="STRING" size="50"/>
+          <Column id="ANALYZED_DT" type="STRING" size="10"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="PRODUCT_ID">P001</Col><Col id="PRODUCT_NM">무선청소기 A</Col><Col id="REVIEW_CNT">400건</Col><Col id="POS_RATE">82%</Col><Col id="MAIN_ISSUE">소음 · 배터리</Col><Col id="ANALYZED_DT">11.02</Col></Row>
+          <Row><Col id="PRODUCT_ID">P002</Col><Col id="PRODUCT_NM">가습기 B</Col><Col id="REVIEW_CNT">400건</Col><Col id="POS_RATE">71%</Col><Col id="MAIN_ISSUE">누수 · 세척</Col><Col id="ANALYZED_DT">11.01</Col></Row>
+          <Row><Col id="PRODUCT_ID">P003</Col><Col id="PRODUCT_NM">커피머신 C</Col><Col id="REVIEW_CNT">400건</Col><Col id="POS_RATE">89%</Col><Col id="MAIN_ISSUE">소음</Col><Col id="ANALYZED_DT">10.29</Col></Row>
+          <Row><Col id="PRODUCT_ID">P004</Col><Col id="PRODUCT_NM">공기청정기 D</Col><Col id="REVIEW_CNT">400건</Col><Col id="POS_RATE">65%</Col><Col id="MAIN_ISSUE">필터 교체</Col><Col id="ANALYZED_DT">10.25</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_Activity">
+        <ColumnInfo>
+          <Column id="MSG" type="STRING" size="100"/>
+          <Column id="TIME_TXT" type="STRING" size="20"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="MSG">무선청소기 A 분석 완료</Col><Col id="TIME_TXT">방금 전</Col></Row>
+          <Row><Col id="MSG">가습기 B를 비교 목록에 담음</Col><Col id="TIME_TXT">12분 전</Col></Row>
+          <Row><Col id="MSG">공기청정기 D 수집 실패, CSV로 등록</Col><Col id="TIME_TXT">1시간 전</Col></Row>
+          <Row><Col id="MSG">커피머신 C 결과 재사용</Col><Col id="TIME_TXT">어제</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_Watch">
+        <ColumnInfo>
+          <Column id="CHK" type="STRING" size="1"/>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+          <Column id="PRODUCT_NM" type="STRING" size="100"/>
+          <Column id="POS_RATE" type="STRING" size="10"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="CHK">1</Col><Col id="PRODUCT_ID">P001</Col><Col id="PRODUCT_NM">무선청소기 A</Col><Col id="POS_RATE">82%</Col></Row>
+          <Row><Col id="CHK">1</Col><Col id="PRODUCT_ID">P002</Col><Col id="PRODUCT_NM">가습기 B</Col><Col id="POS_RATE">71%</Col></Row>
+          <Row><Col id="CHK">0</Col><Col id="PRODUCT_ID">P004</Col><Col id="PRODUCT_NM">공기청정기 D</Col><Col id="POS_RATE">65%</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_AnalyzeIn">
+        <ColumnInfo>
+          <Column id="PRODUCT_URL" type="STRING" size="500"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[
+/***********************************************************************
+ * 화면명 : 메인 대시보드 (frm_Dashboard)
+ * 설명   : 분석 현황 숫자 카드, 긍정·부정 리뷰 추이, 주요 불만 유형,
+ *          최근 분석 상품, 새 상품 분석, 최근 활동, 비교 목록을 보여 준다.
+ * 데이터 : 지금은 Objects 의 Dataset 에 넣어 둔 예시 데이터로 그린다.
+ *          서버 연결 후에는 fn_search() 의 transaction 주석을 풀어서 사용한다.
+ ***********************************************************************/
+
+// 차트 영역 설정값 (추이 카드 안쪽 좌표)
+this.CHART_LEFT   = 52;   // 막대 그리는 영역 시작 x
+this.CHART_WIDTH  = 528;  // 막대 그리는 영역 너비
+this.CHART_BOTTOM = 512;  // 막대 바닥선 y (sta_TrendBase 위치)
+this.CHART_HEIGHT = 180;  // 가장 큰 값일 때 막대 높이
+this.POS_COLOR = "#1C1C1C";
+this.NEG_COLOR = "#95A4FC";
+
+// 스크립트로 만든 컴포넌트를 기억해 두었다가 다시 그릴 때 지운다
+this.drawnIds = [];
+
+/* ------------------------------------------------------------------
+ * 화면 로드
+ * ------------------------------------------------------------------ */
+this.frm_Dashboard_onload = function(obj, e)
+{
+    this.fn_search();
+};
+
+/* 조회: 지금은 예시 데이터로 바로 그리고, 서버 연결 후 transaction 사용 */
+this.fn_search = function()
+{
+    // [서버 연결 후 사용]
+    // this.transaction(
+    //     "selectDashboard",                              // 트랜잭션 id
+    //     "svcUrl::dashboard/selectDashboard.do",         // Java Controller 주소
+    //     "",                                             // 보낼 Dataset 없음
+    //     "ds_Stat=ds_Stat ds_Trend=ds_Trend ds_Issue=ds_Issue "
+    //   + "ds_Recent=ds_Recent ds_Activity=ds_Activity ds_Watch=ds_Watch", // 받을 Dataset
+    //     "",                                             // 추가 인자
+    //     "fn_callback"                                   // 끝나면 부를 함수
+    // );
+    // return;
+
+    this.fn_drawAll();
+};
+
+/* transaction 공통 콜백 */
+this.fn_callback = function(svcId, errorCode, errorMsg)
+{
+    if (errorCode < 0) {
+        this.alert("조회 중 오류가 발생했어요.\n" + errorMsg);
+        return;
+    }
+    switch (svcId) {
+        case "selectDashboard": this.fn_drawAll(); break;
+        case "analyzeProduct":
+            this.alert("분석 요청을 접수했어요. 수집 상태 화면에서 진행 상황을 볼 수 있어요.");
+            this.fn_search();
+            break;
+    }
+};
+
+/* 화면 전체 다시 그리기 */
+this.fn_drawAll = function()
+{
+    this.fn_clearDrawn();
+    this.fn_drawStats();
+    this.fn_drawTrend();
+    this.fn_drawIssue();
+    this.fn_updateWatchCount();
+};
+
+/* ------------------------------------------------------------------
+ * 숫자 카드 4개: ds_Stat 의 0~3번 행을 카드에 표시
+ * ------------------------------------------------------------------ */
+this.fn_drawStats = function()
+{
+    for (var i = 0; i < 4; i++) {
+        var hasRow = i < this.ds_Stat.rowcount;
+        this["sta_StatLbl"  + i].set_text(hasRow ? this.ds_Stat.getColumn(i, "LABEL") : "");
+        this["sta_StatVal"  + i].set_text(hasRow ? this.ds_Stat.getColumn(i, "VALUE") : "-");
+        this["sta_StatNote" + i].set_text(hasRow ? this.ds_Stat.getColumn(i, "NOTE")  : "");
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 긍정·부정 리뷰 추이: 주마다 막대 2개(긍정/부정)를 Static 으로 그린다
+ *  - Nexacro 기본 컴포넌트만 쓰기 위해 Chart 대신 Static 막대 사용
+ * ------------------------------------------------------------------ */
+this.fn_drawTrend = function()
+{
+    var ds = this.ds_Trend;
+    var cnt = ds.rowcount;
+    if (cnt == 0) return;
+
+    // 가장 큰 값 기준으로 막대 높이 비율 계산
+    var max = 1;
+    for (var i = 0; i < cnt; i++) {
+        max = Math.max(max, ds.getColumn(i, "POS_CNT"), ds.getColumn(i, "NEG_CNT"));
+    }
+
+    var groupW = Math.floor(this.CHART_WIDTH / cnt);  // 한 주가 차지하는 너비
+    var barW = 18, gap = 6;
+    var startX = Math.floor((groupW - (barW * 2 + gap)) / 2);
+
+    for (var i = 0; i < cnt; i++) {
+        var x = this.CHART_LEFT + groupW * i + startX;
+        var posH = Math.round(ds.getColumn(i, "POS_CNT") / max * this.CHART_HEIGHT);
+        var negH = Math.round(ds.getColumn(i, "NEG_CNT") / max * this.CHART_HEIGHT);
+
+        this.fn_addBar("sta_TrPos" + i, x,              this.CHART_BOTTOM - posH, barW, posH, this.POS_COLOR,
+                       ds.getColumn(i, "WEEK") + " 긍정 " + ds.getColumn(i, "POS_CNT") + "건");
+        this.fn_addBar("sta_TrNeg" + i, x + barW + gap, this.CHART_BOTTOM - negH, barW, negH, this.NEG_COLOR,
+                       ds.getColumn(i, "WEEK") + " 부정 " + ds.getColumn(i, "NEG_CNT") + "건");
+
+        // x축 주차 글자
+        var lbl = this.fn_addStatic("sta_TrLbl" + i, this.CHART_LEFT + groupW * i, this.CHART_BOTTOM + 8, groupW, 18);
+        lbl.set_text(ds.getColumn(i, "WEEK"));
+        lbl.set_textAlign("center");
+        lbl.set_color("#6B6B6B");
+        lbl.set_font('normal 11px/normal "Pretendard"');
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 주요 불만 유형: 유형마다 이름 · 비율 · 가로 막대를 그린다
+ * ------------------------------------------------------------------ */
+this.fn_drawIssue = function()
+{
+    var ds = this.ds_Issue;
+    var left = 648, top = 316, trackW = 248;
+
+    for (var i = 0; i < ds.rowcount && i < 5; i++) {
+        var y = top + i * 40;
+        var pct = ds.getColumn(i, "PCT");
+
+        var nm = this.fn_addStatic("sta_IsNm" + i, left, y, 170, 18);
+        nm.set_text(ds.getColumn(i, "ISSUE_NM"));
+        nm.set_font('normal 13px/normal "Pretendard"');
+
+        var pc = this.fn_addStatic("sta_IsPct" + i, left + trackW - 60, y, 60, 18);
+        pc.set_text(pct + "%");
+        pc.set_textAlign("right");
+        pc.set_color("#3A3A3A");
+        pc.set_font('normal 13px/normal "Pretendard"');
+
+        this.fn_addBar("sta_IsTrack" + i, left, y + 24, trackW, 6, "#ECECEE", "");
+        this.fn_addBar("sta_IsFill"  + i, left, y + 24, Math.max(2, Math.round(trackW * pct / 100)), 6, ds.getColumn(i, "COLOR"), "");
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 비교 목록 개수 표시
+ * ------------------------------------------------------------------ */
+this.fn_updateWatchCount = function()
+{
+    this.sta_WatchCnt.set_text(this.ds_Watch.rowcount + "개");
+};
+
+/* ------------------------------------------------------------------
+ * 공통: 스크립트로 Static 만들기 / 막대 만들기 / 지우기
+ * ------------------------------------------------------------------ */
+this.fn_addStatic = function(id, l, t, w, h)
+{
+    var obj = new Static(id, l, t, w, h, null, null);
+    this.addChild(id, obj);
+    obj.set_color("#1C1C1C");
+    obj.show();
+    this.drawnIds.push(id);
+    return obj;
+};
+
+this.fn_addBar = function(id, l, t, w, h, color, tip)
+{
+    var bar = this.fn_addStatic(id, l, t, w, h);
+    bar.set_background(color);
+    bar.set_borderRadius("3px");
+    if (tip) bar.set_tooltiptext(tip);   // 마우스를 올리면 값 표시
+    return bar;
+};
+
+this.fn_clearDrawn = function()
+{
+    for (var i = 0; i < this.drawnIds.length; i++) {
+        var obj = this.removeChild(this.drawnIds[i]);
+        if (obj) obj.destroy();
+    }
+    this.drawnIds = [];
+};
+
+/* ------------------------------------------------------------------
+ * 새 상품 분석: URL 확인 후 분석 요청
+ * ------------------------------------------------------------------ */
+this.btn_Analyze_onclick = function(obj, e)
+{
+    var url = nexacro.trim(this.edt_Url.value || "");
+
+    // 1) 빈 값 확인
+    if (url == "") {
+        this.alert("쿠팡 상품 URL을 입력해 주세요.");
+        this.edt_Url.setFocus();
+        return;
+    }
+    // 2) 쿠팡 상품 주소 형식 확인 (/vp/products/숫자)
+    if (!/coupang\.com\/vp\/products\/\d+/.test(url)) {
+        this.alert("쿠팡 상품 페이지 주소가 아니에요.\n예) https://www.coupang.com/vp/products/8658187977");
+        return;
+    }
+
+    // 3) 보낼 Dataset 에 URL 담기
+    this.ds_AnalyzeIn.clearData();
+    var row = this.ds_AnalyzeIn.addRow();
+    this.ds_AnalyzeIn.setColumn(row, "PRODUCT_URL", url);
+
+    // [서버 연결 후 사용] 수집 + AI 분석 요청
+    // this.transaction("analyzeProduct", "svcUrl::analysis/requestAnalysis.do",
+    //                  "ds_AnalyzeIn=ds_AnalyzeIn", "", "", "fn_callback");
+
+    this.alert("분석 요청 예시: " + url);
+};
+
+/* 최근 분석 상품 더블클릭 → 분석 결과 화면으로 이동 */
+this.grd_Recent_oncelldblclick = function(obj, e)
+{
+    var productId = this.ds_Recent.getColumn(e.row, "PRODUCT_ID");
+    // [화면 만든 후 사용] 분석 결과 화면에 상품 id 를 넘겨 열기
+    // nexacro.getApplication().gv_productId = productId;
+    // ...WorkFrame.set_formurl("Base::frm_AnalysisResult.xfdl");
+    this.alert(this.ds_Recent.getColumn(e.row, "PRODUCT_NM") + " 분석 결과로 이동 (예정)");
+};
+
+/* 전체 보기 → 비교 목록 화면 (예정) */
+this.sta_RecentMore_onclick = function(obj, e)
+{
+    this.alert("전체 분석 목록 화면으로 이동 (예정)");
+};
+
+/* ------------------------------------------------------------------
+ * 비교 목록: 체크한 상품이 정확히 2개일 때만 비교 화면으로
+ * ------------------------------------------------------------------ */
+this.btn_Compare_onclick = function(obj, e)
+{
+    var ids = [];
+    for (var i = 0; i < this.ds_Watch.rowcount; i++) {
+        if (this.ds_Watch.getColumn(i, "CHK") == "1") {
+            ids.push(this.ds_Watch.getColumn(i, "PRODUCT_ID"));
+        }
+    }
+    if (ids.length != 2) {
+        this.alert("비교할 상품을 2개 선택해 주세요. (지금 " + ids.length + "개)");
+        return;
+    }
+    // [화면 만든 후 사용] 두 상품 id 를 넘겨 비교 결과 화면 열기
+    // nexacro.getApplication().gv_compareIds = ids;
+    this.alert("비교 예정: " + ids.join(", "));
+};
+]]></Script>
+  </Form>
+</FDL>

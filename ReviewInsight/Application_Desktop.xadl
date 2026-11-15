@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ADL version="2.0">
+  <Application id="Application_Desktop" screenid="Desktop_screen">
+    <Layout>
+      <MainFrame id="mainframe" showtitlebar="false" showstatusbar="false" left="0" top="0" width="1440" height="1024" titletext="LeftFrame">
+        <HFrameSet id="HFrameSet00" separatesize="212,*">
+          <Frames>
+            <ChildFrame id="LeftFrame" showtitlebar="false" showstatusbar="false" formurl="FrameBase::frm_LeftMenu.xfdl"/>
+            <ChildFrame id="WorkFrame" showtitlebar="false" showstatusbar="false" formurl="Base::frm_Login.xfdl"/>
+          </Frames>
+        </HFrameSet>
+      </MainFrame>
+    </Layout>
+  </Application>
+</ADL>

@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frm_AnalysisResult" width="1228" height="860" titletext="AI 분석 결과" background="#FFFFFF" onload="frm_AnalysisResult_onload">
+    <Layouts>
+      <Layout width="1228" height="860">
+        <!-- ========== 상단: 경로 + 상품명 + 버튼 ========== -->
+        <Static id="sta_Path1" text="대시보드" left="28" top="22" width="64" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" cursor="pointer" onclick="sta_Path1_onclick"/>
+        <Static id="sta_PathSep" text="/" left="92" top="22" width="14" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="center"/>
+        <Static id="sta_Path2" text="분석 결과" left="108" top="22" width="120" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_HeadLine" left="0" top="64" width="1228" height="1" background="#EDEDED"/>
+        <Static id="sta_ProductNm" left="28" top="84" width="820" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_Meta" left="28" top="114" width="820" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Button id="btn_Reanalyze" text="다시 분석" left="900" top="88" width="120" height="40" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" onclick="btn_Reanalyze_onclick" taborder="1"/>
+        <Button id="btn_AddWatch" text="비교 목록에 담기" left="1032" top="88" width="168" height="40" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_AddWatch_onclick" taborder="2"/>
+
+        <!-- ========== AI 한 줄 판단 ========== -->
+        <Static id="sta_HeroBg" left="28" top="152" width="1172" height="112" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="16px"/>
+        <Static id="sta_HeroLbl" text="AI 한 줄 판단" left="54" top="170" width="200" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_Headline" left="54" top="192" width="900" height="60" font="bold 21px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" verticalAlign="top" wordWrap="char" usedecorate="true"/>
+        <Static id="sta_SatLbl" text="만족한 리뷰" left="1000" top="180" width="174" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Static id="sta_SatVal" left="980" top="202" width="194" height="40" font="bold 28px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="right" usedecorate="true"/>
+
+        <!-- ========== 3칸 배경 (안쪽 내용은 스크립트로 그림) ========== -->
+        <Static id="sta_WarnBg" left="28" top="284" width="356" height="514" background="#FFF4F2" border="1px solid #F2C4BD" borderRadius="16px"/>
+        <Static id="sta_WarnTitle" text="⚠ 사기 전에 꼭 알아야 할 것" left="50" top="304" width="300" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_FailCnt" left="50" top="334" width="312" height="44" font="normal 14px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left" usedecorate="true"/>
+        <Static id="sta_FailType" left="50" top="384" width="312" height="40" font="normal 13px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left" verticalAlign="top" wordWrap="char"/>
+        <Static id="sta_FailPeriod" left="50" top="424" width="312" height="18" font="normal 13px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_FailQ1" left="50" top="454" width="312" height="58" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" verticalAlign="middle" wordWrap="char" background="#FFFFFF" borderRadius="10px" padding="8px 12px" usedecorate="true"/>
+        <Static id="sta_FailQ2" left="50" top="520" width="312" height="58" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" verticalAlign="middle" wordWrap="char" background="#FFFFFF" borderRadius="10px" padding="8px 12px" usedecorate="true"/>
+        <Static id="sta_FailMore" text="고장 리뷰 원문 보기 ›" left="50" top="770" width="300" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer" onclick="sta_FailMore_onclick"/>
+
+        <Static id="sta_ConBg" left="400" top="284" width="404" height="514" background="#F5F6FF" border="0px none" borderRadius="16px"/>
+        <Static id="sta_ConTitle" text="자주 나온 아쉬운 점" left="422" top="304" width="300" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_ConMore" text="항목을 누르면 해당 리뷰 원문이 열려요 ›" left="422" top="770" width="360" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+
+        <Static id="sta_ProBg" left="820" top="284" width="380" height="514" background="#F4FAF6" border="0px none" borderRadius="16px"/>
+        <Static id="sta_ProTitle" text="좋다는 평가" left="842" top="304" width="300" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_ProMore" text="항목을 누르면 해당 리뷰 원문이 열려요 ›" left="842" top="770" width="340" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+
+        <!-- ========== 맨 아래 한 줄 ========== -->
+        <Static id="sta_FootLine" left="28" top="812" width="1172" height="1" background="#EDEDED"/>
+        <Static id="sta_Footer" left="28" top="824" width="1172" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+
+        <!-- ========== 원문 리뷰 팝업 (평소에는 숨김) ========== -->
+        <Static id="sta_PopDim" left="0" top="0" width="1228" height="860" background="#000000" opacity="0.35" visible="false" onclick="btn_PopClose_onclick"/>
+        <Static id="sta_PopBox" left="164" top="70" width="900" height="720" background="#FFFFFF" borderRadius="16px" visible="false"/>
+        <Static id="sta_PopTitle" left="192" top="94" width="700" height="26" font="bold 18px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" visible="false"/>
+        <Static id="sta_PopSub" left="192" top="124" width="800" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" visible="false"/>
+        <Button id="btn_PopClose" text="닫기" left="960" top="90" width="80" height="36" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" visible="false" onclick="btn_PopClose_onclick" taborder="3"/>
+        <Grid id="grd_Pop" taborder="4" left="192" top="156" width="844" height="610" binddataset="ds_Evid" background="transparent" border="0px none" autofittype="col" autosizingtype="row" extendsizetype="row" selecttype="row" visible="false">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="60"/><Column size="100"/><Column size="684"/></Columns>
+              <Rows><Row size="34" band="head"/><Row size="48"/></Rows>
+              <Band id="head"><Cell col="0" text="별점" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="작성일" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="리뷰 원문 (색칠한 부분 = AI가 고른 근거)" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
+              <Band id="body"><Cell col="0" text="expr:RATING+'★'" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="12px 8px" border="0px none, 0px none, 1px solid #EDEDED"/><Cell col="1" text="bind:REVIEWED_AT" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="12px 8px" border="0px none, 0px none, 1px solid #EDEDED"/><Cell col="2" text="bind:DECO" displaytype="decoratetext" wordWrap="char" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="12px 8px" border="0px none, 0px none, 1px solid #EDEDED"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <!-- 화면 한 장 분량 값 (서버: analysis_minix.json 의 screen 칸) -->
+      <Dataset id="ds_Screen">
+        <ColumnInfo><Column id="PRODUCT_NM" type="STRING" size="1000"/><Column id="META_TXT" type="STRING" size="1000"/><Column id="STRENGTH" type="STRING" size="1000"/><Column id="TRADEOFF" type="STRING" size="1000"/><Column id="WARNING" type="STRING" size="1000"/><Column id="SAT_CNT" type="STRING" size="1000"/><Column id="SAT_TOTAL" type="STRING" size="1000"/><Column id="FAIL_CNT" type="STRING" size="1000"/><Column id="FAIL_TYPE" type="STRING" size="1000"/><Column id="FAIL_PERIOD" type="STRING" size="1000"/><Column id="FAIL_Q1" type="STRING" size="1000"/><Column id="FAIL_Q1_STAR" type="STRING" size="1000"/><Column id="FAIL_Q2" type="STRING" size="1000"/><Column id="FAIL_Q2_STAR" type="STRING" size="1000"/><Column id="FOOTER" type="STRING" size="1000"/></ColumnInfo>
+        <Rows><Row><Col id="PRODUCT_NM">미닉스 더 플렌더 PRO 음식물 처리기</Col><Col id="META_TXT">쿠팡 상품 8658187977 · 2026.11.15 분석 · 실구매 리뷰 364개를 AI가 읽고 정리했어요</Col><Col id="STRENGTH">조용하고 냄새를 잘 잡아줘요</Col><Col id="TRADEOFF">대신 가격과 용량, 처리 시간은 감수해야 하고</Col><Col id="WARNING">고장으로 쓰지 못하게 된 경험이 있어요</Col><Col id="SAT_CNT">299</Col><Col id="SAT_TOTAL">364</Col><Col id="FAIL_CNT">21</Col><Col id="FAIL_TYPE">작동 오류 12 · 분쇄·건조 불가 4 · 누수 3 · 불량 도착 1 · 파손 1</Col><Col id="FAIL_PERIOD">기간이 적힌 13개는 모두 구매 후 1년 안에 발생</Col><Col id="FAIL_Q1">계속 물이 누수되어서</Col><Col id="FAIL_Q1_STAR">1</Col><Col id="FAIL_Q2">2달사용후 잦은 고장으로 as를 신청했는데</Col><Col id="FAIL_Q2_STAR">1</Col><Col id="FOOTER">분석 범위: 유효 리뷰 364개 (체험단 82개·별점만 있는 리뷰 제외) · 숫자는 "이 내용을 말한 리뷰 수"이고 전체 구매자 비율이 아니에요 · 5점 리뷰는 사진 리뷰 위주로 수집됨</Col></Row></Rows>
+      </Dataset>
+      <!-- 아쉬운 점(CON) · 좋은 점(PRO) 목록. CONFLICT = 이 단점과 반대인 장점 이름 -->
+      <Dataset id="ds_Item">
+        <ColumnInfo><Column id="KIND" type="STRING" size="3"/><Column id="LABEL" type="STRING" size="50"/><Column id="MENTIONS" type="INT" size="10"/><Column id="QUOTE" type="STRING" size="300"/><Column id="QUOTE_STAR" type="INT" size="1"/><Column id="CONFLICT" type="STRING" size="50"/></ColumnInfo>
+        <Rows><Row><Col id="KIND">CON</Col><Col id="LABEL">높은 가격</Col><Col id="MENTIONS">39</Col><Col id="QUOTE">가격이 조금 더 비싸도 고민했는데 배신감드네요</Col><Col id="QUOTE_STAR">1</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">CON</Col><Col id="LABEL">작은 용량</Col><Col id="MENTIONS">30</Col><Col id="QUOTE">어르신들께는 용량이 부족하고</Col><Col id="QUOTE_STAR">2</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">CON</Col><Col id="LABEL">긴 처리 시간</Col><Col id="MENTIONS">29</Col><Col id="QUOTE">시간은 쫌 오래걸리네요.</Col><Col id="QUOTE_STAR">2</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">CON</Col><Col id="LABEL">바닥 눌러붙음</Col><Col id="MENTIONS">27</Col><Col id="QUOTE">밥, 감자같은 녹말이 있는 음식물은 가루는커녕 떡이되어 눌러붙어서</Col><Col id="QUOTE_STAR">1</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">CON</Col><Col id="LABEL">필터 교체 비용</Col><Col id="MENTIONS">23</Col><Col id="QUOTE">활성탄 필터 가격 생각하면 조금 비싼감도 있어요.</Col><Col id="QUOTE_STAR">4</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">CON</Col><Col id="LABEL">건조 중 냄새</Col><Col id="MENTIONS">19</Col><Col id="QUOTE">베란다에서는 머리 아플정도로 냄새가 납니다</Col><Col id="QUOTE_STAR">1</Col><Col id="CONFLICT">냄새 차단</Col></Row><Row><Col id="KIND">CON</Col><Col id="LABEL">작동 소음</Col><Col id="MENTIONS">10</Col><Col id="QUOTE">전원 플러그만 꼽으면 삐~~~~소리가 사람 환장하게해요.</Col><Col id="QUOTE_STAR">1</Col><Col id="CONFLICT">저소음</Col></Row><Row><Col id="KIND">PRO</Col><Col id="LABEL">저소음</Col><Col id="MENTIONS">191</Col><Col id="QUOTE">소음도 많이 없고 음쓰 같지도 너무 좋은 아이템!!</Col><Col id="QUOTE_STAR">5</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">PRO</Col><Col id="LABEL">냄새 차단</Col><Col id="MENTIONS">172</Col><Col id="QUOTE">주방에서 음식물 냄새가 나는 일이 확실히 줄었어요.</Col><Col id="QUOTE_STAR">5</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">PRO</Col><Col id="LABEL">깔끔한 디자인</Col><Col id="MENTIONS">156</Col><Col id="QUOTE">디자인도 이뻐서 인테리어 해치치않아 아주 좋습니다.</Col><Col id="QUOTE_STAR">5</Col><Col id="CONFLICT"></Col></Row><Row><Col id="KIND">PRO</Col><Col id="LABEL">간편한 사용법</Col><Col id="MENTIONS">101</Col><Col id="QUOTE">자동 또는 수동 작동 모두 가능해서 사용이 간편해요</Col><Col id="QUOTE_STAR">5</Col><Col id="CONFLICT"></Col></Row></Rows>
+      </Dataset>
+      <!-- 팝업용 원문 리뷰. ITEM_KEY = "CON:묶음이름" / "PRO:묶음이름" / "FAIL". 테스트 데이터는 '건조 중 냄새' 6개만 -->
+      <Dataset id="ds_Evid">
+        <ColumnInfo><Column id="ITEM_KEY" type="STRING" size="60"/><Column id="RATING" type="INT" size="1"/><Column id="REVIEWED_AT" type="STRING" size="10"/><Column id="CONTENT" type="STRING" size="4000"/><Column id="QUOTE" type="STRING" size="300"/><Column id="DECO" type="STRING" size="5000"/></ColumnInfo>
+        <Rows><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">1</Col><Col id="REVIEWED_AT">2026-05-20</Col><Col id="CONTENT">광고를 보고 큰 기대를 갖고 미닉스 음식물 처리기를 샀습니다. 첫 제품 사용 후 일주일 정도 사용 했는데 어느날부터 고약한 냄새가 났습니다. 베란다 창문을 열어놓았는데도 냄새가 안빠져서 교환 신청을 했습니다. 교환 받은 새 제품을 사용하였는데 이주일 사용하고나니 고약한 냄새가 나기 시작합니다. 베란다에서는 머리 아플정도로 냄새가 납니다.. 다른 고객분들도 저와 같나요?</Col><Col id="QUOTE">베란다에서는 머리 아플정도로 냄새가 납니다</Col><Col id="DECO"></Col></Row><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">1</Col><Col id="REVIEWED_AT">2025-11-03</Col><Col id="CONTENT">여름 날파리 걱정, 냄새 걱정에서 해방되었습니다. 건조된 가루로 부피가 확 줄어드니 장마 기간에 편하네요. (1달 사용 리뷰) 제품 사용 2-3달쯤 되어서 심한 암모니아(?) 냄새 같은게 나기 시작했습니다. 실내에선 도저히 사용 불가능한 수준이라 다용도실로 옮겼네요..</Col><Col id="QUOTE">제품 사용 2-3달쯤 되어서 심한 암모니아(?) 냄새 같은게 나기 시작했습니다.</Col><Col id="DECO"></Col></Row><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">1</Col><Col id="REVIEWED_AT">2026-05-05</Col><Col id="CONTENT">리뷰 보고 샀는데...냄새 때문에 주방에서 화장실로 옮기고...고작 3번 썼는데...냄새 때문에 ...왜 그럴까요? 용기청소도 하고..필터 교체를 해야 하나?</Col><Col id="QUOTE">냄새 때문에 주방에서 화장실로 옮기고...고작 3번 썼는데...냄새 때문에</Col><Col id="DECO"></Col></Row><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">2</Col><Col id="REVIEWED_AT">2025-10-02</Col><Col id="CONTENT">외관상 디자인 깔끔합니다. 소리도 나름 조용하고요. 시간은 쫌 오래걸리네요. 냄새도 괜찮다는 평들이 있기에 구매했는데 냄새는 많이 나요. 환기는 꼭 필요합니다.</Col><Col id="QUOTE">냄새는 많이 나요.</Col><Col id="DECO"></Col></Row><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">4</Col><Col id="REVIEWED_AT">2026-04-15</Col><Col id="CONTENT">구매하고 이틀 사용했는데 이게 건조 시킬때 냄새가 원래 이렇게 많이 나나여.. 아무 냄새가 안날거라 생각하고 산건데 냄새가 계속 나니까 스트레스 입니다</Col><Col id="QUOTE">이게 건조 시킬때 냄새가 원래 이렇게 많이 나나여..</Col><Col id="DECO"></Col></Row><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">5</Col><Col id="REVIEWED_AT">2026-07-07</Col><Col id="CONTENT">현재까지도 엄청나게 잘 쓰고있습니다. 양파같은음식을 처리할때면 유독 이상한 양파찐내? 같이 냄새가 나는데요 이문제로 아이들이 음식물처리기를 부엌에서 다용도실이든 다른곳으로 보내길 원합니다</Col><Col id="QUOTE">양파같은음식을 처리할때면 유독 이상한 양파찐내? 같이 냄새가 나는데요</Col><Col id="DECO"></Col></Row></Rows>
+      </Dataset>
+      <Dataset id="ds_WatchIn">
+        <ColumnInfo><Column id="PRODUCT_ID" type="STRING" size="20"/></ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[
+/***********************************************************************
+ * 화면명 : AI 분석 결과 (frm_AnalysisResult) - 한눈에 보기 버전 (2026-11-15)
+ * 설명   : 스크롤 없이 한 화면에서 구매 판단에 필요한 것만 보여 준다.
+ *            ① AI 한 줄 판단 (확실한 장점 / 감수할 점 / 주의할 점) + 만족한 리뷰 수
+ *            ② 사기 전에 꼭 알아야 할 것 (고장 리뷰 수·유형·기간·대표 리뷰 2개)
+ *            ③ 자주 나온 아쉬운 점 (리뷰 수 + 대표 리뷰 1개, 장점과 반대 경험 표시)
+ *            ④ 좋다는 평가 (리뷰 수 + 대표 리뷰 1개)
+ *            ⑤ 맨 아래 분석 범위 한 줄
+ *          항목을 누르면 그 묶음에 속한 원문 리뷰 팝업이 열린다 (근거 구절 강조).
+ * 데이터 : 서버의 analysis_minix.json → screen 칸 (ds_Screen, ds_Item),
+ *          팝업 원문은 ds_Evid (ITEM_KEY 로 묶음 구분)
+ * 진입   : nexacro.getApplication().gv_productId 에 상품 id 를 넣고 연다.
+ ***********************************************************************/
+
+this.CON_COLOR = "#7C86E8";   // 아쉬운 점 막대
+this.PRO_COLOR = "#2E9B62";   // 좋은 점 막대
+this.QUOTE_MAX = 30;          // 대표 리뷰 최대 글자 수 (넘치면 … 처리)
+this.drawnIds  = [];
+this.USE_SERVER = true;       // true: 서버(ReviewInsight-Web)에서 받기 / false: 화면에 넣어 둔 테스트 데이터로 그리기          // 스크립트로 만든 Static id (다시 그릴 때 지우기용)
+this.productId = "";
+
+/* ------------------------------------------------------------------
+ * 화면 로드
+ * ------------------------------------------------------------------ */
+this.frm_AnalysisResult_onload = function(obj, e)
+{
+    var app = nexacro.getApplication();
+    this.productId = app.gv_productId || "8658187977";   // 없으면 테스트 상품(미닉스)
+    this.fn_search();
+};
+
+this.fn_search = function()
+{
+    if (!this.USE_SERVER) { this.fn_drawAll(); return; }
+    // 서버가 저장된 분석 결과의 screen 칸을 그대로 돌려준다 (Gemini 호출 없음)
+    // svcUrl = typedefinition 의 서비스 주소 (http://localhost:8080/ReviewInsight-Web/)
+    this.transaction("selectScreen", "svcUrl::analysis/selectScreen.do", "",
+        "ds_Screen=ds_Screen ds_Item=ds_Item",
+        "productId=" + nexacro.wrapQuote(this.productId), "fn_callback");
+};
+
+this.fn_callback = function(svcId, errorCode, errorMsg)
+{
+    if (errorCode < 0) {
+        this.alert("요청 중 오류가 발생했어요.\n" + errorMsg);
+        return;
+    }
+    switch (svcId) {
+        case "selectScreen":   this.fn_drawAll(); break;
+        case "selectEvidence": this.fn_showPopRows(); break;
+        case "addWatch":       this.alert("비교 목록에 담았어요."); break;
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 전체 그리기
+ * ------------------------------------------------------------------ */
+this.fn_drawAll = function()
+{
+    this.fn_clearDrawn();
+    var ds = this.ds_Screen;
+
+    // 상단
+    this.sta_ProductNm.set_text(ds.getColumn(0, "PRODUCT_NM"));
+    this.sta_Meta.set_text(ds.getColumn(0, "META_TXT"));
+
+    // ① AI 한 줄 판단: 장점은 파랑, 감수할 점은 검정, 주의할 점은 빨강
+    this.sta_Headline.set_text(
+          "<fc v='#3B3F8F'>" + this.fn_esc(ds.getColumn(0, "STRENGTH")) + "</fc> "
+        + this.fn_esc(ds.getColumn(0, "TRADEOFF")) + " "
+        + "<fc v='#C0392B'>" + this.fn_esc(ds.getColumn(0, "WARNING")) + "</fc>");
+    this.sta_SatVal.set_text(ds.getColumn(0, "SAT_CNT")
+        + "<fs v='13'><fc v='#6B6B6B'> / " + ds.getColumn(0, "SAT_TOTAL") + "개</fc></fs>");
+
+    // ② 사기 전에 꼭 알아야 할 것
+    this.sta_FailCnt.set_text("<fs v='34'><b v='true'>" + ds.getColumn(0, "FAIL_CNT") + "개</b></fs>"
+        + "  리뷰가 고장을 겪었어요");
+    this.sta_FailType.set_text(ds.getColumn(0, "FAIL_TYPE"));
+    this.sta_FailPeriod.set_text(ds.getColumn(0, "FAIL_PERIOD"));
+    this.sta_FailQ1.set_text(this.fn_quoteText(ds.getColumn(0, "FAIL_Q1"), ds.getColumn(0, "FAIL_Q1_STAR")));
+    this.sta_FailQ2.set_text(this.fn_quoteText(ds.getColumn(0, "FAIL_Q2"), ds.getColumn(0, "FAIL_Q2_STAR")));
+
+    // ③ ④ 아쉬운 점 · 좋은 점
+    this.fn_drawItems("CON", 422, 336, 360, 62, this.CON_COLOR);
+    this.fn_drawItems("PRO", 842, 336, 336, 92, this.PRO_COLOR);
+
+    // ⑤ 맨 아래
+    this.sta_Footer.set_text(ds.getColumn(0, "FOOTER"));
+};
+
+/* 대표 리뷰 한 줄: “문장” 1★ */
+this.fn_quoteText = function(text, star)
+{
+    if (!text) return "";
+    return "“" + this.fn_esc(text) + "” <fc v='#9A9A9A'>" + star + "★</fc>";
+};
+
+/*
+ * 아쉬운 점(CON) / 좋은 점(PRO) 목록 그리기
+ *   kind  : "CON" 또는 "PRO"
+ *   left  : 칸 안쪽 왼쪽 x,  top : 첫 항목 y,  w : 칸 안쪽 너비,  step : 항목 간격
+ *   막대 길이 = 같은 칸에서 가장 많은 리뷰 수 대비 비율
+ */
+this.fn_drawItems = function(kind, left, top, w, step, color)
+{
+    var ds = this.ds_Item;
+    var rows = [];
+    var max = 1;
+    for (var i = 0; i < ds.rowcount; i++) {
+        if (ds.getColumn(i, "KIND") != kind) continue;
+        rows.push(i);
+        max = Math.max(max, ds.getColumn(i, "MENTIONS"));
+    }
+
+    for (var k = 0; k < rows.length; k++) {
+        var r = rows[k];
+        var y = top + k * step;
+        var p = "sta_" + kind + k;              // 이 항목 Static id 앞부분
+        var label = this.fn_esc(ds.getColumn(r, "LABEL"));
+        var conflict = ds.getColumn(r, "CONFLICT");
+
+        // 묶음 이름 (+ 장점과 반대 경험이면 빨간 작은 글씨)
+        var nm = this.fn_addStatic(p + "Nm", left, y, w - 80, 20);
+        nm.set_usedecorate(true);
+        nm.set_text("<b v='true'>" + label + "</b>"
+            + (conflict ? "  <fs v='11'><fc v='#C0392B'>※ '" + this.fn_esc(conflict) + "'과 반대 경험</fc></fs>" : ""));
+
+        // 리뷰 수
+        var cnt = this.fn_addStatic(p + "Cnt", left + w - 80, y, 80, 20);
+        cnt.set_text(ds.getColumn(r, "MENTIONS") + "개 리뷰");
+        cnt.set_textAlign("right");
+        cnt.set_color("#3A3A3A");
+
+        // 막대
+        this.fn_addBar(p + "Tr", left, y + 24, w, 6, "#E6E6EA");
+        this.fn_addBar(p + "Fl", left, y + 24, Math.max(4, Math.round(w * ds.getColumn(r, "MENTIONS") / max)), 6, color);
+
+        // 대표 리뷰 (두 줄까지)
+        var q = this.fn_addStatic(p + "Q", left, y + 34, w, 30);
+        q.set_usedecorate(true);
+        q.set_wordWrap("char");
+        q.set_verticalAlign("top");
+        q.set_font('normal 12px/normal "Pretendard"');
+        q.set_color("#3A3A3A");
+        // 칸 너비에 두 줄 이상 넘치면 다음 항목과 겹치므로 길면 줄여서 보여 준다 (전체는 팝업에서)
+        var qt = String(ds.getColumn(r, "QUOTE") || "");
+        if (qt.length > this.QUOTE_MAX) qt = qt.substring(0, this.QUOTE_MAX) + "…";
+        q.set_text(this.fn_quoteText(qt, ds.getColumn(r, "QUOTE_STAR")));
+
+        // 항목 전체를 덮는 투명 클릭 영역 → 원문 팝업
+        var hit = this.fn_addStatic(p + "Hit", left - 8, y - 4, w + 16, step - 4);
+        hit.set_cursor("pointer");
+        hit.itemRow = r;                          // 어느 항목인지 기억
+        hit.addEventHandler("onclick", this.fn_itemClick, this);
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 원문 리뷰 팝업
+ * ------------------------------------------------------------------ */
+this.fn_itemClick = function(obj, e)
+{
+    var r = obj.itemRow;
+    var kind  = this.ds_Item.getColumn(r, "KIND");
+    var label = this.ds_Item.getColumn(r, "LABEL");
+    this.fn_openPop(kind + ":" + label, label,
+        (kind == "CON" ? "아쉬운 점" : "좋은 점") + " · " + this.ds_Item.getColumn(r, "MENTIONS") + "개 리뷰");
+};
+
+this.sta_FailMore_onclick = function(obj, e)
+{
+    this.fn_openPop("FAIL", "고장을 겪은 리뷰", this.ds_Screen.getColumn(0, "FAIL_CNT") + "개 리뷰 · "
+        + this.ds_Screen.getColumn(0, "FAIL_TYPE"));
+};
+
+this.popKey = "";
+this.fn_openPop = function(key, title, sub)
+{
+    this.popKey = key;
+    this.sta_PopTitle.set_text(title);
+    this.sta_PopSub.set_text(sub);
+
+    if (!this.USE_SERVER) { this.fn_showPopRows(); return; }
+    // 서버가 누른 묶음의 원문만 돌려준다
+    this.transaction("selectEvidence", "svcUrl::analysis/selectEvidence.do", "",
+        "ds_Evid=ds_Evid",
+        "productId=" + nexacro.wrapQuote(this.productId) + " itemKey=" + nexacro.wrapQuote(key),
+        "fn_callback");
+};
+
+this.fn_showPopRows = function()
+{
+    var ds = this.ds_Evid;
+    // 테스트 데이터는 여러 묶음이 한 Dataset 에 있으므로 누른 묶음만 남긴다
+    ds.filter("ITEM_KEY=='" + this.popKey + "'");
+
+    // 근거 구절을 굵게 + 밑줄 + 파란색으로 감싼 글자 만들기 (Grid 셀 decoratetext)
+    ds.set_enableevent(false);
+    for (var i = 0; i < ds.rowcount; i++) {
+        var c = String(ds.getColumn(i, "CONTENT") || "");
+        var q = String(ds.getColumn(i, "QUOTE") || "");
+        var at = q ? c.indexOf(q) : -1;
+        var deco = (at < 0) ? this.fn_esc(c)
+            : this.fn_esc(c.substring(0, at))
+              + "<b v='true'><u v='true'><fc v='#3B3F8F'>" + this.fn_esc(q) + "</fc></u></b>"
+              + this.fn_esc(c.substring(at + q.length));
+        ds.setColumn(i, "DECO", deco);
+    }
+    ds.set_enableevent(true);
+
+    if (ds.rowcount == 0)
+        this.sta_PopSub.set_text(this.sta_PopSub.text + (this.USE_SERVER
+            ? "  (원문을 찾지 못했어요)"
+            : "  (테스트 데이터에는 '건조 중 냄새' 원문만 있어요)"));
+    this.fn_popVisible(true);
+};
+
+this.btn_PopClose_onclick = function(obj, e)
+{
+    this.fn_popVisible(false);
+};
+
+this.fn_popVisible = function(v)
+{
+    var ids = ["sta_PopDim", "sta_PopBox", "sta_PopTitle", "sta_PopSub", "btn_PopClose", "grd_Pop"];
+    for (var i = 0; i < ids.length; i++) {
+        this[ids[i]].set_visible(v);
+        if (v) this[ids[i]].bringToFront();   // 스크립트로 그린 항목들보다 위에
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 버튼
+ * ------------------------------------------------------------------ */
+this.btn_AddWatch_onclick = function(obj, e)
+{
+    this.ds_WatchIn.clearData();
+    this.ds_WatchIn.setColumn(this.ds_WatchIn.addRow(), "PRODUCT_ID", this.productId);
+    // [서버 연결 후 사용]
+    // this.transaction("addWatch", "svcUrl::watch/addWatch.do",
+    //                  "ds_WatchIn=ds_WatchIn", "", "", "fn_callback");
+    this.alert("비교 목록에 담기 (예정): " + this.sta_ProductNm.text);
+};
+
+this.btn_Reanalyze_onclick = function(obj, e)
+{
+    if (!this.confirm("최신 리뷰로 다시 분석할까요?\n새로 생긴 리뷰만 추가로 수집해요.")) return;
+    this.alert("다시 분석 요청 (예정)");
+};
+
+this.sta_Path1_onclick = function(obj, e)
+{
+    var workFrame = nexacro.getApplication().mainframe.HFrameSet00.WorkFrame;
+    workFrame.set_formurl("Base::frm_Dashboard.xfdl");
+};
+
+/* ------------------------------------------------------------------
+ * 공통
+ * ------------------------------------------------------------------ */
+/* 리뷰 글에 < > & 가 있으면 꾸밈 태그로 오해하므로 바꿔 둔다 */
+this.fn_esc = function(s)
+{
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+};
+
+this.fn_addStatic = function(id, l, t, w, h)
+{
+    var obj = new Static(id, l, t, w, h, null, null);
+    this.addChild(id, obj);
+    obj.set_color("#1C1C1C");
+    obj.set_font('normal 13px/normal "Pretendard"');
+    obj.show();
+    this.drawnIds.push(id);
+    return obj;
+};
+
+this.fn_addBar = function(id, l, t, w, h, color)
+{
+    var bar = this.fn_addStatic(id, l, t, w, h);
+    bar.set_background(color);
+    bar.set_borderRadius("3px");
+    return bar;
+};
+
+this.fn_clearDrawn = function()
+{
+    for (var i = 0; i < this.drawnIds.length; i++) {
+        var obj = this.removeChild(this.drawnIds[i]);
+        if (obj) obj.destroy();
+    }
+    this.drawnIds = [];
+};
+]]></Script>
+  </Form>
+</FDL>

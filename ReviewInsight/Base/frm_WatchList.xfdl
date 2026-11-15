@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frm_WatchList" width="1228" height="1300" titletext="비교 목록" background="#FFFFFF" onload="frm_WatchList_onload">
+    <Layouts>
+      <Layout width="1228" height="1300">
+        <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_PathSep" text="/" left="64" top="22" width="14" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="center"/>
+        <Static id="sta_Path2" text="비교 목록" left="80" top="22" width="120" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Button id="btn_Noti" text="알림" left="1132" top="14" width="68" height="36" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="transparent" border="0px none" borderRadius="8px" taborder="0"/>
+        <Static id="sta_HeadLine" left="0" top="64" width="1228" height="1" background="#EDEDED" border="0px none" borderRadius="0px"/>
+        <Static id="sta_Title" text="비교 목록" left="28" top="88" width="300" height="28" font="bold 18px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_TitleSub" text="분석한 상품을 담아 두고, 2개를 골라 나란히 비교해요." left="28" top="118" width="700" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_ListBg" left="28" top="152" width="1172" height="330" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_ListTitle" text="담아 둔 상품" left="52" top="172" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_ListCnt" text="" left="976" top="172" width="200" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Grid id="grd_Watch" taborder="1" left="52" top="204" width="1124" height="210" binddataset="ds_Watch" background="transparent" border="0px none" autoenter="select" selecttype="row" oncellclick="grd_Watch_oncellclick">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="44"/><Column size="380"/><Column size="160"/><Column size="280"/><Column size="160"/><Column size="100"/></Columns>
+              <Rows><Row size="36" band="head"/><Row size="44"/></Rows>
+              <Band id="head"><Cell col="0" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="상품명" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="긍정 비율" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="3" text="주요 불만" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="4" text="담은 날" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="5" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
+              <Band id="body"><Cell displaytype="checkboxcontrol" edittype="checkbox" text="bind:CHK" background="transparent" border="0px none"/><Cell col="1" text="bind:PRODUCT_NM" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="2" text="bind:POS_RATE" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="3" text="bind:MAIN_ISSUE" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="4" text="bind:ADD_DT" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="5" displaytype="buttoncontrol" text="빼기" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="sta_SelCnt" text="" left="52" top="434" width="300" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Button id="btn_Compare" text="선택한 2개 비교하기" left="1004" top="422" width="172" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Compare_onclick" taborder="2"/>
+        <Static id="sta_ResTitle" text="비교 결과" left="28" top="506" width="100" height="24" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_ResSub" text="" left="124" top="508" width="600" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_SumBg" left="28" top="544" width="1172" height="120" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="16px"/>
+        <Static id="sta_SumTitle" text="AI 비교 요약" left="52" top="564" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_SumSub" text="두 상품의 집계 결과를 바탕으로 Gemini가 작성" left="776" top="564" width="400" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Static id="sta_CmpSummary" text="" left="52" top="592" width="1124" height="56" font="normal 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" wordWrap="char" verticalAlign="top"/>
+        <Static id="sta_CardBg0" left="28" top="684" width="576" height="256" background="#E3F5FF" border="0px none" borderRadius="16px"/>
+        <Static id="sta_CardNm0" text="" left="52" top="704" width="300" height="22" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_CardMeta0" text="" left="358" top="706" width="222" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
+        <Static id="sta_PosLbl0" text="긍정 비율" left="52" top="740" width="100" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_PosVal0" text="" left="52" top="758" width="100" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StarLbl0" text="평균 별점" left="180" top="740" width="100" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_StarVal0" text="" left="180" top="758" width="100" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_ProLbl0" text="반복되는 장점" left="52" top="806" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_ConLbl0" text="반복되는 불만" left="52" top="870" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_CardBg1" left="624" top="684" width="576" height="256" background="#E5ECF6" border="0px none" borderRadius="16px"/>
+        <Static id="sta_CardNm1" text="" left="648" top="704" width="300" height="22" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_CardMeta1" text="" left="954" top="706" width="222" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
+        <Static id="sta_PosLbl1" text="긍정 비율" left="648" top="740" width="100" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_PosVal1" text="" left="648" top="758" width="100" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StarLbl1" text="평균 별점" left="776" top="740" width="100" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_StarVal1" text="" left="776" top="758" width="100" height="32" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_ProLbl1" text="반복되는 장점" left="648" top="806" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_ConLbl1" text="반복되는 불만" left="648" top="870" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left"/>
+        <Static id="sta_CmpBg" left="28" top="960" width="1172" height="320" background="#F9F9FA" border="0px none" borderRadius="16px"/>
+        <Static id="sta_CmpTitle" text="항목별 비교" left="52" top="980" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Grid id="grd_Cmp" taborder="3" left="52" top="1012" width="1124" height="220" binddataset="ds_CmpRow" background="transparent" border="0px none" selecttype="none">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="300"/><Column size="270"/><Column size="270"/><Column size="284"/></Columns>
+              <Rows><Row size="36" band="head"/><Row size="40"/></Rows>
+              <Band id="head"><Cell text="항목" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="상품 A" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="상품 B" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="3" text="더 나은 쪽" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
+              <Band id="body"><Cell text="bind:ITEM" color="#3A3A3A" background="transparent" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="1" text="bind:VAL_A" background="transparent" color="#1C1C1C" textAlign="left" padding="0px 8px" border="0px none" font="expr:WIN=='A'?'bold 13px/normal &quot;Pretendard&quot;':'normal 13px/normal &quot;Pretendard&quot;'"/><Cell col="2" text="bind:VAL_B" background="transparent" color="#1C1C1C" textAlign="left" padding="0px 8px" border="0px none" font="expr:WIN=='B'?'bold 13px/normal &quot;Pretendard&quot;':'normal 13px/normal &quot;Pretendard&quot;'"/><Cell col="3" text="bind:WIN_TXT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+        <Static id="sta_CmpNote" text="불만 비율은 낮을수록, 긍정 비율과 별점은 높을수록 더 나은 쪽이에요." left="52" top="1244" width="800" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+      </Layout>
+    </Layouts>
+    <Objects>
+      <Dataset id="ds_Watch" oncolumnchanged="ds_Watch_oncolumnchanged">
+        <ColumnInfo>
+          <Column id="CHK" type="STRING" size="1"/>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+          <Column id="PRODUCT_NM" type="STRING" size="200"/>
+          <Column id="POS_RATE" type="STRING" size="10"/>
+          <Column id="MAIN_ISSUE" type="STRING" size="100"/>
+          <Column id="ADD_DT" type="STRING" size="10"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="CHK">1</Col><Col id="PRODUCT_ID">P001</Col><Col id="PRODUCT_NM">무선청소기 A</Col><Col id="POS_RATE">82%</Col><Col id="MAIN_ISSUE">소음 · 배터리</Col><Col id="ADD_DT">11.02</Col></Row>
+          <Row><Col id="CHK">1</Col><Col id="PRODUCT_ID">P005</Col><Col id="PRODUCT_NM">무선청소기 E</Col><Col id="POS_RATE">76%</Col><Col id="MAIN_ISSUE">배터리 · 무게</Col><Col id="ADD_DT">11.03</Col></Row>
+          <Row><Col id="CHK">0</Col><Col id="PRODUCT_ID">P002</Col><Col id="PRODUCT_NM">가습기 B</Col><Col id="POS_RATE">71%</Col><Col id="MAIN_ISSUE">누수 · 세척</Col><Col id="ADD_DT">11.01</Col></Row>
+          <Row><Col id="CHK">0</Col><Col id="PRODUCT_ID">P004</Col><Col id="PRODUCT_NM">공기청정기 D</Col><Col id="POS_RATE">65%</Col><Col id="MAIN_ISSUE">필터 교체</Col><Col id="ADD_DT">10.25</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_CmpProduct">
+        <ColumnInfo>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+          <Column id="PRODUCT_NM" type="STRING" size="200"/>
+          <Column id="META_TXT" type="STRING" size="100"/>
+          <Column id="POS_RATE" type="STRING" size="10"/>
+          <Column id="AVG_STAR" type="STRING" size="10"/>
+          <Column id="PROS" type="STRING" size="500"/>
+          <Column id="CONS" type="STRING" size="500"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="PRODUCT_ID">P001</Col><Col id="PRODUCT_NM">무선청소기 A</Col><Col id="META_TXT">400개 표본 · 11.02</Col><Col id="POS_RATE">82%</Col><Col id="AVG_STAR">4.6</Col><Col id="PROS">흡입력 42%,가벼운 무게 29%,사용 편의 17%</Col><Col id="CONS">소음 38%,배터리 31%,먼지통 16%</Col></Row>
+          <Row><Col id="PRODUCT_ID">P005</Col><Col id="PRODUCT_NM">무선청소기 E</Col><Col id="META_TXT">400개 표본 · 11.03</Col><Col id="POS_RATE">76%</Col><Col id="AVG_STAR">4.4</Col><Col id="PROS">조용함 36%,디자인 21%,가격 18%</Col><Col id="CONS">배터리 35%,무게 22%,흡입력 14%</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_CmpRow">
+        <ColumnInfo>
+          <Column id="ITEM" type="STRING" size="50"/>
+          <Column id="VAL_A" type="STRING" size="20"/>
+          <Column id="VAL_B" type="STRING" size="20"/>
+          <Column id="WIN" type="STRING" size="10"/>
+          <Column id="WIN_TXT" type="STRING" size="200"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="ITEM">긍정 비율</Col><Col id="VAL_A">82%</Col><Col id="VAL_B">76%</Col><Col id="WIN">A</Col><Col id="WIN_TXT"></Col></Row>
+          <Row><Col id="ITEM">평균 별점</Col><Col id="VAL_A">4.6</Col><Col id="VAL_B">4.4</Col><Col id="WIN">A</Col><Col id="WIN_TXT"></Col></Row>
+          <Row><Col id="ITEM">소음 불만</Col><Col id="VAL_A">38%</Col><Col id="VAL_B">12%</Col><Col id="WIN">B</Col><Col id="WIN_TXT"></Col></Row>
+          <Row><Col id="ITEM">배터리 불만</Col><Col id="VAL_A">31%</Col><Col id="VAL_B">35%</Col><Col id="WIN">SAME</Col><Col id="WIN_TXT"></Col></Row>
+          <Row><Col id="ITEM">무게 불만</Col><Col id="VAL_A">6%</Col><Col id="VAL_B">22%</Col><Col id="WIN">A</Col><Col id="WIN_TXT"></Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_CmpInfo">
+        <ColumnInfo>
+          <Column id="SUMMARY" type="STRING" size="2000"/>
+        </ColumnInfo>
+        <Rows>
+          <Row><Col id="SUMMARY">A는 흡입력, E는 조용함이 강점이에요. 소음 불만은 A가 38%로 E(12%)보다 훨씬 많고, 배터리 불만은 둘 다 30%대로 비슷해요. 밤에 자주 쓴다면 E, 청소 성능이 우선이라면 A가 맞아요.</Col></Row>
+        </Rows>
+      </Dataset>
+      <Dataset id="ds_CmpIn">
+        <ColumnInfo>
+          <Column id="PRODUCT_ID_A" type="STRING" size="20"/>
+          <Column id="PRODUCT_ID_B" type="STRING" size="20"/>
+        </ColumnInfo>
+      </Dataset>
+      <Dataset id="ds_DelIn">
+        <ColumnInfo>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+        </ColumnInfo>
+      </Dataset>
+    </Objects>
+    <Script type="xscript5.1"><![CDATA[
+/***********************************************************************
+ * 화면명 : 비교 목록 + 비교 결과 (frm_WatchList)
+ * 설명   : 회원이 담아 둔 상품 목록(체크 · 빼기)과,
+ *          체크한 2개 상품의 AI 비교 요약 · 상품 카드 · 항목별 비교.
+ ***********************************************************************/
+
+this.drawnIds = [];
+
+/* ------------------------------------------------------------------
+ * 화면 로드: 목록 조회 → 이미 2개 체크돼 있으면 바로 비교
+ * ------------------------------------------------------------------ */
+this.frm_WatchList_onload = function(obj, e)
+{
+    this.fn_searchList();
+};
+
+this.fn_searchList = function()
+{
+    // [서버 연결 후 사용] 로그인한 회원의 비교 목록
+    // this.transaction("selectWatch", "svcUrl::watch/selectWatchList.do", "",
+    //                  "ds_Watch=ds_Watch", "", "fn_callback");
+    // return;
+    this.fn_afterList();
+};
+
+this.fn_afterList = function()
+{
+    this.sta_ListCnt.set_text(this.ds_Watch.rowcount + "개 · 최대 20개");
+    this.fn_updateSelCount();
+    if (this.fn_getCheckedIds().length == 2) this.btn_Compare_onclick();
+    else this.fn_clearCompare();
+};
+
+this.fn_callback = function(svcId, errorCode, errorMsg)
+{
+    if (errorCode < 0) {
+        this.alert("요청 중 오류가 발생했어요.\n" + errorMsg);
+        return;
+    }
+    switch (svcId) {
+        case "selectWatch":  this.fn_afterList(); break;
+        case "compare":      this.fn_drawCompare(); break;
+        case "deleteWatch":  this.fn_searchList(); break;
+    }
+};
+
+/* ------------------------------------------------------------------
+ * 선택 개수
+ * ------------------------------------------------------------------ */
+this.fn_getCheckedIds = function()
+{
+    var ids = [];
+    for (var i = 0; i < this.ds_Watch.rowcount; i++) {
+        if (this.ds_Watch.getColumn(i, "CHK") == "1") ids.push(this.ds_Watch.getColumn(i, "PRODUCT_ID"));
+    }
+    return ids;
+};
+
+this.fn_updateSelCount = function()
+{
+    var n = this.fn_getCheckedIds().length;
+    this.sta_SelCnt.set_text(n + "개 선택됨" + (n > 2 ? " · 2개만 골라 주세요" : ""));
+    this.btn_Compare.set_enable(n == 2);
+};
+
+/* 체크박스를 누르면 Dataset 의 CHK 값이 바뀌고 이 이벤트가 불린다 */
+this.ds_Watch_oncolumnchanged = function(obj, e)
+{
+    if (e.columnid == "CHK") this.fn_updateSelCount();
+};
+
+/* ------------------------------------------------------------------
+ * 목록의 "빼기" 버튼 (6번째 칸 = col 5)
+ * ------------------------------------------------------------------ */
+this.grd_Watch_oncellclick = function(obj, e)
+{
+    if (e.col != 5) return;
+    var nm = this.ds_Watch.getColumn(e.row, "PRODUCT_NM");
+    if (!this.confirm(nm + "을(를) 비교 목록에서 뺄까요?")) return;
+
+    this.ds_DelIn.clearData();
+    this.ds_DelIn.setColumn(this.ds_DelIn.addRow(), "PRODUCT_ID", this.ds_Watch.getColumn(e.row, "PRODUCT_ID"));
+    // [서버 연결 후 사용]
+    // this.transaction("deleteWatch", "svcUrl::watch/deleteWatch.do",
+    //                  "ds_DelIn=ds_DelIn", "", "", "fn_callback");
+    // return;
+
+    this.ds_Watch.deleteRow(e.row);   // 예시: 화면에서만 지우기
+    this.fn_afterList();
+};
+
+/* ------------------------------------------------------------------
+ * 비교하기
+ * ------------------------------------------------------------------ */
+this.btn_Compare_onclick = function(obj, e)
+{
+    var ids = this.fn_getCheckedIds();
+    if (ids.length != 2) {
+        this.alert("비교할 상품을 2개 골라 주세요. (지금 " + ids.length + "개)");
+        return;
+    }
+    this.ds_CmpIn.clearData();
+    var r = this.ds_CmpIn.addRow();
+    this.ds_CmpIn.setColumn(r, "PRODUCT_ID_A", ids[0]);
+    this.ds_CmpIn.setColumn(r, "PRODUCT_ID_B", ids[1]);
+
+    // [서버 연결 후 사용] 두 상품의 집계 + Gemini 비교 요약
+    // this.transaction("compare", "svcUrl::watch/compare.do", "ds_CmpIn=ds_CmpIn",
+    //     "ds_CmpProduct=ds_CmpProduct ds_CmpRow=ds_CmpRow ds_CmpInfo=ds_CmpInfo", "", "fn_callback");
+    // return;
+
+    this.fn_drawCompare();
+};
+
+/* 비교 결과 그리기 */
+this.fn_drawCompare = function()
+{
+    this.fn_clearDrawn();
+    var p = this.ds_CmpProduct;
+    if (p.rowcount < 2) return;
+
+    var nmA = p.getColumn(0, "PRODUCT_NM"), nmB = p.getColumn(1, "PRODUCT_NM");
+    this.sta_ResSub.set_text(nmA + " · " + nmB);
+    this.sta_CmpSummary.set_text(this.ds_CmpInfo.getColumn(0, "SUMMARY"));
+
+    // 상품 카드 2개
+    for (var k = 0; k < 2; k++) {
+        var x0 = (k == 0) ? 28 : 624;
+        this["sta_CardNm" + k].set_text(p.getColumn(k, "PRODUCT_NM"));
+        this["sta_CardMeta" + k].set_text(p.getColumn(k, "META_TXT"));
+        this["sta_PosVal" + k].set_text(p.getColumn(k, "POS_RATE"));
+        this["sta_StarVal" + k].set_text(p.getColumn(k, "AVG_STAR"));
+        this.fn_drawChips("Pro" + k, x0 + 24, 828, String(p.getColumn(k, "PROS") || "").split(","), "#FFFFFF");
+        this.fn_drawChips("Con" + k, x0 + 24, 892, String(p.getColumn(k, "CONS") || "").split(","), "#95A4FC");
+    }
+
+    // 항목별 비교: 머리글에 상품명, 더 나은 쪽 글자 채우기
+    this.grd_Cmp.setCellProperty("head", 1, "text", nmA);
+    this.grd_Cmp.setCellProperty("head", 2, "text", nmB);
+    var rows = this.ds_CmpRow;
+    rows.set_enableevent(false);
+    for (var i = 0; i < rows.rowcount; i++) {
+        var w = rows.getColumn(i, "WIN");
+        rows.setColumn(i, "WIN_TXT", w == "A" ? nmA : (w == "B" ? nmB : "비슷함"));
+    }
+    rows.set_enableevent(true);
+};
+
+/* 비교 전 상태: 안내 문구만 */
+this.fn_clearCompare = function()
+{
+    this.fn_clearDrawn();
+    this.sta_ResSub.set_text("");
+    this.sta_CmpSummary.set_text("비교할 상품 2개를 골라 \"선택한 2개 비교하기\"를 눌러 주세요.");
+    for (var k = 0; k < 2; k++) {
+        this["sta_CardNm" + k].set_text("-");
+        this["sta_CardMeta" + k].set_text("");
+        this["sta_PosVal" + k].set_text("-");
+        this["sta_StarVal" + k].set_text("-");
+    }
+};
+
+/* 칩(둥근 라벨) 여러 개를 가로로 그리기. 글자 수로 너비를 어림한다 */
+this.fn_drawChips = function(prefix, left, top, texts, borderColor)
+{
+    var x = left;
+    for (var i = 0; i < texts.length; i++) {
+        var t = nexacro.trim(texts[i]);
+        if (!t) continue;
+        var w = t.length * 12 + 24;
+        var id = "sta_Chip" + prefix + "_" + i;
+        var chip = new Static(id, x, top, w, 28, null, null);
+        this.addChild(id, chip);
+        chip.set_text(t);
+        chip.set_textAlign("center");
+        chip.set_font('normal 12px/normal "Pretendard"');
+        chip.set_color("#1C1C1C");
+        chip.set_background("#FFFFFF");
+        chip.set_border("1px solid " + borderColor);
+        chip.set_borderRadius("14px");
+        chip.show();
+        this.drawnIds.push(id);
+        x += w + 6;
+    }
+};
+
+this.fn_clearDrawn = function()
+{
+    for (var i = 0; i < this.drawnIds.length; i++) {
+        var obj = this.removeChild(this.drawnIds[i]);
+        if (obj) obj.destroy();
+    }
+    this.drawnIds = [];
+};
+]]></Script>
+  </Form>
+</FDL>

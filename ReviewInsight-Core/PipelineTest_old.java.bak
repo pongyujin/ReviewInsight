@@ -1,0 +1,722 @@
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Duration;
+import java.util.*;
+
+/**
+ * Review Insight - 3단계: 수집 → 정리 → 표본 추출 → Gemini 분류 → 집계 (DB 없이 한 번에)
+ *
+ * 흐름
+ *   [1] 리뷰 가져오기   : USE_LOCAL=false 면 Apify 비동기 실행 후 저장, 그다음 저장된 파일들을 합침
+ *   [2] 정리            : 본문 없는 리뷰 제외, HTML 문자 풀기, 작성자 정보 버리기
+ *   [3] 표본 추출       : 상품 전체 별점 비율에 맞춰 뽑기 (최대 SAMPLE_SIZE개)
+ *   [4] Gemini 분류     : BATCH_SIZE개씩 묶어서 요청
+ *   [5] 집계            : 감정/불만 유형별 개수와 비율 (나중엔 SQL GROUP BY가 할 일)
+ *   [6] 상품 요약       : 분류 결과를 모아 Gemini가 한 줄 판정·큰 단점·아쉬운 점·좋은 점 정리
+ *   [7] 저장            : result.json (작성자 정보 없음)
+ *
+ * 필요한 환경변수: GEMINI_API_KEY (항상), APIFY_TOKEN (USE_LOCAL=false 일 때만)
+ * 같은 폴더에 MiniJson.java 가 있어야 한다.
+ */
+public class PipelineTest {
+
+    // ===================== 설정값 =====================
+
+    // true : 이미 저장된 파일들만 읽는다 (Apify 크레딧 0원, 개발할 때)
+    // false: Apify를 한 번 실행해서 COLLECT_FILE 로 저장한 뒤, 파일들을 합쳐서 분석한다
+    private static final boolean USE_LOCAL = false;
+
+    // 정렬: "newest"(최신순) 또는 "best"(도움순). 콘솔 Sort by 의 두 가지.
+    // 도움순은 길고 자세한 리뷰가 위에 오고, 불만 리뷰도 섞일 가능성이 높다.
+    private static final String SORT = "newest";  // "newest" 또는 "best" (둘 다 콘솔에서 확인한 값)
+    // 도움순은 길고 홍보성 있는 리뷰로 쏠려서(105개 중 약 60%), 실제 분포에 가까운 최신순을 기준으로 한다.
+
+    // 이번에 Apify로 모을 별점. 빈 목록이면 전체 별점. 값은 문자열 "1"~"5".
+    // ※ 별점 필터를 넣으면 쿠팡 응답이 막혀서 0개가 오는 현상 확인 (2회) → 비워 둔다.
+    private static final List<String> COLLECT_STARS = List.of();
+    // 수집 방법: "BROWSER" = 크롬을 띄워 쿠팡 페이지에서 직접 (빠르고 무료, 2026-11-13~)
+    //           "APIFY"   = Apify 액터 (느리거나 무료 한도 있음)
+    private static final String COLLECTOR = "BROWSER";
+    private static final String COLLECT_FILE = "reviews_browser.json";
+
+    // 분석할 때 합쳐서 읽을 파일들 (없는 파일은 건너뜀, 같은 리뷰는 한 번만)
+    private static final String[] LOCAL_FILES = {"reviews_browser.json"};  // 크롬으로 모은 것만 분석
+
+    // 이미 돌고 있거나 끝난 Apify 실행을 이어받을 때 runId를 넣는다 (새로 실행하지 않음 = 추가 비용 없음).
+    // 비워 두면("") 새로 실행한다.
+    private static final String RESUME_RUN_ID = "";
+
+    private static final String PRODUCT_URL = "https://www.coupang.com/vp/products/8658187977";
+    private static final int MAX_REVIEWS = 150;   // 본문 있는 리뷰 개수 (150개 ≈ $0.75, 테스트: 20개 5초)
+    private static final int SAMPLE_SIZE = 400;   // 분석할 최대 리뷰 수 (계획서 기준)
+    private static final int BATCH_SIZE = 50;     // Gemini 한 번에 보낼 리뷰 수
+
+    private static final String GEMINI_MODEL = "gemini-3.5-flash-lite";
+    // 수집 액터 (2026-11-13 교체)
+    //   이전: parsebird~coupang-review-scraper → 별점만 있는 리뷰까지 와서 82%가 빈 리뷰, 500개에 31분
+    //   지금: zen-studio~coupang-review-scraper → 내용 있는 리뷰만 옴, 20개에 5초
+    private static final String APIFY_ACTOR = "zen-studio~coupang-review-scraper";
+
+    private static final String[] COMPLAINT_TYPES =
+            {"소음", "크기", "냄새", "가격", "유지비", "성능", "관리", "내구성", "배송", "사용법", "기타", "없음"};
+
+    private static final HttpClient http = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10)).build();
+
+    // =================================================
+
+    public static void main(String[] args) throws Exception {
+
+        // ---------- [1] 리뷰 가져오기 ----------
+        if (!USE_LOCAL) {
+            String collected;
+            if (COLLECTOR.equals("BROWSER")) {
+                System.out.println("[1] 크롬으로 쿠팡 리뷰 수집 중...");
+                long t = System.currentTimeMillis();
+                collected = CoupangCollector.collect(PRODUCT_URL);
+                System.out.println("    수집 " + (System.currentTimeMillis() - t) / 1000 + "초");
+            } else {
+                collected = collectFromApify();
+            }
+            if (collected == null) return;
+            // 쿠팡/프록시가 응답을 안 하면 실행은 "성공"인데 상품 요약 1줄만 온다 → 저장하지 않음
+            if (!collected.contains("\"reviewId\"")) {
+                System.out.println("리뷰를 하나도 못 받았습니다. 쿠팡 응답 지연일 수 있으니 잠시 후 다시 실행하세요.");
+                System.out.println("(Apify 콘솔 Runs > Log 에서 원인 확인 가능)");
+                return;
+            }
+            Files.writeString(Path.of(COLLECT_FILE), collected, StandardCharsets.UTF_8); // 다음엔 로컬로 재사용
+        }
+
+        // 저장된 파일들을 합친다.
+        // 각 파일에는 "상품 요약" 1개 + 리뷰들이 섞여 있다. reviewId 유무로 구분.
+        Map<String, Object> summary = null;
+        List<Map<String, Object>> rawReviews = new ArrayList<>();
+        for (String f : LOCAL_FILES) {
+            if (!Files.exists(Path.of(f))) continue;
+            int before = rawReviews.size();
+            for (Object o : asList(MiniJson.parse(Files.readString(Path.of(f), StandardCharsets.UTF_8)))) {
+                Map<String, Object> m = asMap(o);
+                if (m.get("reviewId") == null) { if (summary == null) summary = m; }
+                else rawReviews.add(m);
+            }
+            System.out.println("[1] " + f + ": 리뷰 " + (rawReviews.size() - before) + "개");
+        }
+        System.out.println("    합계: " + rawReviews.size() + "개");
+
+        // ---------- [2] 정리 ----------
+        List<Map<String, Object>> reviews = clean(rawReviews);
+        System.out.println("[2] 분석할 리뷰: " + reviews.size() + "개"
+                + " (별점만 있는 리뷰 제외, 체험단·무료 제공 리뷰 " + sponsoredCount + "개 제외)");
+        if (reviews.isEmpty()) { System.out.println("분석할 리뷰가 없습니다."); return; }
+
+        // ---------- [3] 표본 추출 ----------
+        List<Map<String, Object>> sample = stratifiedSample(reviews, summary, SAMPLE_SIZE);
+        System.out.println("[3] 표본: " + sample.size() + "개 " + countByRating(sample));
+
+        // ---------- [4] Gemini 분류 ----------
+        String geminiKey = System.getenv("GEMINI_API_KEY");
+        if (geminiKey == null || geminiKey.isBlank()) {
+            System.out.println("환경변수 GEMINI_API_KEY 가 비어 있어서 여기서 멈춥니다.");
+            return;
+        }
+        // reviewId → 분류 결과
+        Map<String, Map<String, Object>> analyzed = new LinkedHashMap<>();
+        int batches = (sample.size() + BATCH_SIZE - 1) / BATCH_SIZE;
+        for (int b = 0; b < batches; b++) {
+            List<Map<String, Object>> batch =
+                    sample.subList(b * BATCH_SIZE, Math.min((b + 1) * BATCH_SIZE, sample.size()));
+            System.out.println("[4] Gemini 분류 " + (b + 1) + "/" + batches + " (" + batch.size() + "개)");
+            for (Object o : classify(batch, geminiKey)) {
+                Map<String, Object> r = asMap(o);
+                analyzed.put(String.valueOf(r.get("review_id")), r);
+            }
+            if (b < batches - 1) Thread.sleep(5000);  // 무료 한도(분당 요청 수) 보호
+        }
+
+        // ---------- [5] 집계 + 결과 합치기 ----------
+        Map<String, Integer> sentimentCnt = new LinkedHashMap<>();
+        Map<String, Integer> complaintCnt = new LinkedHashMap<>();
+        for (String t : COMPLAINT_TYPES) complaintCnt.put(t, 0);
+        // 별점별로도 따로 센다 (가중 평균용). 예: sentByStar.get(1) = {부정=30, 중립=2}
+        Map<Integer, Map<String, Integer>> sentByStar = new TreeMap<>();
+        Map<Integer, Map<String, Integer>> compByStar = new TreeMap<>();
+        Map<Integer, Integer> nByStar = new TreeMap<>();
+        List<Object> outReviews = new ArrayList<>();
+        int evidenceMiss = 0;
+
+        for (Map<String, Object> rv : sample) {
+            Map<String, Object> ai = analyzed.get(rv.get("reviewId"));
+            if (ai == null) continue;                       // AI가 빠뜨린 리뷰는 건너뜀
+            Map<String, Object> row = new LinkedHashMap<>(rv);
+            row.put("sentiment", ai.get("sentiment"));
+            row.put("pros", ai.get("pros"));
+            row.put("cons", ai.get("cons"));
+            row.put("complaint_type", ai.get("complaint_type"));
+            row.put("severity", ai.get("severity"));
+            row.put("evidence", ai.get("evidence"));
+
+            // 근거 문장이 실제로 원문에 있는지 확인 (AI가 지어낸 문장 걸러내기)
+            // 띄어쓰기·문장부호 차이는 봐주고 비교한다
+            String ev = norm(String.valueOf(ai.get("evidence")));
+            boolean found = norm(String.valueOf(rv.get("content"))).contains(ev)
+                         || norm(String.valueOf(rv.get("title"))).contains(ev);
+            row.put("evidence_found", found);
+            if (!found) evidenceMiss++;
+
+            String sent = String.valueOf(ai.get("sentiment"));
+            String comp = String.valueOf(ai.get("complaint_type"));
+            int star = (Integer) rv.get("rating");
+            sentimentCnt.merge(sent, 1, Integer::sum);
+            complaintCnt.merge(comp, 1, Integer::sum);
+            sentByStar.computeIfAbsent(star, k -> new LinkedHashMap<>()).merge(sent, 1, Integer::sum);
+            compByStar.computeIfAbsent(star, k -> new LinkedHashMap<>()).merge(comp, 1, Integer::sum);
+            nByStar.merge(star, 1, Integer::sum);
+            outReviews.add(row);
+        }
+
+        int n = outReviews.size();
+        Map<Integer, Integer> totalByStar = ratingCounts(summary);
+        Map<String, Double> sentimentPct = weightedPercent(sentByStar, nByStar, totalByStar);
+        Map<String, Double> complaintPct = weightedPercent(compByStar, nByStar, totalByStar);
+
+        System.out.println("\n[5] 집계 (분석 " + n + "개 / 누락 " + (sample.size() - n) + "개)");
+        System.out.println("    분석한 별점 분포: " + nByStar);
+        System.out.println("    (단순 개수) 감정: " + withPercent(sentimentCnt, n));
+        System.out.println("    (단순 개수) 불만: " + withPercent(complaintCnt, n));
+        System.out.println("    (실제 별점 비율로 보정) 감정: " + sentimentPct);
+        System.out.println("    (실제 별점 비율로 보정) 불만: " + complaintPct);
+        System.out.println("    원문에서 못 찾은 근거 문장: " + evidenceMiss + "개");
+
+        // ---------- [6] 상품 요약 (사용자에게 보여줄 내용) ----------
+        Map<String, Object> productSummary = summarizeProduct(outReviews, geminiKey);
+        printSummary(productSummary);
+
+        // ---------- [7] 저장 ----------
+        Map<String, Object> result = new LinkedHashMap<>();
+        Map<String, Object> product = new LinkedHashMap<>();
+        product.put("productId", summary != null ? summary.get("productId") : null);
+        product.put("itemName", rawReviews.isEmpty() ? null : rawReviews.get(0).get("itemName"));
+        product.put("reviewTotalCount", summary != null ? summary.get("reviewTotalCount") : null);
+        product.put("ratingCounts", ratingCounts(summary));
+        result.put("product", product);
+        result.put("analyzedCount", n);
+        result.put("analyzedByStar", nByStar);
+        result.put("sentimentCount", sentimentCnt);
+        result.put("complaintCount", complaintCnt);
+        result.put("sentimentPercent", sentimentPct);     // 화면에 보여줄 값은 보정된 비율
+        result.put("complaintPercent", complaintPct);
+        result.put("summary", productSummary);            // ★ 결과 화면 상단에 쓸 내용
+        result.put("reviews", outReviews);
+
+        Path out = Path.of("result.json");
+        Files.writeString(out, MiniJson.stringify(result), StandardCharsets.UTF_8);
+        System.out.println("\n[7] 저장: " + out.toAbsolutePath());
+    }
+
+    // =====================================================================
+    // [1] Apify 비동기 수집: 실행 시작 → 상태 확인 반복 → 끝나면 결과 받기
+    // (실행+대기를 한 번에 하는 방식은 5분 제한이 있어서 많이 모으면 시간 초과가 남)
+    // =====================================================================
+    private static String collectFromApify() throws Exception {
+        String token = System.getenv("APIFY_TOKEN");
+        if (token == null || token.isBlank()) {
+            System.out.println("환경변수 APIFY_TOKEN 이 비어 있습니다.");
+            return null;
+        }
+
+        String runId;
+        String datasetId;
+        if (!RESUME_RUN_ID.isBlank()) {
+            // 1-0. 기존 실행 이어받기: 실행 정보를 조회해서 datasetId를 얻는다
+            String info = send(HttpRequest.newBuilder()
+                    .uri(URI.create("https://api.apify.com/v2/actor-runs/" + RESUME_RUN_ID))
+                    .header("Authorization", "Bearer " + token).GET().build());
+            if (info == null) return null;
+            runId = RESUME_RUN_ID;
+            datasetId = (String) asMap(asMap(MiniJson.parse(info)).get("data")).get("defaultDatasetId");
+            System.out.println("[1] 기존 Apify 실행 이어받기 (runId=" + runId + ")");
+        } else {
+        // 1-1. 실행 시작 (바로 응답이 옴. 수집은 Apify 서버에서 계속 진행)
+        // 새 액터 입력값 (콘솔 JSON 보기로 확인). 정렬 기본값 = 최신순
+        String input = "{"
+            + "\"productUrls\":[\"" + PRODUCT_URL + "\"],"
+            + "\"maxReviewsPerProduct\":" + MAX_REVIEWS + ","
+            + "\"photosVideosOnly\":false"
+            + "}";
+        String startRes = send(HttpRequest.newBuilder()
+                .uri(URI.create("https://api.apify.com/v2/acts/" + APIFY_ACTOR + "/runs"))
+                .header("Content-Type", "application/json; charset=UTF-8")
+                .header("Authorization", "Bearer " + token)
+                .POST(HttpRequest.BodyPublishers.ofString(input)).build());
+        if (startRes == null) return null;
+
+        Map<String, Object> run = asMap(asMap(MiniJson.parse(startRes)).get("data"));
+        runId = (String) run.get("id");
+        datasetId = (String) run.get("defaultDatasetId");
+        System.out.println("[1] Apify 실행 시작 (runId=" + runId + ")");
+        }
+
+        // 1-2. 10초마다 상태 확인. 넥사크로 화면의 진행률 폴링과 같은 구조.
+        long start = System.currentTimeMillis();
+        String status = "";
+        while (true) {
+            Thread.sleep(10_000);
+            String st = send(HttpRequest.newBuilder()
+                    .uri(URI.create("https://api.apify.com/v2/actor-runs/" + runId))
+                    .header("Authorization", "Bearer " + token).GET().build());
+            if (st == null) return null;
+            status = (String) asMap(asMap(MiniJson.parse(st)).get("data")).get("status");
+            long sec = (System.currentTimeMillis() - start) / 1000;
+            System.out.println("    상태: " + status + " (" + sec + "초)");
+
+            // READY/RUNNING 이면 계속 기다림, 나머지는 끝난 상태
+            if (!status.equals("READY") && !status.equals("RUNNING")) break;
+            if (sec > 70 * 60) {
+                // Java만 기다리기를 멈춘다. Apify 쪽 실행은 계속 돈다 → RESUME_RUN_ID 로 이어받기
+                System.out.println("70분이 넘어서 기다리기를 멈춥니다. RESUME_RUN_ID = \"" + runId + "\" 로 나중에 이어받으세요.");
+                return null;
+            }
+        }
+        if (!status.equals("SUCCEEDED")) {
+            // TIMED-OUT(1시간 제한)·ABORTED 여도 그때까지 모은 리뷰는 남아 있으니 받아 본다
+            System.out.println("수집이 정상 종료되지 않음: " + status + " → 그때까지 모은 리뷰만 받습니다.");
+        }
+
+        // 1-3. 결과(dataset) 받기
+        return send(HttpRequest.newBuilder()
+                .uri(URI.create("https://api.apify.com/v2/datasets/" + datasetId + "/items?format=json&clean=true"))
+                .header("Authorization", "Bearer " + token).GET().build());
+    }
+
+    // =====================================================================
+    // [2] 정리: 분석에 필요한 항목만 남긴다. 작성자 이름/이메일 등은 여기서 버려진다.
+    // =====================================================================
+    private static List<Map<String, Object>> clean(List<Map<String, Object>> raw) {
+        List<Map<String, Object>> list = new ArrayList<>();
+        Set<String> seen = new HashSet<>();                 // 중복 리뷰 제거용
+        for (Map<String, Object> r : raw) {
+            String content = cleanText((String) r.get("content"));
+            if (content.isEmpty()) content = cleanText((String) r.get("title"));   // 제목만 쓴 리뷰는 제목을 본문으로
+            if (content.length() < 5) continue;              // 본문 없음/너무 짧음 → 제외
+            String id = String.valueOf(r.get("reviewId"));
+            if (!seen.add(id)) continue;
+
+            // 체험단·무료 제공 리뷰 제외 (실제로 돈 내고 산 사람 리뷰만 본다)
+            if (isSponsored(r, content + " " + cleanText((String) r.get("title")))) {
+                sponsoredCount++;
+                continue;
+            }
+
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("reviewId", id);
+            m.put("rating", ((Number) r.get("rating")).intValue());
+            m.put("title", cleanText((String) r.get("title")));
+            m.put("content", content);
+            // 작성일: 이전 액터는 reviewedAt(문자열), 새 액터는 reviewAt(밀리초 숫자)
+            Object at = r.get("reviewedAt");
+            if (at == null && r.get("reviewAt") instanceof Number)
+                at = java.time.Instant.ofEpochMilli(((Number) r.get("reviewAt")).longValue()).toString();
+            m.put("reviewedAt", at);
+            list.add(m);
+        }
+        return list;
+    }
+
+    // 체험단·제공 리뷰로 판단된 개수 (출력용)
+    private static int sponsoredCount = 0;
+
+    // 체험단·협찬 리뷰에 의무적으로 들어가는 고지 문구
+    //   예) "쿠팡체험단 이벤트로 상품을 무료 제공받아 작성한 리뷰입니다"
+    private static final java.util.regex.Pattern SPONSORED = java.util.regex.Pattern.compile(
+            "체험단|무료\\s*(로\\s*)?제공\\s*받|제공\\s*받아\\s*작성|협찬|원고료|소정의");
+
+    /**
+     * 체험단·무료 제공 리뷰인지 판단
+     *   1) 수집 데이터의 표시값: isAdventurerReview(쿠팡 체험단), vine, incentive
+     *   2) 본문/제목의 고지 문구
+     */
+    private static boolean isSponsored(Map<String, Object> r, String text) {
+        if (Boolean.TRUE.equals(r.get("isAdventurerReview"))) return true;
+        if (Boolean.TRUE.equals(r.get("vine"))) return true;
+        // incentive: 값이 없으면 null, 아니면 false 이거나 혜택 정보(객체)가 들어온다 → false 는 일반 리뷰
+        Object inc = r.get("incentive");
+        if (inc instanceof Boolean ? (Boolean) inc : inc != null) return true;
+        return SPONSORED.matcher(text).find();
+    }
+
+    /** null → "", HTML 문자(&middot; 등) 풀기, 공백 정리 */
+    private static String cleanText(String s) {
+        if (s == null) return "";
+        s = s.replace("&middot;", "·").replace("&nbsp;", " ")
+             .replace("&lt;", "<").replace("&gt;", ">")
+             .replace("&quot;", "\"").replace("&#39;", "'")
+             .replace("&amp;", "&");                         // &amp; 는 마지막에
+        s = s.replaceAll("[ \\t]+", " ");                    // 연속 공백 → 한 칸
+        s = s.replaceAll("\\n{3,}", "\n\n");                 // 빈 줄 여러 개 → 하나
+        return s.trim();
+    }
+
+    // =====================================================================
+    // [3] 별점 비율 표본 추출
+    //   예) 전체가 5점 91%, 4점 6% ... 이면 표본도 그 비율대로 뽑는다.
+    //   어떤 별점의 리뷰가 모자라면 남는 자리는 다른 리뷰로 채운다.
+    // =====================================================================
+    private static List<Map<String, Object>> stratifiedSample(
+            List<Map<String, Object>> reviews, Map<String, Object> summary, int size) {
+
+        if (reviews.size() <= size) return new ArrayList<>(reviews);   // 적으면 전부 사용
+
+        Map<Integer, Integer> total = ratingCounts(summary);
+        int totalSum = total.values().stream().mapToInt(Integer::intValue).sum();
+
+        // 별점별로 나누고 섞기 (seed 고정 → 다시 돌려도 같은 표본)
+        Map<Integer, List<Map<String, Object>>> byStar = new TreeMap<>();
+        for (Map<String, Object> r : reviews)
+            byStar.computeIfAbsent((Integer) r.get("rating"), k -> new ArrayList<>()).add(r);
+        Random rnd = new Random(42);
+        byStar.values().forEach(l -> Collections.shuffle(l, rnd));
+
+        List<Map<String, Object>> picked = new ArrayList<>();
+        List<Map<String, Object>> leftover = new ArrayList<>();
+        for (int star = 5; star >= 1; star--) {
+            List<Map<String, Object>> pool = byStar.getOrDefault(star, List.of());
+            int quota = totalSum == 0 ? 0
+                      : (int) Math.round((double) size * total.getOrDefault(star, 0) / totalSum);
+            int take = Math.min(quota, pool.size());
+            picked.addAll(pool.subList(0, take));
+            leftover.addAll(pool.subList(take, pool.size()));
+        }
+        // 반올림·부족분 보정: 남은 자리를 채우거나 넘친 만큼 자르기
+        Collections.shuffle(leftover, rnd);
+        for (int k = 0; picked.size() < size && k < leftover.size(); k++) picked.add(leftover.get(k));
+        return picked.size() > size ? picked.subList(0, size) : picked;
+    }
+
+    /** 상품 요약의 별점별 전체 개수 {5=4704, 4=323, ...} */
+    private static Map<Integer, Integer> ratingCounts(Map<String, Object> summary) {
+        Map<Integer, Integer> m = new TreeMap<>(Comparator.reverseOrder());
+        if (summary == null) return m;
+        Map<String, Object> rs = asMap(summary.get("ratingSummary"));
+        for (Object o : asList(rs.get("ratingSummaries"))) {
+            Map<String, Object> s = asMap(o);
+            m.put(((Number) s.get("rating")).intValue(), ((Number) s.get("count")).intValue());
+        }
+        return m;
+    }
+
+    // =====================================================================
+    // [4] Gemini 분류 (1단계 GeminiTest와 같은 방식, 제목도 같이 보냄)
+    // =====================================================================
+    private static List<Object> classify(List<Map<String, Object>> batch, String key) throws Exception {
+        StringBuilder prompt = new StringBuilder();
+        prompt.append("너는 쇼핑몰 상품 리뷰 분석기다. 아래 리뷰 각각을 분석해라.\n")
+              .append("- sentiment: 긍정/부정/중립 중 하나\n")
+              .append("- pros: 리뷰에서 언급한 장점 (짧은 명사구, 없으면 빈 배열)\n")
+              .append("- cons: 리뷰에서 언급한 단점 (짧은 명사구, 없으면 빈 배열)\n")
+              .append("- complaint_type: cons 중 가장 주된 것의 유형 하나\n")
+              .append("    소음/크기/냄새/가격(구매 가격)/유지비(필터·전기세·소모품)/성능(처리 시간·분쇄 결과)\n")
+              .append("    /관리(세척·눌어붙음)/내구성/배송/사용법/기타\n")
+              .append("    cons가 빈 배열이면 반드시 '없음', cons가 있으면 '없음'을 고르지 마라\n")
+              .append("- severity: 단점의 심각도\n")
+              .append("    치명 = 고장·불량·작동 안 함·안전 문제·환불/반품·설명과 다름 (사지 말아야 할 이유가 되는 것)\n")
+              .append("    아쉬움 = 가격·크기·세척 번거로움·처리 시간처럼 감수할 수 있는 불편\n")
+              .append("    없음 = cons가 빈 배열\n")
+              .append("- evidence: 장점이나 단점이 드러난 문장 하나를 리뷰 원문에서 한 글자도 바꾸지 말고 그대로 복사\n")
+              .append("    (단점이 있으면 단점 문장을 우선. 인사말·도입부·총평 문장은 고르지 마라)\n")
+              .append("리뷰에 없는 내용은 지어내지 마라. 모든 리뷰에 대해 빠짐없이 답해라.\n\n");
+        for (Map<String, Object> r : batch) {
+            prompt.append("[review_id=").append(r.get("reviewId"))
+                  .append(", 별점=").append(r.get("rating")).append("]\n");
+            if (!((String) r.get("title")).isEmpty()) prompt.append("제목: ").append(r.get("title")).append("\n");
+            prompt.append(r.get("content")).append("\n\n");
+        }
+
+        // 요청 본문: Map으로 만들고 MiniJson으로 변환 (문자열 이어붙이기보다 실수가 적음)
+        Map<String, Object> item = new LinkedHashMap<>();
+        item.put("type", "OBJECT");
+        Map<String, Object> props = new LinkedHashMap<>();
+        props.put("review_id", Map.of("type", "STRING"));
+        props.put("sentiment", Map.of("type", "STRING", "enum", List.of("긍정", "부정", "중립")));
+        props.put("pros", Map.of("type", "ARRAY", "items", Map.of("type", "STRING")));
+        props.put("cons", Map.of("type", "ARRAY", "items", Map.of("type", "STRING")));
+        props.put("complaint_type", Map.of("type", "STRING", "enum", List.of(COMPLAINT_TYPES)));
+        props.put("severity", Map.of("type", "STRING", "enum", List.of("치명", "아쉬움", "없음")));
+        props.put("evidence", Map.of("type", "STRING"));
+        item.put("properties", props);
+        item.put("required", new ArrayList<>(props.keySet()));
+
+        return asList(callGemini(prompt.toString(), Map.of("type", "ARRAY", "items", item), key));
+    }
+
+    // =====================================================================
+    // Gemini 공통 호출: 프롬프트 + 응답 스키마 → 파싱된 JSON
+    //   429(한도 초과), 500/503(구글 서버 혼잡)이면 쉬었다가 다시 시도 (최대 6번)
+    // =====================================================================
+    private static Object callGemini(String prompt, Map<String, Object> schema, String key) throws Exception {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("contents", List.of(Map.of("parts", List.of(Map.of("text", prompt)))));
+        body.put("generationConfig", Map.of(
+                "responseMimeType", "application/json",
+                "responseSchema", schema));
+
+        HttpRequest req = HttpRequest.newBuilder()
+                .uri(URI.create("https://generativelanguage.googleapis.com/v1beta/models/"
+                        + GEMINI_MODEL + ":generateContent"))
+                .timeout(Duration.ofSeconds(180))
+                .header("Content-Type", "application/json; charset=UTF-8")
+                .header("x-goog-api-key", key)
+                .POST(HttpRequest.BodyPublishers.ofString(MiniJson.stringify(body)))
+                .build();
+
+        for (int attempt = 1; attempt <= 6; attempt++) {
+            HttpResponse<String> res;
+            try {
+                res = http.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+            } catch (java.net.http.HttpTimeoutException e) {
+                // 구글 서버가 붐벼서 3분 안에 답을 못 준 경우 → 503과 똑같이 다시 시도
+                if (attempt == 6) throw e;
+                System.out.println("    응답 시간 초과, 15초 후 재시도 " + attempt + "/5");
+                Thread.sleep(15_000);
+                continue;
+            }
+            if (res.statusCode() == 200) {
+                // candidates[0].content.parts 중 실제 답(text) 부분을 찾는다
+                Map<String, Object> cand = asMap(asList(asMap(MiniJson.parse(res.body())).get("candidates")).get(0));
+                for (Object p : asList(asMap(cand.get("content")).get("parts"))) {
+                    Map<String, Object> part = asMap(p);
+                    if (part.get("text") != null && !Boolean.TRUE.equals(part.get("thought")))
+                        return MiniJson.parse((String) part.get("text"));
+                }
+                throw new IllegalStateException("응답에 text가 없음: " + res.body());
+            }
+            int code = res.statusCode();
+            if ((code == 429 || code == 500 || code == 503) && attempt < 6) {
+                int wait = 15 * attempt;                    // 15초, 30초, 45초 ... 점점 길게
+                System.out.println("    일시 오류(" + code + "), " + wait + "초 후 재시도 " + attempt + "/5");
+                Thread.sleep(wait * 1000L);
+                continue;
+            }
+            throw new IllegalStateException("Gemini 실패 HTTP " + res.statusCode() + "\n" + res.body());
+        }
+        throw new IllegalStateException("Gemini 재시도 횟수 초과");
+    }
+
+    // =====================================================================
+    // [6] 상품 요약: 리뷰별 분류 결과를 모아서 "구매자가 바로 판단할 수 있는" 형태로 정리
+    //
+    //   숫자(긍정 수, 치명적 단점 수)는 Java가 직접 센다 → AI가 숫자를 지어낼 수 없음
+    //   AI는 비슷한 단점/장점을 묶고, 한 줄 판정과 대표 문장 고르기만 한다
+    //   AI가 고른 리뷰 ID와 인용문은 Java가 다시 검사해서 실제로 있는 것만 남긴다
+    // =====================================================================
+    private static Map<String, Object> summarizeProduct(List<Object> rows, String key) throws Exception {
+        int n = rows.size();
+        int positive = 0;
+        List<Object> critical = new ArrayList<>();
+        Map<String, String> contentById = new HashMap<>();   // 인용문 검사용
+
+        StringBuilder list = new StringBuilder();
+        for (Object o : rows) {
+            Map<String, Object> r = asMap(o);
+            String id = String.valueOf(r.get("reviewId"));
+            String content = String.valueOf(r.get("content"));
+            contentById.put(id, content);
+            if ("긍정".equals(r.get("sentiment"))) positive++;
+            if ("치명".equals(r.get("severity"))) {
+                Map<String, Object> c = new LinkedHashMap<>();
+                c.put("reviewId", id);
+                c.put("rating", r.get("rating"));
+                c.put("cons", r.get("cons"));
+                c.put("evidence", r.get("evidence"));
+                critical.add(c);
+            }
+            // AI에게 줄 한 줄 요약 (본문은 앞 300자만: 요청 크기 절약)
+            String shortContent = content.replaceAll("\\s+", " ");
+            if (shortContent.length() > 300) shortContent = shortContent.substring(0, 300) + "…";
+            list.append("[id=").append(id)
+                .append(" | 별점=").append(r.get("rating"))
+                .append(" | 장점=").append(r.get("pros"))
+                .append(" | 단점=").append(r.get("cons"))
+                .append(" | 심각도=").append(r.get("severity"))
+                .append("] ").append(shortContent).append("\n");
+        }
+
+        String prompt = "아래는 한 상품의 실제 구매자 리뷰 " + n + "개를 분석한 결과다.\n"
+            + "확정된 숫자: 긍정 리뷰 " + positive + "개 / 전체 " + n + "개, 치명적 단점 리뷰 " + critical.size() + "개.\n\n"
+            + "구매를 고민하는 사람에게 보여줄 요약을 만들어라.\n"
+            + "- verdict: 구매자 입장에서 2문장 이내 판정. \"일부 아쉬운 점\"처럼 뭉뚱그리지 말고\n"
+            + "    가장 많이 나온 아쉬운 점 1~2개를 구체적으로 이름을 대서 말해라. 숫자는 위의 확정된 숫자만 써라.\n"
+            + "- cons_top: 심각도가 '아쉬움'인 단점들을 비슷한 것끼리 묶어서 많이 언급된 순서로 최대 3개.\n"
+            + "    label은 구매자가 바로 알아듣는 짧은 말 (예: \"세척이 번거로움\", \"처리 시간이 김\")\n"
+            + "    review_ids에는 그 단점을 말한 리뷰 id를 빠짐없이 전부 넣어라.\n"
+            + "    quotes에는 그 리뷰들의 본문에서 한 글자도 바꾸지 않고 복사한 짧은 문장 2~3개.\n"
+            + "    quotes 조건: 구매 후 실제로 써 보고 그 장점/단점을 직접 말한 문장이어야 한다.\n"
+            + "      - 단점 quotes에 \"걱정없어요\", \"아깝지 않음\"처럼 결국 만족으로 끝나는 문장은 넣지 마라\n"
+            + "      - 장점 quotes에 구매 전 걱정·기대(\"~할까 봐 걱정이었는데요\")나 광고 문구는 넣지 마라\n"
+            + "- pros_top: 장점도 같은 방식으로 최대 3개.\n"
+            + "리뷰에 없는 내용은 지어내지 마라.\n\n"
+            + list;
+
+        // 응답 형식: 묶음(label + review_ids + quotes)의 배열 두 개 + 판정 문장
+        Map<String, Object> group = new LinkedHashMap<>();
+        group.put("type", "OBJECT");
+        Map<String, Object> gp = new LinkedHashMap<>();
+        gp.put("label", Map.of("type", "STRING"));
+        gp.put("review_ids", Map.of("type", "ARRAY", "items", Map.of("type", "STRING")));
+        gp.put("quotes", Map.of("type", "ARRAY", "items", Map.of("type", "STRING")));
+        group.put("properties", gp);
+        group.put("required", List.of("label", "review_ids", "quotes"));
+
+        Map<String, Object> schema = new LinkedHashMap<>();
+        schema.put("type", "OBJECT");
+        Map<String, Object> sp = new LinkedHashMap<>();
+        sp.put("verdict", Map.of("type", "STRING"));
+        sp.put("cons_top", Map.of("type", "ARRAY", "items", group));
+        sp.put("pros_top", Map.of("type", "ARRAY", "items", group));
+        schema.put("properties", sp);
+        schema.put("required", List.of("verdict", "cons_top", "pros_top"));
+
+        System.out.println("\n[6] Gemini 상품 요약 중...");
+        Map<String, Object> ai = asMap(callGemini(prompt, schema, key));
+
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("analyzedCount", n);
+        out.put("positiveCount", positive);
+        out.put("verdict", ai.get("verdict"));
+        out.put("criticalCount", critical.size());
+        out.put("critical", critical);
+        out.put("consTop", checkGroups(asList(ai.get("cons_top")), contentById));
+        out.put("prosTop", checkGroups(asList(ai.get("pros_top")), contentById));
+        return out;
+    }
+
+    /** AI가 만든 묶음 검사: 없는 리뷰 id·원문에 없는 인용문은 버리고, 개수는 Java가 센다 */
+    private static List<Object> checkGroups(List<Object> groups, Map<String, String> contentById) {
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Object o : groups) {
+            Map<String, Object> g = asMap(o);
+            Set<String> ids = new LinkedHashSet<>();
+            for (Object id : asList(g.get("review_ids")))
+                if (contentById.containsKey(String.valueOf(id))) ids.add(String.valueOf(id));
+            if (ids.isEmpty()) continue;
+
+            List<Object> quotes = new ArrayList<>();
+            for (Object q : asList(g.get("quotes"))) {
+                String nq = norm(String.valueOf(q));
+                if (nq.isEmpty()) continue;
+                for (String id : ids) {                      // 그 묶음에 속한 리뷰 원문 안에 있어야 인정
+                    if (norm(contentById.get(id)).contains(nq)) { quotes.add(q); break; }
+                }
+            }
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("label", g.get("label"));
+            m.put("count", ids.size());                    // 몇 명이 말했는지 (Java가 셈)
+            m.put("reviewIds", new ArrayList<>(ids));
+            m.put("quotes", quotes);
+            result.add(m);
+        }
+        // 많이 언급된 순서로 정렬, 최대 3개
+        result.sort((a, b) -> (Integer) b.get("count") - (Integer) a.get("count"));
+        return new ArrayList<>(result.subList(0, Math.min(3, result.size())));
+    }
+
+    /** 콘솔에 "결과 화면 미리보기" 출력 */
+    private static void printSummary(Map<String, Object> s) {
+        System.out.println("\n================ 결과 화면 미리보기 ================");
+        System.out.println("한 줄 판정: " + s.get("verdict"));
+        System.out.println("좋은 리뷰: 본문 리뷰 " + s.get("analyzedCount") + "개 중 긍정 " + s.get("positiveCount") + "개");
+
+        System.out.println("\n큰 단점(치명): " + s.get("criticalCount") + "건");
+        for (Object o : asList(s.get("critical"))) {
+            Map<String, Object> c = asMap(o);
+            System.out.println("  - [" + c.get("rating") + "점] " + c.get("cons") + "  \"" + c.get("evidence") + "\"");
+        }
+
+        String[][] parts = {{"consTop", "아쉬운 점 TOP 3"}, {"prosTop", "좋은 점 TOP 3"}};
+        for (String[] part : parts) {
+            System.out.println("\n" + part[1]);
+            int rank = 1;
+            for (Object o : asList(s.get(part[0]))) {
+                Map<String, Object> g = asMap(o);
+                System.out.println("  " + rank++ + ". " + g.get("label") + " (" + g.get("count") + "명)");
+                for (Object q : asList(g.get("quotes"))) System.out.println("       \"" + q + "\"");
+            }
+        }
+        System.out.println("===================================================");
+    }
+
+    // =====================================================================
+    // [5] 별점 비율 보정
+    //   1~3점을 일부러 많이 모았기 때문에, 그냥 세면 불만 비율이 실제보다 크게 나온다.
+    //   그래서 "별점별 비율"을 따로 구한 뒤, 상품 전체의 실제 별점 비율로 가중 평균한다.
+    //
+    //   예) 5점이 실제 91%, 1점이 1.5%
+    //       5점 리뷰 중 크기 불만 8%, 1점 리뷰 중 크기 불만 40% 라면
+    //       크기 불만 ≈ 0.91×8% + 0.015×40% + ...
+    //   (표본이 하나도 없는 별점은 계산에서 빼고, 남은 별점끼리 비율을 다시 맞춘다)
+    // =====================================================================
+    private static Map<String, Double> weightedPercent(Map<Integer, Map<String, Integer>> byStar,
+                                                       Map<Integer, Integer> nByStar,
+                                                       Map<Integer, Integer> totalByStar) {
+        // 분석된 별점들의 실제 리뷰 수 합계
+        double totalW = 0;
+        for (int star : nByStar.keySet()) totalW += totalByStar.getOrDefault(star, 0);
+
+        Map<String, Double> pct = new LinkedHashMap<>();
+        for (int star : nByStar.keySet()) {
+            double w = totalW == 0 ? 0 : totalByStar.getOrDefault(star, 0) / totalW;  // 이 별점의 실제 비중
+            int n = nByStar.get(star);
+            for (Map.Entry<String, Integer> e : byStar.get(star).entrySet())
+                pct.merge(e.getKey(), w * e.getValue() / n * 100, Double::sum);
+        }
+        // 소수 첫째 자리까지만, 큰 순서로 정렬
+        Map<String, Double> sorted = new LinkedHashMap<>();
+        pct.entrySet().stream()
+           .sorted((a, b) -> Double.compare(b.getValue(), a.getValue()))
+           .forEach(e -> sorted.put(e.getKey(), Math.round(e.getValue() * 10) / 10.0));
+        return sorted;
+    }
+
+    /** 비교용: 공백과 문장부호를 모두 지운다 */
+    private static String norm(String s) {
+        return s.replaceAll("[\\s\\p{Punct}·~…!?。、]", "");
+    }
+
+    // ===================== 작은 보조 함수들 =====================
+
+    /** GET/POST 요청 → 성공이면 본문, 실패면 내용 출력 후 null */
+    private static String send(HttpRequest req) throws Exception {
+        HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
+        if (res.statusCode() / 100 == 2) return res.body();
+        System.out.println("실패 HTTP " + res.statusCode() + "\n" + res.body());
+        return null;
+    }
+
+    private static String countByRating(List<Map<String, Object>> list) {
+        Map<Integer, Integer> m = new TreeMap<>(Comparator.reverseOrder());
+        for (Map<String, Object> r : list) m.merge((Integer) r.get("rating"), 1, Integer::sum);
+        StringBuilder sb = new StringBuilder("(");
+        m.forEach((k, v) -> sb.append(k).append("점 ").append(v).append("개, "));
+        return sb.length() > 1 ? sb.substring(0, sb.length() - 2) + ")" : "()";
+    }
+
+    private static String withPercent(Map<String, Integer> m, int n) {
+        StringBuilder sb = new StringBuilder();
+        m.forEach((k, v) -> {
+            if (v > 0) sb.append(k).append(" ").append(v).append("개(")
+                         .append(Math.round(v * 100.0 / n)).append("%)  ");
+        });
+        return sb.toString();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> asMap(Object o) { return (Map<String, Object>) o; }
+
+    @SuppressWarnings("unchecked")
+    private static List<Object> asList(Object o) { return (List<Object>) o; }
+}

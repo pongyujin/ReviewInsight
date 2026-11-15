@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="Form_Work" width="1228" height="1024" titletext="Form_Work">
+    <Layouts>
+      <Layout width="1228" height="1024" screenid="Desktop_screen"/>
+    </Layouts>
+  </Form>
+</FDL>
