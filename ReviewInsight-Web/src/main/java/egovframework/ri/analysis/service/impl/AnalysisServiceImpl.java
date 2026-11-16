@@ -15,7 +15,7 @@ import egovframework.ri.analysis.service.AnalysisService;
  * 분석 결과를 MariaDB 에서 읽어 넥사크로 화면용 행으로 바꾼다.
  *   ANALYSIS_RESULTS  → ds_Screen (한 줄 판단·만족 수·고장 요약)
  *   ANALYSIS_ITEMS    → ds_Item   (아쉬운 점·좋은 점)
- *   ANALYSIS_EVIDENCE → ds_Evid   (항목을 눌렀을 때 원문 리뷰 + 근거 구절)
+ *   ANALYSIS_EVIDENCE → ds_Evid   (항목을 눌렀을 때 근거 리뷰의 별점·작성일 + 근거 구절. 원문은 저장 안 함)
  *
  * productId = 쇼핑몰 상품번호 (PRODUCTS.MALL_PRODUCT_ID). 그 상품의 가장 최근 완료된 분석을 보여 준다.
  * 데모 데이터는 db/seed.sql 로 넣는다.
@@ -47,6 +47,7 @@ public class AnalysisServiceImpl implements AnalysisService {
         for (String c : new String[] { "STRENGTH", "TRADEOFF", "WARNING", "SAT_CNT", "SAT_TOTAL", "FAIL_CNT",
                 "FAIL_TYPE", "FAIL_PERIOD", "FAIL_Q1", "FAIL_Q1_STAR", "FAIL_Q2", "FAIL_Q2_STAR", "FOOTER" })
             m.put(c, str(r.get(c)));                          // ds_Screen 은 전부 string 컬럼
+        m.put("PRODUCT_URL", url);                            // 팝업의 "원문 보기" 링크
         return m;
     }
 
@@ -82,10 +83,10 @@ public class AnalysisServiceImpl implements AnalysisService {
 
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> r : analysisMapper.selectEvidence(analysisSeq(productId), kind, label)) {
-            String title = str(r.get("TITLE")), content = str(r.get("CONTENT")), quote = str(r.get("QUOTE"));
-            // 근거 구절이 제목에만 있는 리뷰: 제목을 본문 앞에 붙여야 팝업에서 강조할 수 있다
-            if (!quote.isEmpty() && !content.contains(quote) && title.contains(quote))
-                content = title + "\n" + content;
+            String quote = str(r.get("QUOTE"));
+            // 리뷰 원문은 저장하지 않으므로 CONTENT 는 비워 보낸다. 화면은 근거 구절만 보여 주고,
+            // 전체 글은 "원문 보기" 링크(상품 페이지)로 연다.
+            String content = "";
 
             Map<String, Object> m = new LinkedHashMap<>();   // 컬럼 이름·순서 = ds_Evid
             m.put("ITEM_KEY", itemKey);

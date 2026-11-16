@@ -1,32 +1,17 @@
-# ===== Review Insight .gitignore =====
-
-# 맥이 exFAT 디스크에 만드는 숨김 파일 / 맥 폴더 정보
+# macOS
 ._*
 .DS_Store
-.Spotlight-V100/
-.fseventsd/
 
-# Tomcat (용량 크고 컴퓨터마다 따로 두는 실행 프로그램)
+# 빌드 결과
 tools/
-
-# 빌드 결과물 (이클립스가 다시 만듦)
 **/target/
 **/bin/
-**/*.class
-
-# 넥사크로가 실행할 때 만드는 결과물
-ReviewInsight/**/*.js
-!ReviewInsight/_extlib_/**
-
-# ★ 수집 원본 리뷰: 작성자 이름 등 개인정보가 들어 있어서 절대 올리지 않음
-ReviewInsight-Core/reviews*.json
-ReviewInsight-Core/result.json
-
-# 분석 중간 백업본 (필요하면 로컬에만)
-ReviewInsight-Core/analysis_minix_*.json
-
-# 이클립스 실행 설정에 API 키가 들어갈 수 있으므로 제외
+*.class
 *.launch
 
-# DB 비밀번호 (컴퓨터마다 따로 만들어 씀)
+# 비밀번호 (컴퓨터마다 직접 만듦)
 **/db-local.properties
+
+# 리뷰 원문이 들어 있는 데이터 파일 (원문은 보관·배포하지 않음)
+ReviewInsight-Core/*.json
+ReviewInsight-Web/src/main/resources/data/

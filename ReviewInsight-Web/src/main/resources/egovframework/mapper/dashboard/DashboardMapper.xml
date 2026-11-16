@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 대시보드: 숫자 카드 · 최근 분석된 상품 · 내 최근 활동 · 비교 목록 -->
+<mapper namespace="egovframework.ri.dashboard.service.impl.DashboardMapper">
+
+    <!-- 결과가 있는 분석만 "분석된" 것으로 센다 (재사용 요청 행은 결과가 없음) -->
+    <select id="selectCounts" parameterType="string" resultType="map">
+        SELECT (SELECT COUNT(DISTINCT h.PRODUCT_SEQ)
+                  FROM ANALYSIS_HISTORY h JOIN ANALYSIS_RESULTS r ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ
+                 WHERE h.STATUS_CD = 'DONE')                                              AS PRODUCT_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE USER_ID = #{userId})          AS MY_REQ_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE USER_ID = #{userId} AND REQ_DT &gt;= CURDATE())                    AS TODAY_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE USER_ID = #{userId} AND STATUS_CD NOT IN ('DONE', 'FAILED'))       AS RUNNING_CNT
+    </select>
+
+    <!-- 상품마다 가장 최근의 완료된 분석 1개 -->
+    <select id="selectRecentProducts" resultType="map">
+        SELECT p.MALL_PRODUCT_ID                                  AS PRODUCT_ID,
+               p.PRODUCT_NM                                       AS PRODUCT_NM,
+               IFNULL(h.VALID_CNT, 0)                             AS VALID_CNT,
+               IFNULL(r.POSITIVE_CNT, 0)                          AS POSITIVE_CNT,
+               IFNULL((SELECT CONCAT(i.LABEL, ' · ', i.MENTION_CNT, '개 리뷰')
+                         FROM ANALYSIS_ITEMS i
+                        WHERE i.ANALYSIS_SEQ = h.ANALYSIS_SEQ AND i.KIND_CD = 'CON'
+                        ORDER BY i.SORT_NO LIMIT 1), '-')         AS MAIN_ISSUE,
+               DATE_FORMAT(h.DONE_DT, '%Y.%m.%d')                 AS ANALYZED_DT
+          FROM ANALYSIS_HISTORY h
+          JOIN ANALYSIS_RESULTS r ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ
+          JOIN PRODUCTS p         ON p.PRODUCT_SEQ  = h.PRODUCT_SEQ
+         WHERE h.ANALYSIS_SEQ IN (SELECT MAX(h2.ANALYSIS_SEQ)
+                                    FROM ANALYSIS_HISTORY h2
+                                    JOIN ANALYSIS_RESULTS r2 ON r2.ANALYSIS_SEQ = h2.ANALYSIS_SEQ
+                                   WHERE h2.STATUS_CD = 'DONE'
+                                   GROUP BY h2.PRODUCT_SEQ)
+         ORDER BY h.DONE_DT DESC
+         LIMIT 10
+    </select>
+
+    <select id="selectMyActivity" parameterType="string" resultType="map">
+        SELECT p.PRODUCT_NM, h.STATUS_CD, IFNULL(h.REUSED_SEQ, 0) AS REUSED_SEQ,
+               DATE_FORMAT(h.REQ_DT, '%m.%d %H:%i') AS TIME_TXT
+          FROM ANALYSIS_HISTORY h JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
+         WHERE h.USER_ID = #{userId}
+         ORDER BY h.ANALYSIS_SEQ DESC
+         LIMIT 6
+    </select>
+
+    <select id="selectMyWatch" parameterType="string" resultType="map">
+        SELECT p.MALL_PRODUCT_ID AS PRODUCT_ID, p.PRODUCT_NM
+          FROM WATCHLIST w JOIN PRODUCTS p ON p.PRODUCT_SEQ = w.PRODUCT_SEQ
+         WHERE w.USER_ID = #{userId}
+         ORDER BY w.REG_DT DESC
+    </select>
+</mapper>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 새 상품 분석: 요청 접수 · 진행 상태 · 결과 저장 -->
+<mapper namespace="egovframework.ri.analysis.job.AnalysisJobMapper">
+
+    <!-- ===================== 상품 ===================== -->
+    <select id="selectProduct" parameterType="string" resultType="map">
+        SELECT PRODUCT_SEQ, PRODUCT_NM FROM PRODUCTS WHERE MALL_PRODUCT_ID = #{mallProductId}
+    </select>
+
+    <insert id="insertProduct" parameterType="map" useGeneratedKeys="true" keyProperty="productSeq" keyColumn="PRODUCT_SEQ">
+        INSERT INTO PRODUCTS (MALL_PRODUCT_ID, PRODUCT_NM, PRODUCT_URL, REG_USER_ID)
+        VALUES (#{mallProductId}, #{productNm}, #{productUrl}, #{userId})
+    </insert>
+
+    <update id="updateProduct" parameterType="map">
+        UPDATE PRODUCTS
+        <set>
+            <if test="productNm != null and productNm != ''">PRODUCT_NM = #{productNm},</if>
+            <if test="productUrl != null">PRODUCT_URL = #{productUrl},</if>
+            <if test="star5 != null">TOTAL_STAR5 = #{star5}, TOTAL_STAR4 = #{star4}, TOTAL_STAR3 = #{star3},
+                                     TOTAL_STAR2 = #{star2}, TOTAL_STAR1 = #{star1},</if>
+        </set>
+        WHERE PRODUCT_SEQ = #{productSeq}
+    </update>
+
+    <!-- ===================== 요청 · 진행 ===================== -->
+    <select id="countTodayRequests" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE USER_ID = #{userId} AND REQ_DT &gt;= CURDATE()
+    </select>
+
+    <select id="countUser" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM USERS WHERE USER_ID = #{userId} AND USE_YN = 'Y'
+    </select>
+
+    <!-- 최근 며칠 안에 끝난, 결과가 있는 분석 -->
+    <select id="selectRecentDone" resultType="long">
+        SELECT h.ANALYSIS_SEQ
+          FROM ANALYSIS_HISTORY h
+         WHERE h.PRODUCT_SEQ = #{productSeq}
+           AND h.STATUS_CD = 'DONE'
+           AND h.DONE_DT &gt;= NOW() - INTERVAL #{days} DAY
+           AND EXISTS (SELECT 1 FROM ANALYSIS_RESULTS r WHERE r.ANALYSIS_SEQ = h.ANALYSIS_SEQ)
+         ORDER BY h.DONE_DT DESC
+         LIMIT 1
+    </select>
+
+    <insert id="insertHistory" parameterType="map" useGeneratedKeys="true" keyProperty="analysisSeq" keyColumn="ANALYSIS_SEQ">
+        INSERT INTO ANALYSIS_HISTORY (PRODUCT_SEQ, USER_ID, ANALYSIS_TYPE, STATUS_CD, REQ_SAMPLE_CNT,
+                                      PROGRESS_PCT, STEP_TXT, AI_MODEL, REUSED_SEQ, DONE_DT)
+        VALUES (#{productSeq}, #{userId}, #{analysisType}, #{statusCd}, #{reqSampleCnt},
+                #{progressPct}, #{stepTxt}, #{aiModel}, #{reusedSeq},
+                <choose><when test="statusCd == 'DONE'">NOW()</when><otherwise>NULL</otherwise></choose>)
+    </insert>
+
+    <update id="updateHistory" parameterType="map">
+        UPDATE ANALYSIS_HISTORY
+        <set>
+            <if test="statusCd != null">STATUS_CD = #{statusCd},</if>
+            <if test="progressPct != null">PROGRESS_PCT = #{progressPct},</if>
+            <if test="stepTxt != null">STEP_TXT = #{stepTxt},</if>
+            <if test="collectedCnt != null">COLLECTED_CNT = #{collectedCnt},</if>
+            <if test="validCnt != null">VALID_CNT = #{validCnt},</if>
+            <if test="exclNoTextCnt != null">EXCL_NO_TEXT_CNT = #{exclNoTextCnt},</if>
+            <if test="exclSponsorCnt != null">EXCL_SPONSOR_CNT = #{exclSponsorCnt},</if>
+            <if test="sampleCnt != null">SAMPLE_CNT = #{sampleCnt},</if>
+            <if test="aiCallDone != null">AI_CALL_DONE = #{aiCallDone},</if>
+            <if test="aiCallTotal != null">AI_CALL_TOTAL = #{aiCallTotal},</if>
+            <if test="errorMsg != null">ERROR_MSG = #{errorMsg},</if>
+            <if test="statusCd == 'DONE' or statusCd == 'FAILED'">DONE_DT = NOW(),</if>
+        </set>
+        WHERE ANALYSIS_SEQ = #{analysisSeq}
+    </update>
+
+    <update id="failUnfinished">
+        UPDATE ANALYSIS_HISTORY
+           SET STATUS_CD = 'FAILED', ERROR_MSG = '서버가 다시 시작되어 분석이 중단됐어요. 다시 요청해 주세요.', DONE_DT = NOW()
+         WHERE STATUS_CD NOT IN ('DONE', 'FAILED')
+    </update>
+
+    <sql id="historyCols">
+        h.ANALYSIS_SEQ, h.STATUS_CD, h.PROGRESS_PCT, IFNULL(h.STEP_TXT, '') AS STEP_TXT,
+        IFNULL(h.COLLECTED_CNT, -1) AS COLLECTED_CNT, IFNULL(h.VALID_CNT, -1) AS VALID_CNT,
+        IFNULL(h.SAMPLE_CNT, -1) AS SAMPLE_CNT, IFNULL(h.REQ_SAMPLE_CNT, 0) AS REQ_SAMPLE_CNT,
+        h.AI_CALL_DONE, IFNULL(h.AI_CALL_TOTAL, 0) AS AI_CALL_TOTAL,
+        IFNULL(h.ERROR_MSG, '') AS ERROR_MSG, IFNULL(h.REUSED_SEQ, 0) AS REUSED_SEQ,
+        DATE_FORMAT(h.REQ_DT, '%m.%d %H:%i') AS REQ_TIME,
+        p.MALL_PRODUCT_ID, p.PRODUCT_NM
+    </sql>
+
+    <select id="selectHistory" resultType="map">
+        SELECT <include refid="historyCols"/>
+          FROM ANALYSIS_HISTORY h JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
+         WHERE h.ANALYSIS_SEQ = #{analysisSeq} AND h.USER_ID = #{userId}
+    </select>
+
+    <select id="selectLatestHistory" parameterType="string" resultType="map">
+        SELECT <include refid="historyCols"/>
+          FROM ANALYSIS_HISTORY h JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
+         WHERE h.USER_ID = #{userId}
+         ORDER BY h.ANALYSIS_SEQ DESC
+         LIMIT 1
+    </select>
+
+    <select id="selectMyHistory" parameterType="string" resultType="map">
+        SELECT <include refid="historyCols"/>
+          FROM ANALYSIS_HISTORY h JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
+         WHERE h.USER_ID = #{userId}
+         ORDER BY h.ANALYSIS_SEQ DESC
+         LIMIT 10
+    </select>
+
+    <!-- ===================== 결과 저장 ===================== -->
+    <!-- 같은 리뷰(상품+리뷰번호)가 이미 있으면 내용만 갱신 -->
+    <insert id="upsertReviews">
+        INSERT INTO REVIEWS (PRODUCT_SEQ, MALL_REVIEW_ID, RATING, TITLE, CONTENT, REVIEWED_AT, HAS_PHOTO_YN, EXCLUDE_CD, COLLECT_SOURCE)
+        VALUES
+        <foreach collection="list" item="r" separator=",">
+            (#{productSeq}, #{r.mallReviewId}, #{r.rating}, #{r.title}, #{r.content}, #{r.reviewedAt},
+             #{r.hasPhotoYn}, #{r.excludeCd}, #{r.collectSource})
+        </foreach>
+        ON DUPLICATE KEY UPDATE RATING = VALUES(RATING), CONTENT = VALUES(CONTENT), REVIEWED_AT = VALUES(REVIEWED_AT),
+                                HAS_PHOTO_YN = VALUES(HAS_PHOTO_YN), EXCLUDE_CD = VALUES(EXCLUDE_CD),
+                                COLLECT_SOURCE = VALUES(COLLECT_SOURCE), COLLECTED_AT = NOW()
+    </insert>
+
+    <select id="selectReviewSeqs" parameterType="long" resultType="map">
+        SELECT MALL_REVIEW_ID, REVIEW_SEQ FROM REVIEWS WHERE PRODUCT_SEQ = #{productSeq}
+    </select>
+
+    <insert id="insertResult" parameterType="map">
+        INSERT INTO ANALYSIS_RESULTS (ANALYSIS_SEQ, STRENGTH_TXT, TRADEOFF_TXT, WARNING_TXT, POSITIVE_CNT, FAIL_CNT,
+                                      FAIL_TYPE_TXT, FAIL_PERIOD_TXT, LIMIT_TXT,
+                                      FAIL_Q1_REVIEW_SEQ, FAIL_Q1_TXT, FAIL_Q2_REVIEW_SEQ, FAIL_Q2_TXT)
+        VALUES (#{analysisSeq}, #{strength}, #{tradeoff}, #{warning}, #{positiveCnt}, #{failCnt},
+                #{failType}, #{failPeriod}, #{limitTxt},
+                #{q1ReviewSeq}, #{q1Txt}, #{q2ReviewSeq}, #{q2Txt})
+    </insert>
+
+    <insert id="insertItem" parameterType="map" useGeneratedKeys="true" keyProperty="itemSeq" keyColumn="ITEM_SEQ">
+        INSERT INTO ANALYSIS_ITEMS (ANALYSIS_SEQ, KIND_CD, LABEL, MENTION_CNT, SORT_NO, SHOW_YN, CONFLICT_LABEL, QUOTE_REVIEW_SEQ, QUOTE_TXT)
+        VALUES (#{analysisSeq}, #{kindCd}, #{label}, #{mentionCnt}, #{sortNo}, 'Y', #{conflictLabel}, #{quoteReviewSeq}, #{quoteTxt})
+    </insert>
+
+    <insert id="insertEvidence">
+        INSERT IGNORE INTO ANALYSIS_EVIDENCE (ITEM_SEQ, REVIEW_SEQ, QUOTE_TXT, DETAIL_TXT)
+        VALUES
+        <foreach collection="list" item="e" separator=",">
+            (#{itemSeq}, #{e.reviewSeq}, #{e.quoteTxt}, #{e.detailTxt})
+        </foreach>
+    </insert>
+</mapper>

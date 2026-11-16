@@ -11,6 +11,7 @@
           FROM ANALYSIS_HISTORY h
           JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
          WHERE h.STATUS_CD = 'DONE'
+           AND EXISTS (SELECT 1 FROM ANALYSIS_RESULTS r WHERE r.ANALYSIS_SEQ = h.ANALYSIS_SEQ)   -- 재사용 요청 행은 결과가 없음
         <if test="productId != null and productId != ''">
            AND p.MALL_PRODUCT_ID = #{productId}
         </if>
@@ -64,8 +65,6 @@
     <select id="selectEvidence" resultType="map">
         SELECT r.RATING                                  AS RATING,
                IFNULL(DATE_FORMAT(r.REVIEWED_AT, '%Y-%m-%d'), '') AS REVIEWED_AT,
-               IFNULL(r.TITLE, '')                       AS TITLE,
-               IFNULL(r.CONTENT, '')                     AS CONTENT,
                e.QUOTE_TXT                               AS QUOTE,
                IFNULL(e.DETAIL_TXT, '')                  AS DETAIL
           FROM ANALYSIS_ITEMS i

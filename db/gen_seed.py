@@ -8,6 +8,7 @@ analysis_minix.json (PipelineTest 결과) → db/seed.sql
 seed.sql 은 DBeaver 에서 Alt+X 로 실행하면 데모 상품(미닉스) 분석 결과를 DB 에 넣는다.
 여러 번 실행해도 같은 결과가 되도록, 이 상품의 기존 데이터를 지우고 다시 넣는다.
 리뷰 작성자 이름 등 개인정보는 JSON 에도 없고 여기서도 쓰지 않는다.
+리뷰 원문도 넣지 않는다 (별점·작성일·근거 구절만). JSON 원본은 git 에 올리지 않는다.
 """
 import json, os, sys
 from datetime import datetime, timezone, timedelta
@@ -104,8 +105,9 @@ w('')
 w('-- 리뷰 원문 (유효 리뷰 %d개)' % len(d['reviews']))
 rows = []
 for r in d['reviews']:
+    # 원문(TITLE·CONTENT)은 저장하지 않는다. 근거 구절만 ANALYSIS_EVIDENCE 에 남긴다.
     rows.append('(@p, %s, %s, %s, %s, %s, %s, NULL, %s)' % (
-        q(r['reviewId']), q(r['rating']), q(r.get('title') or None), q(r.get('content')),
+        q(r['reviewId']), q(r['rating']), 'NULL', 'NULL',
         q(kst(r.get('reviewedAt'))), q('Y' if r.get('hasPhoto') else 'N'),
         q(', '.join(r.get('sources') or [])[:200])))
 for i in range(0, len(rows), 50):
@@ -131,7 +133,7 @@ w('INSERT INTO ANALYSIS_RESULTS (ANALYSIS_SEQ, STRENGTH_TXT, TRADEOFF_TXT, WARNI
 w('                              FAIL_Q1_REVIEW_SEQ, FAIL_Q1_TXT, FAIL_Q2_REVIEW_SEQ, FAIL_Q2_TXT)')
 w('VALUES (@a, %s, %s, %s, %d, %d, %s, %s, %s, %s, %s, %s, %s);' % (
     q(h['strength']), q(h['tradeoff']), q(h['warning']), sc['satisfied']['count'], f['count'],
-    q(f['typeLine']), q(f['periodLine']), q(sc['footer']), *fqv(0), *fqv(1)))
+    q(f['typeLine']), q(f['periodLine']), q(sc['footer'] + ' · 리뷰 원문은 보관 안 함'), *fqv(0), *fqv(1)))
 w('')
 
 def evidence(pairs):
@@ -139,7 +141,7 @@ def evidence(pairs):
     vals = []
     for mid, quote, detail in pairs:
         content = (reviews.get(mid) or {}).get('content') or ''
-        vals.append('(@i, %s, %s, %s)' % (rv(mid), q(exact_span(content, quote or '')[:500]), q(detail)))
+        vals.append('(@i, %s, %s, %s)' % (rv(mid), q(exact_span(content, quote or '')[:120]), q(detail)))
     if vals:
         w('INSERT INTO ANALYSIS_EVIDENCE (ITEM_SEQ, REVIEW_SEQ, QUOTE_TXT, DETAIL_TXT) VALUES')
         w(',\n'.join(vals) + ';')

@@ -9,14 +9,14 @@
         <Button id="btn_Noti" text="알림" left="1132" top="14" width="68" height="36" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="transparent" border="0px none" borderRadius="8px" taborder="0"/>
         <Static id="sta_HeadLine" left="0" top="64" width="1228" height="1" background="#EDEDED" border="0px none" borderRadius="0px"/>
         <Static id="sta_Title" text="새 상품 분석" left="28" top="88" width="300" height="28" font="bold 18px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_TitleSub" text="쿠팡 상품 URL을 넣으면 리뷰를 모아 AI가 장단점과 불만 유형을 정리해요." left="28" top="118" width="700" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_TitleSub" text="네이버 쇼핑 상품 URL을 넣으면 리뷰를 모아 AI가 장단점과 고장 경험을 정리해요." left="28" top="118" width="700" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_ReqBg" left="28" top="152" width="760" height="236" background="#F9F9FA" border="0px none" borderRadius="16px"/>
         <Static id="sta_ReqTitle" text="1. 상품 URL 입력" left="52" top="172" width="300" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_UrlLbl" text="쿠팡 상품 URL" left="52" top="200" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Edit id="edt_Url" left="52" top="222" width="560" height="44" displaynulltext="https://www.coupang.com/vp/products/..." font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="1"/>
+        <Static id="sta_UrlLbl" text="네이버 상품 URL (스마트스토어 · 브랜드스토어 · 가격비교)" left="52" top="200" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Edit id="edt_Url" left="52" top="222" width="560" height="44" displaynulltext="https://smartstore.naver.com/가게이름/products/..." font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="1"/>
         <Button id="btn_Analyze" text="분석 시작" left="624" top="222" width="140" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Analyze_onclick" taborder="2"/>
         <Static id="sta_SizeLbl" text="분석할 리뷰 수 (별점 비율대로 표본 추출)" left="52" top="282" width="400" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Radio id="rdo_Size" left="52" top="304" width="600" height="36" innerdataset="ds_Size" codecolumn="CODE" datacolumn="NAME" direction="vertical" rowcount="1" value="400" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="transparent" border="0px none" taborder="3"/>
+        <Radio id="rdo_Size" left="52" top="304" width="600" height="36" innerdataset="ds_Size" codecolumn="CODE" datacolumn="NAME" direction="vertical" rowcount="1" value="200" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="transparent" border="0px none" taborder="3"/>
         <Static id="sta_ReqNote" text="이미 분석한 상품이면 수집과 AI 분석을 건너뛰고 저장된 결과를 바로 보여 줘요." left="52" top="352" width="700" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_StatusBg" left="28" top="408" width="760" height="340" background="#F9F9FA" border="0px none" borderRadius="16px"/>
         <Static id="sta_StatusTitle" text="2. 진행 상태" left="52" top="428" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
@@ -72,7 +72,7 @@
             <Format id="default">
               <Columns><Column size="244"/><Column size="100"/></Columns>
               <Rows><Row size="30"/><Row size="34"/></Rows>
-              <Band id="body"><Cell row="0" text="bind:PRODUCT_NM" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" background="transparent" border="0px none"/><Cell row="1" text="bind:REQ_TIME" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/><Cell col="1" rowspan="2" text="bind:STATE" color="expr:STATE=='완료'?'#146C3E':STATE=='진행 중'?'#0B4F75':STATE=='수집 실패'?'#9B1C1C':'#3A3A3A'" font="bold 12px/normal &quot;Pretendard&quot;" textAlign="right" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/></Band>
+              <Band id="body"><Cell row="0" text="bind:PRODUCT_NM" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" background="transparent" border="0px none"/><Cell row="1" text="bind:REQ_TIME" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/><Cell col="1" rowspan="2" text="bind:STATE" color="expr:STATE=='완료'?'#146C3E':STATE=='진행 중'?'#0B4F75':STATE=='실패'?'#9B1C1C':'#3A3A3A'" font="bold 12px/normal &quot;Pretendard&quot;" textAlign="right" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/></Band>
             </Format>
           </Formats>
         </Grid>
@@ -86,9 +86,9 @@
           <Column id="NAME" type="STRING" size="50"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="CODE">400</Col><Col id="NAME">400개 (권장 · 오차 ±5%)</Col></Row>
-          <Row><Col id="CODE">200</Col><Col id="NAME">200개 (오차 ±7%)</Col></Row>
-          <Row><Col id="CODE">100</Col><Col id="NAME">100개 (빠른 확인)</Col></Row>
+          <Row><Col id="CODE">100</Col><Col id="NAME">100개 (빠른 확인 · 약 3분)</Col></Row>
+          <Row><Col id="CODE">200</Col><Col id="NAME">200개 (권장)</Col></Row>
+          <Row><Col id="CODE">300</Col><Col id="NAME">300개 (자세히)</Col></Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_Request">
@@ -98,10 +98,8 @@
           <Column id="PRODUCT_NM" type="STRING" size="200"/>
           <Column id="STATUS" type="STRING" size="20"/>
           <Column id="PROGRESS" type="INT" size="10"/>
+          <Column id="ERROR_MSG" type="STRING" size="1000"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="REQ_ID">R1105</Col><Col id="PRODUCT_ID">8658187977</Col><Col id="PRODUCT_NM">미닉스 더 플렌더 PRO 음식물 처리기</Col><Col id="STATUS">ANALYZING</Col><Col id="PROGRESS">60</Col></Row>
-        </Rows>
       </Dataset>
       <Dataset id="ds_Step">
         <ColumnInfo>
@@ -110,40 +108,21 @@
           <Column id="STATE_TXT" type="STRING" size="50"/>
           <Column id="KIND" type="STRING" size="10"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="NAME">URL 확인</Col><Col id="DESC_TXT">상품 ID 8658187977</Col><Col id="STATE_TXT">완료</Col><Col id="KIND">DONE</Col></Row>
-          <Row><Col id="NAME">리뷰 수집</Col><Col id="DESC_TXT">Apify로 원문 수집</Col><Col id="STATE_TXT">완료</Col><Col id="KIND">DONE</Col></Row>
-          <Row><Col id="NAME">정제 · 표본</Col><Col id="DESC_TXT">빈 리뷰 제외, 400개 추출</Col><Col id="STATE_TXT">완료</Col><Col id="KIND">DONE</Col></Row>
-          <Row><Col id="NAME">AI 분석</Col><Col id="DESC_TXT">Gemini로 50개씩 분류</Col><Col id="STATE_TXT">5 / 8 요청</Col><Col id="KIND">NOW</Col></Row>
-          <Row><Col id="NAME">결과 저장</Col><Col id="DESC_TXT">DB 저장 후 화면 표시</Col><Col id="STATE_TXT">대기</Col><Col id="KIND">WAIT</Col></Row>
-        </Rows>
       </Dataset>
       <Dataset id="ds_Count">
         <ColumnInfo>
           <Column id="LABEL" type="STRING" size="50"/>
           <Column id="VALUE" type="STRING" size="50"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="LABEL">수집한 리뷰</Col><Col id="VALUE">1,250건</Col></Row>
-          <Row><Col id="LABEL">본문 있는 리뷰</Col><Col id="VALUE">830건</Col></Row>
-          <Row><Col id="LABEL">분석 표본</Col><Col id="VALUE">400건</Col></Row>
-          <Row><Col id="LABEL">AI 요청</Col><Col id="VALUE">5 / 8회</Col></Row>
-        </Rows>
       </Dataset>
       <Dataset id="ds_Hist">
         <ColumnInfo>
           <Column id="REQ_ID" type="STRING" size="20"/>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
           <Column id="PRODUCT_NM" type="STRING" size="200"/>
           <Column id="REQ_TIME" type="STRING" size="20"/>
           <Column id="STATE" type="STRING" size="20"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="REQ_ID">R1105</Col><Col id="PRODUCT_NM">음식물 처리기 PRO</Col><Col id="REQ_TIME">방금 전</Col><Col id="STATE">진행 중</Col></Row>
-          <Row><Col id="REQ_ID">R1102</Col><Col id="PRODUCT_NM">무선청소기 A</Col><Col id="REQ_TIME">11.02 14:20</Col><Col id="STATE">완료</Col></Row>
-          <Row><Col id="REQ_ID">R1101</Col><Col id="PRODUCT_NM">가습기 B</Col><Col id="REQ_TIME">11.01 09:12</Col><Col id="STATE">완료</Col></Row>
-          <Row><Col id="REQ_ID">R1025</Col><Col id="PRODUCT_NM">공기청정기 D</Col><Col id="REQ_TIME">10.25 18:40</Col><Col id="STATE">수집 실패</Col></Row>
-          <Row><Col id="REQ_ID">R1029</Col><Col id="PRODUCT_NM">커피머신 C</Col><Col id="REQ_TIME">10.29 11:05</Col><Col id="STATE">결과 재사용</Col></Row>
-        </Rows>
       </Dataset>
       <Dataset id="ds_AnalyzeIn">
         <ColumnInfo>
@@ -154,15 +133,17 @@
     </Objects>
     <Script type="xscript5.1"><![CDATA[
 /***********************************************************************
- * 화면명 : 새 상품 분석 + 수집 상태 (frm_NewAnalysis)
- * 설명   : 쿠팡 URL 과 분석할 리뷰 수를 받아 분석을 요청하고,
- *          수집 → 정제·표본 → AI 분석 → 저장 진행 상태를 보여 준다.
+ * 화면명 : 새 상품 분석 + 진행 상태 (frm_NewAnalysis)
+ * 설명   : 네이버 상품 URL 과 분석할 리뷰 수를 받아 분석을 요청하고,
+ *          URL 확인 → 리뷰 수집 → 정제·표본 → AI 분석 → 결과 저장 진행 상태를 보여 준다.
  *          진행 중이면 3초마다 서버에 상태를 다시 물어본다(폴링).
- * 데이터 : 지금은 예시 데이터. 서버 연결 후 transaction 주석을 푼다.
+ * 서버   : analysis/requestAnalysis.do, analysis/selectStatus.do
  ***********************************************************************/
 
 this.POLL_TIMER_ID = 1;      // 상태 새로고침 타이머 번호
 this.POLL_INTERVAL = 3000;   // 3초마다
+this.reqId = "";             // 지금 보고 있는 요청 번호 (빈 값이면 가장 최근 요청)
+this.lastStatus = "";        // 직전 상태 (끝나는 순간을 알아채려고)
 
 // 단계 종류별 색 (완료 / 진행 중 / 대기)
 this.STEP_STYLE = {
@@ -177,55 +158,59 @@ this.STATUS_TEXT = {
     COLLECTING: "리뷰 수집 중",
     CLEANING  : "정제 · 표본 추출 중",
     ANALYZING : "AI 분석 중",
+    SAVING    : "결과 저장 중",
     DONE      : "분석 완료",
-    FAILED    : "수집 실패"
+    FAILED    : "실패"
 };
 
 /* ------------------------------------------------------------------
- * 화면 로드
+ * 화면 로드 / 닫기
  * ------------------------------------------------------------------ */
 this.frm_NewAnalysis_onload = function(obj, e)
 {
+    this.fn_clearStatus();
     this.fn_searchStatus();
 };
 
-/* 화면을 닫을 때 타이머 정리 (안 하면 계속 서버를 부른다) */
 this.frm_NewAnalysis_onclose = function(obj, e)
 {
     this.killTimer(this.POLL_TIMER_ID);
 };
 
 /* ------------------------------------------------------------------
- * 진행 상태 조회
+ * 진행 상태 조회 (reqId 가 비면 가장 최근 요청)
  * ------------------------------------------------------------------ */
 this.fn_searchStatus = function()
 {
-    // [서버 연결 후 사용] 현재 요청의 상태 · 단계 · 숫자 · 내 요청 목록
-    // this.transaction("selectStatus", "svcUrl::analysis/selectStatus.do", "",
-    //     "ds_Request=ds_Request ds_Step=ds_Step ds_Count=ds_Count ds_Hist=ds_Hist",
-    //     "", "fn_callback");
-    // return;
-
-    this.fn_drawStatus();
+    var app = nexacro.getApplication();
+    this.transaction("selectStatus", "svcUrl::analysis/selectStatus.do", "",
+        "ds_Request=ds_Request ds_Step=ds_Step ds_Count=ds_Count ds_Hist=ds_Hist",
+        "reqId=" + nexacro.wrapQuote(this.reqId) + " userId=" + nexacro.wrapQuote(app.gv_userId || ""),
+        "fn_callback");
 };
 
 this.fn_callback = function(svcId, errorCode, errorMsg)
 {
     if (errorCode < 0) {
         this.killTimer(this.POLL_TIMER_ID);
-        this.alert("서버 요청 중 오류가 발생했어요.\n" + errorMsg);
+        this.alert(errorMsg || "서버 요청 중 오류가 발생했어요.");
         return;
     }
     switch (svcId) {
-        case "requestAnalysis":   // 분석 요청 접수 → 상태 조회 시작
-            this.fn_searchStatus();
-            this.setTimer(this.POLL_TIMER_ID, this.POLL_INTERVAL);
+        case "requestAnalysis":   // 접수됨 → 그 요청을 보면서 3초마다 새로고침
+            this.reqId = this.ds_Request.getColumn(0, "REQ_ID");
+            this.lastStatus = "";
+            this.fn_drawStatus();
+            if (this.ds_Request.getColumn(0, "STATUS") == "DONE") {
+                this.fn_askOpenResult("최근에 분석한 상품이라 저장된 결과를 바로 보여 드릴게요.");
+            } else {
+                this.setTimer(this.POLL_TIMER_ID, this.POLL_INTERVAL);
+            }
             break;
         case "selectStatus":
+            if (this.reqId == "" && this.ds_Request.rowcount > 0)
+                this.reqId = this.ds_Request.getColumn(0, "REQ_ID");
             this.fn_drawStatus();
-            break;
-        case "requestCsv":
-            this.alert("관리자에게 CSV 등록을 요청했어요.");
             break;
     }
 };
@@ -239,22 +224,36 @@ this.frm_NewAnalysis_ontimer = function(obj, e)
 /* ------------------------------------------------------------------
  * 진행 상태 그리기: 배지, 진행률, 단계 5개, 숫자 4개
  * ------------------------------------------------------------------ */
+this.fn_clearStatus = function()
+{
+    this.sta_ProductNm.set_text("아직 요청한 분석이 없어요. 위에 상품 주소를 넣어 주세요.");
+    this.sta_Badge.set_text("");
+    this.sta_ProgFill.set_width(0);
+    for (var i = 0; i < 5; i++) {
+        this["sta_StepNm" + i].set_text("");
+        this["sta_StepDesc" + i].set_text("");
+        this["sta_StepState" + i].set_text("");
+        this["sta_StepDot" + i].set_text(String(i + 1));
+        this["sta_StepDot" + i].set_background(this.STEP_STYLE.WAIT.dotBg);
+    }
+    for (var j = 0; j < 4; j++) {
+        this["sta_CntLbl" + j].set_text("");
+        this["sta_CntVal" + j].set_text("");
+    }
+};
+
 this.fn_drawStatus = function()
 {
-    if (this.ds_Request.rowcount == 0) return;
+    if (this.ds_Request.rowcount == 0) { this.fn_clearStatus(); return; }
 
     var status   = this.ds_Request.getColumn(0, "STATUS");
     var progress = this.ds_Request.getColumn(0, "PROGRESS") || 0;
 
-    // 상품명 · 배지
     this.sta_ProductNm.set_text(this.ds_Request.getColumn(0, "PRODUCT_NM"));
-    this.sta_Badge.set_text((this.STATUS_TEXT[status] || status) + " · " + progress + "%");
-
-    // 진행률 막대 (트랙 너비 712px 기준)
+    this.sta_Badge.set_text((this.STATUS_TEXT[status] || status) + (status == "FAILED" ? "" : " · " + progress + "%"));
     this.sta_ProgFill.set_width(Math.round(712 * progress / 100));
 
-    // 단계 5개
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 5 && i < this.ds_Step.rowcount; i++) {
         var kind = this.ds_Step.getColumn(i, "KIND") || "WAIT";
         var st = this.STEP_STYLE[kind];
         this["sta_StepBg" + i].set_background(st.bg);
@@ -266,18 +265,37 @@ this.fn_drawStatus = function()
         this["sta_StepState" + i].set_text(this.ds_Step.getColumn(i, "STATE_TXT"));
         this["sta_StepState" + i].set_color(st.state);
     }
-
-    // 숫자 4개
-    for (var j = 0; j < 4; j++) {
+    for (var j = 0; j < 4 && j < this.ds_Count.rowcount; j++) {
         this["sta_CntLbl" + j].set_text(this.ds_Count.getColumn(j, "LABEL"));
         this["sta_CntVal" + j].set_text(this.ds_Count.getColumn(j, "VALUE"));
     }
 
-    // 끝났거나 실패하면 새로고침 중지
-    if (status == "DONE" || status == "FAILED") {
+    var running = (status != "DONE" && status != "FAILED");
+    var wasRunning = (this.lastStatus != "" && this.lastStatus != "DONE" && this.lastStatus != "FAILED");
+    if (running) {
+        this.setTimer(this.POLL_TIMER_ID, this.POLL_INTERVAL);       // 화면을 다시 열었을 때도 이어서 새로고침
+    } else {
         this.killTimer(this.POLL_TIMER_ID);
-        this.btn_CsvReq.set_enable(status == "FAILED");
+        // 지켜보던 분석이 방금 끝났을 때만 알린다
+        if (wasRunning && status == "DONE") this.fn_askOpenResult("분석이 끝났어요.");
+        if (wasRunning && status == "FAILED") this.alert("분석이 중단됐어요.\n" + (this.ds_Request.getColumn(0, "ERROR_MSG") || ""));
     }
+    this.lastStatus = status;
+};
+
+/* 결과 화면 열기 */
+this.fn_askOpenResult = function(msg)
+{
+    if (this.confirm(msg + "\n분석 결과를 볼까요?"))
+        this.fn_openResult(this.ds_Request.getColumn(0, "PRODUCT_ID"));
+};
+
+this.fn_openResult = function(productId)
+{
+    var app = nexacro.getApplication();
+    app.gv_productId = productId;
+    this.killTimer(this.POLL_TIMER_ID);
+    app.mainframe.HFrameSet00.WorkFrame.set_formurl("Base::frm_AnalysisResult.xfdl");
 };
 
 /* ------------------------------------------------------------------
@@ -288,47 +306,44 @@ this.btn_Analyze_onclick = function(obj, e)
     var url = nexacro.trim(this.edt_Url.value || "");
 
     if (url == "") {
-        this.alert("쿠팡 상품 URL을 입력해 주세요.");
+        this.alert("네이버 쇼핑 상품 URL을 입력해 주세요.");
         this.edt_Url.setFocus();
         return;
     }
-    if (!/coupang\.com\/vp\/products\/\d+/.test(url)) {
-        this.alert("쿠팡 상품 페이지 주소가 아니에요.\n예) https://www.coupang.com/vp/products/8658187977");
+    var ok = /(smartstore|brand)\.naver\.com\/[^\/?#]+\/products\/\d+/.test(url)
+          || /search\.shopping\.naver\.com\/catalog\/\d+/.test(url);
+    if (!ok) {
+        this.alert("네이버 쇼핑 상품 페이지 주소가 아니에요.\n예) https://smartstore.naver.com/가게이름/products/1234567890");
         return;
     }
 
-    // 보낼 값: URL + 분석할 리뷰 수(라디오 선택값)
     this.ds_AnalyzeIn.clearData();
     var row = this.ds_AnalyzeIn.addRow();
     this.ds_AnalyzeIn.setColumn(row, "PRODUCT_URL", url);
     this.ds_AnalyzeIn.setColumn(row, "SAMPLE_SIZE", parseInt(this.rdo_Size.value, 10));
 
-    // [서버 연결 후 사용] 서버가 이미 분석한 상품이면 바로 DONE 을 돌려준다(결과 재사용)
-    // this.transaction("requestAnalysis", "svcUrl::analysis/requestAnalysis.do",
-    //                  "ds_AnalyzeIn=ds_AnalyzeIn", "ds_Request=ds_Request", "", "fn_callback");
-    // return;
-
-    this.alert("분석 요청 예시\nURL: " + url + "\n리뷰 수: " + this.rdo_Size.value + "개");
+    var app = nexacro.getApplication();
+    this.transaction("requestAnalysis", "svcUrl::analysis/requestAnalysis.do",
+                     "ds_AnalyzeIn=ds_AnalyzeIn", "ds_Request=ds_Request",
+                     "userId=" + nexacro.wrapQuote(app.gv_userId || ""), "fn_callback");
 };
 
-/* 자동 수집 실패 시 관리자에게 CSV 등록 요청 */
+/* 자동 수집 실패 시 관리자에게 CSV 등록 요청 (아직 서버 없음) */
 this.btn_CsvReq_onclick = function(obj, e)
 {
-    // [서버 연결 후 사용]
-    // this.transaction("requestCsv", "svcUrl::analysis/requestCsv.do",
-    //                  "ds_Request=ds_Request", "", "", "fn_callback");
-    this.alert("관리자에게 CSV 등록 요청 (예정)");
+    this.alert("준비 중인 기능이에요.");
 };
 
-/* 내 분석 요청 더블클릭 → 완료된 요청이면 결과 화면으로 */
+/* 내 분석 요청 더블클릭: 완료면 결과 화면, 아니면 그 요청의 진행 상태 보기 */
 this.grd_Hist_oncelldblclick = function(obj, e)
 {
     var state = this.ds_Hist.getColumn(e.row, "STATE");
     if (state == "완료" || state == "결과 재사용") {
-        // [화면 만든 후 사용] 분석 결과 화면 열기
-        this.alert(this.ds_Hist.getColumn(e.row, "PRODUCT_NM") + " 분석 결과로 이동 (예정)");
+        this.fn_openResult(this.ds_Hist.getColumn(e.row, "PRODUCT_ID"));
     } else {
-        this.alert("아직 결과가 없어요. (" + state + ")");
+        this.reqId = this.ds_Hist.getColumn(e.row, "REQ_ID");
+        this.lastStatus = "";
+        this.fn_searchStatus();
     }
 };
 ]]></Script>

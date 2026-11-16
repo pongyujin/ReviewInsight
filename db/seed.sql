@@ -415,7 +415,7 @@ SET @a = LAST_INSERT_ID();
 -- 결과 화면 한 장
 INSERT INTO ANALYSIS_RESULTS (ANALYSIS_SEQ, STRENGTH_TXT, TRADEOFF_TXT, WARNING_TXT, POSITIVE_CNT, FAIL_CNT, FAIL_TYPE_TXT, FAIL_PERIOD_TXT, LIMIT_TXT,
                               FAIL_Q1_REVIEW_SEQ, FAIL_Q1_TXT, FAIL_Q2_REVIEW_SEQ, FAIL_Q2_TXT)
-VALUES (@a, '조용하고 냄새를 잘 잡아줘요', '대신 가격과 용량, 처리 시간은 감수해야 하고', '고장으로 쓰지 못하게 된 경험이 있어요', 299, 21, '작동 오류 12 · 분쇄·건조 불가 4 · 누수 3 · 불량 도착 1 · 파손 1', '기간이 적힌 13개는 모두 구매 후 1년 안에 발생', '분석 범위: 유효 리뷰 364개 (체험단 82개·별점만 있는 리뷰 제외) · 숫자는 "이 내용을 말한 리뷰 수"이고 전체 구매자 비율이 아니에요 · 5점 리뷰는 사진 리뷰 위주로 수집됨', (SELECT REVIEW_SEQ FROM REVIEWS WHERE PRODUCT_SEQ=@p AND MALL_REVIEW_ID='742402778'), '계속 물이 누수되어서', (SELECT REVIEW_SEQ FROM REVIEWS WHERE PRODUCT_SEQ=@p AND MALL_REVIEW_ID='882568064'), '2달사용후 잦은 고장으로 as를 신청했는데');
+VALUES (@a, '조용하고 냄새를 잘 잡아줘요', '대신 가격과 용량, 처리 시간은 감수해야 하고', '고장으로 쓰지 못하게 된 경험이 있어요', 299, 21, '작동 오류 12 · 분쇄·건조 불가 4 · 누수 3 · 불량 도착 1 · 파손 1', '기간이 적힌 13개는 모두 구매 후 1년 안에 발생', '분석 범위: 유효 리뷰 364개 (체험단 82개·별점만 있는 리뷰 제외) · 숫자는 "이 내용을 말한 리뷰 수"이고 전체 구매자 비율이 아니에요 · 5점 리뷰는 사진 리뷰 위주로 수집됨 · 리뷰 원문은 보관 안 함', (SELECT REVIEW_SEQ FROM REVIEWS WHERE PRODUCT_SEQ=@p AND MALL_REVIEW_ID='742402778'), '계속 물이 누수되어서', (SELECT REVIEW_SEQ FROM REVIEWS WHERE PRODUCT_SEQ=@p AND MALL_REVIEW_ID='882568064'), '2달사용후 잦은 고장으로 as를 신청했는데');
 
 -- CON 1. 높은 가격 (39)
 INSERT INTO ANALYSIS_ITEMS (ANALYSIS_SEQ, KIND_CD, LABEL, MENTION_CNT, SORT_NO, SHOW_YN, CONFLICT_LABEL, QUOTE_REVIEW_SEQ, QUOTE_TXT)
