@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--
+  분석 결과 조회. AS 이름은 넥사크로 Dataset 컬럼 이름과 똑같이 맞춘다.
+  NULL 이면 Map 에서 키가 빠지므로 글자 칸은 IFNULL 로 빈 문자열을 넣는다.
+-->
+<mapper namespace="egovframework.ri.analysis.service.impl.AnalysisMapper">
+
+    <select id="selectLatestAnalysisSeq" resultType="long">
+        SELECT h.ANALYSIS_SEQ
+          FROM ANALYSIS_HISTORY h
+          JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
+         WHERE h.STATUS_CD = 'DONE'
+        <if test="productId != null and productId != ''">
+           AND p.MALL_PRODUCT_ID = #{productId}
+        </if>
+         ORDER BY h.DONE_DT DESC, h.ANALYSIS_SEQ DESC
+         LIMIT 1
+    </select>
+
+    <select id="selectScreen" resultType="map">
+        SELECT p.PRODUCT_NM                              AS PRODUCT_NM,
+               p.MALL_PRODUCT_ID                         AS MALL_PRODUCT_ID,
+               p.PRODUCT_URL                             AS PRODUCT_URL,
+               DATE_FORMAT(h.DONE_DT, '%Y.%m.%d')        AS DONE_TXT,
+               h.VALID_CNT                               AS SAT_TOTAL,
+               IFNULL(r.STRENGTH_TXT, '')                AS STRENGTH,
+               IFNULL(r.TRADEOFF_TXT, '')                AS TRADEOFF,
+               IFNULL(r.WARNING_TXT, '')                 AS WARNING,
+               IFNULL(r.POSITIVE_CNT, 0)                 AS SAT_CNT,
+               IFNULL(r.FAIL_CNT, 0)                     AS FAIL_CNT,
+               IFNULL(r.FAIL_TYPE_TXT, '')               AS FAIL_TYPE,
+               IFNULL(r.FAIL_PERIOD_TXT, '')             AS FAIL_PERIOD,
+               IFNULL(r.FAIL_Q1_TXT, '')                 AS FAIL_Q1,
+               IFNULL(q1.RATING, '')                     AS FAIL_Q1_STAR,
+               IFNULL(r.FAIL_Q2_TXT, '')                 AS FAIL_Q2,
+               IFNULL(q2.RATING, '')                     AS FAIL_Q2_STAR,
+               IFNULL(r.LIMIT_TXT, '')                   AS FOOTER
+          FROM ANALYSIS_HISTORY h
+          JOIN PRODUCTS p          ON p.PRODUCT_SEQ  = h.PRODUCT_SEQ
+          JOIN ANALYSIS_RESULTS r  ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ
+          LEFT JOIN REVIEWS q1     ON q1.REVIEW_SEQ  = r.FAIL_Q1_REVIEW_SEQ
+          LEFT JOIN REVIEWS q2     ON q2.REVIEW_SEQ  = r.FAIL_Q2_REVIEW_SEQ
+         WHERE h.ANALYSIS_SEQ = #{analysisSeq}
+    </select>
+
+    <!-- 아쉬운 점 먼저, 그다음 좋은 점. 각 묶음 안은 SORT_NO 순 -->
+    <select id="selectItems" resultType="map">
+        SELECT i.KIND_CD                   AS KIND,
+               i.LABEL                     AS LABEL,
+               i.MENTION_CNT               AS MENTIONS,
+               IFNULL(i.QUOTE_TXT, '')     AS QUOTE,
+               IFNULL(rv.RATING, 0)        AS QUOTE_STAR,
+               IFNULL(i.CONFLICT_LABEL, '') AS CONFLICT
+          FROM ANALYSIS_ITEMS i
+          LEFT JOIN REVIEWS rv ON rv.REVIEW_SEQ = i.QUOTE_REVIEW_SEQ
+         WHERE i.ANALYSIS_SEQ = #{analysisSeq}
+           AND i.KIND_CD IN ('CON', 'PRO')
+           AND i.SHOW_YN = 'Y'
+         ORDER BY CASE i.KIND_CD WHEN 'CON' THEN 1 ELSE 2 END, i.SORT_NO
+    </select>
+
+    <!-- 단점·고장은 낮은 별점부터, 좋은 점은 높은 별점부터 -->
+    <select id="selectEvidence" resultType="map">
+        SELECT r.RATING                                  AS RATING,
+               IFNULL(DATE_FORMAT(r.REVIEWED_AT, '%Y-%m-%d'), '') AS REVIEWED_AT,
+               IFNULL(r.TITLE, '')                       AS TITLE,
+               IFNULL(r.CONTENT, '')                     AS CONTENT,
+               e.QUOTE_TXT                               AS QUOTE,
+               IFNULL(e.DETAIL_TXT, '')                  AS DETAIL
+          FROM ANALYSIS_ITEMS i
+          JOIN ANALYSIS_EVIDENCE e ON e.ITEM_SEQ   = i.ITEM_SEQ
+          JOIN REVIEWS r           ON r.REVIEW_SEQ = e.REVIEW_SEQ
+         WHERE i.ANALYSIS_SEQ = #{analysisSeq}
+           AND i.KIND_CD = #{kind}
+        <if test="kind != 'FAIL'">
+           AND i.LABEL = #{label}
+        </if>
+         ORDER BY
+        <choose>
+            <when test="kind == 'PRO'">r.RATING DESC</when>
+            <otherwise>r.RATING ASC</otherwise>
+        </choose>
+               , r.REVIEWED_AT DESC, r.REVIEW_SEQ
+    </select>
+</mapper>

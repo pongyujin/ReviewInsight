@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
   <Form id="frm_LeftMenu" width="212" height="1240" titletext="왼쪽 메뉴" background="#FFFFFF" onload="frm_LeftMenu_onload">
     <Layouts>
@@ -22,8 +22,7 @@
     <Objects>
 
     </Objects>
-    <Script type="xscript5.1"><![CDATA[
-/***********************************************************************
+    <Script type="xscript5.1"><![CDATA[/***********************************************************************
  * 화면명 : 왼쪽 메뉴 (frm_LeftMenu)
  * 설명   : 메뉴 버튼을 누르면 선택 표시를 바꾸고 작업 영역에 화면을 연다.
  ***********************************************************************/
@@ -33,11 +32,12 @@ this.SELECTED_BG = "#F2F2F3";
 this.NORMAL_BG   = "transparent";
 
 // 버튼 id → 열 화면(xfdl) 매핑. 화면 파일을 만들 때마다 여기에 추가한다.
+// 값이 ""(빈칸)이면 아직 화면이 없는 메뉴 → 누르면 "준비 중" 안내만 띄운다.
 this.menuMap = {
     "btn_Dash" : "frm_Dashboard",
     "btn_New" : "frm_NewAnalysis",
     "btn_Watch" : "frm_WatchList",
-    "btn_Compare" : "frm_Compare",
+    "btn_Compare" : "",                 // 상품 비교 화면 아직 없음
     "btn_Member" : "frm_AdminMember",
     "btn_Collect" : "frm_AdminCollect",
     "btn_MyAcct" : "frm_MyAccount"
@@ -74,9 +74,15 @@ this.fn_applyRole = function()
 /* 메뉴 버튼 공통 클릭 이벤트 (모든 메뉴 버튼의 onclick 에 연결됨) */
 this.fn_menuClick = function(obj, e)
 {
-    this.fn_setSelected(obj);                  // 1) 선택 표시 변경
-    var formName = this.menuMap[obj.id];       // 2) 열 화면 찾기
-    if (!formName) return;
+    var formName = this.menuMap[obj.id];       // 1) 열 화면 찾기
+
+    // 아직 화면이 없는 메뉴: 선택 표시는 그대로 두고 안내만
+    if (!formName) {
+        this.alert("준비 중인 화면이에요.");
+        return;
+    }
+
+    this.fn_setSelected(obj);                  // 2) 선택 표시 변경
 
     // 3) 작업 영역(WorkFrame)에 화면 열기
     //    프로젝트 생성 시 Left 템플릿 구조: mainframe > HFrameSet00 > LeftFrame / WorkFrame
@@ -94,7 +100,6 @@ this.fn_setSelected = function(selBtn)
         btn.set_background(on ? this.SELECTED_BG : this.NORMAL_BG);
         btn.set_font(on ? 'bold 14px/normal "Pretendard"' : 'normal 14px/normal "Pretendard"');
     }
-};
-]]></Script>
+};]]></Script>
   </Form>
 </FDL>
