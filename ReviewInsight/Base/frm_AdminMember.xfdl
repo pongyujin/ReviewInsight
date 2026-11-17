@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_AdminMember" width="1228" height="940" titletext="회원 관리" background="#FFFFFF" onload="frm_AdminMember_onload">
+  <Form id="frm_AdminMember" width="1228" height="940" titletext="회원 관리" background="#FFFFFF" onload="frm_AdminMember_onload" scrolltype="vertical">
     <Layouts>
       <Layout width="1228" height="940">
         <Static id="sta_Path1" text="관리자" left="28" top="22" width="50" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -34,10 +34,37 @@
         <Grid id="grd_Member" taborder="3" left="52" top="344" width="1124" height="480" binddataset="ds_Member" background="transparent" border="0px none" autoenter="select" selecttype="row" oncellclick="grd_Member_oncellclick">
           <Formats>
             <Format id="default">
-              <Columns><Column size="180"/><Column size="140"/><Column size="140"/><Column size="220"/><Column size="140"/><Column size="104"/><Column size="200"/></Columns>
-              <Rows><Row size="36" band="head"/><Row size="48"/></Rows>
-              <Band id="head"><Cell text="아이디" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="이름" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="권한" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="3" text="오늘 요청 (하루 10회)" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="4" text="가입일" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="5" text="상태" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="6" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
-              <Band id="body"><Cell text="bind:USER_ID" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="1" text="bind:USER_NM" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="2" text="bind:ROLE_CD" displaytype="combotext" edittype="combo" combodataset="ds_RoleEdit" combocodecol="CODE" combodatacol="NAME" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="3" text="expr:TODAY_CNT + ' / 10'" background="transparent" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:TODAY_CNT&gt;=10?'#4C55B8':'#1C1C1C'"/><Cell col="4" text="bind:JOIN_DT" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="5" text="expr:STATE_CD=='STOP'?'정지':'사용'" background="transparent" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:STATE_CD=='STOP'?'#9B1C1C':'#1C1C1C'"/><Cell col="6" displaytype="buttoncontrol" text="expr:STATE_CD=='STOP'?'정지 해제':'이용 정지'" color="#1C1C1C" font="normal 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none"/></Band>
+              <Columns>
+                <Column size="180"/>
+                <Column size="140"/>
+                <Column size="140"/>
+                <Column size="220"/>
+                <Column size="140"/>
+                <Column size="104"/>
+                <Column size="200"/>
+              </Columns>
+              <Rows>
+                <Row size="36" band="head"/>
+                <Row size="48"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="아이디" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="1" text="이름" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="2" text="권한" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="3" text="오늘 요청 (하루 10회)" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="4" text="가입일" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="5" text="상태" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="6" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:USER_ID" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="1" text="bind:USER_NM" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="2" text="bind:ROLE_CD" displaytype="combotext" edittype="combo" combodataset="ds_RoleEdit" combocodecol="CODE" combodatacol="NAME" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="3" text="expr:TODAY_CNT + ' / 10'" background="transparent" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:TODAY_CNT&gt;=10?'#4C55B8':'#1C1C1C'"/>
+                <Cell col="4" text="bind:JOIN_DT" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="5" text="expr:STATE_CD=='STOP'?'정지':'사용'" background="transparent" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:STATE_CD=='STOP'?'#9B1C1C':'#1C1C1C'"/>
+                <Cell col="6" displaytype="buttoncontrol" text="expr:STATE_CD=='STOP'?'정지 해제':'이용 정지'" color="#1C1C1C" font="normal 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none"/>
+              </Band>
             </Format>
           </Formats>
         </Grid>
@@ -53,10 +80,26 @@
           <Column id="NOTE" type="STRING" size="50"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="LABEL">전체 회원</Col><Col id="VALUE">24명</Col><Col id="NOTE">관리자 2명</Col></Row>
-          <Row><Col id="LABEL">이번 주 가입</Col><Col id="VALUE">3명</Col><Col id="NOTE">지난주 +1</Col></Row>
-          <Row><Col id="LABEL">오늘 분석 요청</Col><Col id="VALUE">18회</Col><Col id="NOTE">회원 9명</Col></Row>
-          <Row><Col id="LABEL">한도 도달</Col><Col id="VALUE">1명</Col><Col id="NOTE">하루 10회</Col></Row>
+          <Row>
+            <Col id="LABEL">전체 회원</Col>
+            <Col id="VALUE">24명</Col>
+            <Col id="NOTE">관리자 2명</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">이번 주 가입</Col>
+            <Col id="VALUE">3명</Col>
+            <Col id="NOTE">지난주 +1</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">오늘 분석 요청</Col>
+            <Col id="VALUE">18회</Col>
+            <Col id="NOTE">회원 9명</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">한도 도달</Col>
+            <Col id="VALUE">1명</Col>
+            <Col id="NOTE">하루 10회</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_Role">
@@ -65,9 +108,18 @@
           <Column id="NAME" type="STRING" size="20"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="CODE"></Col><Col id="NAME">전체 권한</Col></Row>
-          <Row><Col id="CODE">USER</Col><Col id="NAME">일반</Col></Row>
-          <Row><Col id="CODE">ADMIN</Col><Col id="NAME">관리자</Col></Row>
+          <Row>
+            <Col id="CODE"/>
+            <Col id="NAME">전체 권한</Col>
+          </Row>
+          <Row>
+            <Col id="CODE">USER</Col>
+            <Col id="NAME">일반</Col>
+          </Row>
+          <Row>
+            <Col id="CODE">ADMIN</Col>
+            <Col id="NAME">관리자</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_RoleEdit">
@@ -76,8 +128,14 @@
           <Column id="NAME" type="STRING" size="20"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="CODE">USER</Col><Col id="NAME">일반</Col></Row>
-          <Row><Col id="CODE">ADMIN</Col><Col id="NAME">관리자</Col></Row>
+          <Row>
+            <Col id="CODE">USER</Col>
+            <Col id="NAME">일반</Col>
+          </Row>
+          <Row>
+            <Col id="CODE">ADMIN</Col>
+            <Col id="NAME">관리자</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_Member">
@@ -90,12 +148,54 @@
           <Column id="STATE_CD" type="STRING" size="10"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="USER_ID">admin01</Col><Col id="USER_NM">정유진</Col><Col id="ROLE_CD">ADMIN</Col><Col id="TODAY_CNT">2</Col><Col id="JOIN_DT">10.20</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo01</Col><Col id="USER_NM">김민지</Col><Col id="ROLE_CD">USER</Col><Col id="TODAY_CNT">10</Col><Col id="JOIN_DT">10.28</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo02</Col><Col id="USER_NM">이서준</Col><Col id="ROLE_CD">USER</Col><Col id="TODAY_CNT">4</Col><Col id="JOIN_DT">11.01</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo03</Col><Col id="USER_NM">박하은</Col><Col id="ROLE_CD">USER</Col><Col id="TODAY_CNT">1</Col><Col id="JOIN_DT">11.03</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo04</Col><Col id="USER_NM">최도윤</Col><Col id="ROLE_CD">USER</Col><Col id="TODAY_CNT">0</Col><Col id="JOIN_DT">11.05</Col><Col id="STATE_CD">STOP</Col></Row>
-          <Row><Col id="USER_ID">demo05</Col><Col id="USER_NM">한지우</Col><Col id="ROLE_CD">USER</Col><Col id="TODAY_CNT">1</Col><Col id="JOIN_DT">11.08</Col><Col id="STATE_CD">USE</Col></Row>
+          <Row>
+            <Col id="USER_ID">admin01</Col>
+            <Col id="USER_NM">정유진</Col>
+            <Col id="ROLE_CD">ADMIN</Col>
+            <Col id="TODAY_CNT">2</Col>
+            <Col id="JOIN_DT">10.20</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo01</Col>
+            <Col id="USER_NM">김민지</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="TODAY_CNT">10</Col>
+            <Col id="JOIN_DT">10.28</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo02</Col>
+            <Col id="USER_NM">이서준</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="TODAY_CNT">4</Col>
+            <Col id="JOIN_DT">11.01</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo03</Col>
+            <Col id="USER_NM">박하은</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="TODAY_CNT">1</Col>
+            <Col id="JOIN_DT">11.03</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo04</Col>
+            <Col id="USER_NM">최도윤</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="TODAY_CNT">0</Col>
+            <Col id="JOIN_DT">11.05</Col>
+            <Col id="STATE_CD">STOP</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo05</Col>
+            <Col id="USER_NM">한지우</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="TODAY_CNT">1</Col>
+            <Col id="JOIN_DT">11.08</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
         </Rows>
       </Dataset>
     </Objects>

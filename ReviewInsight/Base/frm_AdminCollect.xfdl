@@ -1,6 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_AdminCollect" width="1228" height="1100" titletext="수집 현황" background="#FFFFFF" onload="frm_AdminCollect_onload">
+  <Form id="frm_AdminCollect" width="1228" height="1100" titletext="수집 현황" background="#FFFFFF" onload="frm_AdminCollect_onload" scrolltype="vertical">
     <Layouts>
       <Layout width="1228" height="1100">
         <Static id="sta_Path1" text="관리자" left="28" top="22" width="50" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -44,10 +44,34 @@
         <Grid id="grd_Job" taborder="0" left="52" top="468" width="1124" height="260" binddataset="ds_Job" background="transparent" border="0px none" selecttype="row" oncellclick="grd_Job_oncellclick">
           <Formats>
             <Format id="default">
-              <Columns><Column size="100"/><Column size="300"/><Column size="180"/><Column size="160"/><Column size="184"/><Column size="200"/></Columns>
-              <Rows><Row size="36" band="head"/><Row size="44"/></Rows>
-              <Band id="head"><Cell text="요청" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="상품" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="요청 회원" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="3" text="수집 리뷰" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="4" text="상태" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="5" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
-              <Band id="body"><Cell text="bind:REQ_TIME" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="1" text="bind:PRODUCT_NM" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="2" text="bind:USER_ID" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="3" text="bind:REVIEW_CNT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/><Cell col="4" text="bind:STATE_TXT" background="transparent" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:STATE_CD=='DONE'?'#146C3E':STATE_CD=='RUN'?'#0B4F75':STATE_CD=='FAIL'?'#9B1C1C':'#3A3A3A'"/><Cell col="5" displaytype="expr:STATE_CD=='FAIL'?'buttoncontrol':'normal'" text="expr:STATE_CD=='FAIL'?'CSV 등록':''" color="#1C1C1C" font="bold 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none"/></Band>
+              <Columns>
+                <Column size="100"/>
+                <Column size="300"/>
+                <Column size="180"/>
+                <Column size="160"/>
+                <Column size="184"/>
+                <Column size="200"/>
+              </Columns>
+              <Rows>
+                <Row size="36" band="head"/>
+                <Row size="44"/>
+              </Rows>
+              <Band id="head">
+                <Cell text="요청" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="1" text="상품" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="2" text="요청 회원" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="3" text="수집 리뷰" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="4" text="상태" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="5" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+              </Band>
+              <Band id="body">
+                <Cell text="bind:REQ_TIME" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="1" text="bind:PRODUCT_NM" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="2" text="bind:USER_ID" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="3" text="bind:REVIEW_CNT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
+                <Cell col="4" text="bind:STATE_TXT" background="transparent" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:STATE_CD=='DONE'?'#146C3E':STATE_CD=='RUN'?'#0B4F75':STATE_CD=='FAIL'?'#9B1C1C':'#3A3A3A'"/>
+                <Cell col="5" displaytype="expr:STATE_CD=='FAIL'?'buttoncontrol':'normal'" text="expr:STATE_CD=='FAIL'?'CSV 등록':''" color="#1C1C1C" font="bold 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none"/>
+              </Band>
             </Format>
           </Formats>
         </Grid>
@@ -81,10 +105,26 @@
           <Column id="NOTE" type="STRING" size="50"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="LABEL">오늘 요청</Col><Col id="VALUE">18건</Col><Col id="NOTE">회원 9명</Col></Row>
-          <Row><Col id="LABEL">완료</Col><Col id="VALUE">15건</Col><Col id="NOTE">재사용 4건 포함</Col></Row>
-          <Row><Col id="LABEL">진행 중</Col><Col id="VALUE">1건</Col><Col id="NOTE">AI 분석 단계</Col></Row>
-          <Row><Col id="LABEL">수집 실패</Col><Col id="VALUE">2건</Col><Col id="NOTE">CSV 등록 필요</Col></Row>
+          <Row>
+            <Col id="LABEL">오늘 요청</Col>
+            <Col id="VALUE">18건</Col>
+            <Col id="NOTE">회원 9명</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">완료</Col>
+            <Col id="VALUE">15건</Col>
+            <Col id="NOTE">재사용 4건 포함</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">진행 중</Col>
+            <Col id="VALUE">1건</Col>
+            <Col id="NOTE">AI 분석 단계</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">수집 실패</Col>
+            <Col id="VALUE">2건</Col>
+            <Col id="NOTE">CSV 등록 필요</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_Usage">
@@ -95,8 +135,18 @@
           <Column id="NOTE" type="STRING" size="200"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="TITLE">Apify 크레딧</Col><Col id="VALUE_TXT">$1.80 / $5.00</Col><Col id="PCT">36</Col><Col id="NOTE">무료 크레딧 기준 · 이번 달 사용량</Col></Row>
-          <Row><Col id="TITLE">Gemini 요청</Col><Col id="VALUE_TXT">오늘 126회</Col><Col id="PCT">25</Col><Col id="NOTE">50개씩 묶어 요청 · 무료 한도는 AI Studio에서 확인</Col></Row>
+          <Row>
+            <Col id="TITLE">Apify 크레딧</Col>
+            <Col id="VALUE_TXT">$1.80 / $5.00</Col>
+            <Col id="PCT">36</Col>
+            <Col id="NOTE">무료 크레딧 기준 · 이번 달 사용량</Col>
+          </Row>
+          <Row>
+            <Col id="TITLE">Gemini 요청</Col>
+            <Col id="VALUE_TXT">오늘 126회</Col>
+            <Col id="PCT">25</Col>
+            <Col id="NOTE">50개씩 묶어 요청 · 무료 한도는 AI Studio에서 확인</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_Job">
@@ -111,11 +161,56 @@
           <Column id="STATE_TXT" type="STRING" size="20"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="REQ_ID">R1105</Col><Col id="REQ_TIME">14:20</Col><Col id="PRODUCT_ID">P1105</Col><Col id="PRODUCT_NM">음식물 처리기 PRO</Col><Col id="USER_ID">demo02</Col><Col id="REVIEW_CNT">1,250건</Col><Col id="STATE_CD">RUN</Col><Col id="STATE_TXT">분석 중</Col></Row>
-          <Row><Col id="REQ_ID">R1104</Col><Col id="REQ_TIME">13:55</Col><Col id="PRODUCT_ID">P1104</Col><Col id="PRODUCT_NM">무선청소기 E</Col><Col id="USER_ID">demo01</Col><Col id="REVIEW_CNT">980건</Col><Col id="STATE_CD">DONE</Col><Col id="STATE_TXT">완료</Col></Row>
-          <Row><Col id="REQ_ID">R1103</Col><Col id="REQ_TIME">13:10</Col><Col id="PRODUCT_ID">P1103</Col><Col id="PRODUCT_NM">공기청정기 D</Col><Col id="USER_ID">demo03</Col><Col id="REVIEW_CNT">0건</Col><Col id="STATE_CD">FAIL</Col><Col id="STATE_TXT">수집 실패</Col></Row>
-          <Row><Col id="REQ_ID">R1102</Col><Col id="REQ_TIME">12:42</Col><Col id="PRODUCT_ID">P1102</Col><Col id="PRODUCT_NM">커피머신 C</Col><Col id="USER_ID">demo01</Col><Col id="REVIEW_CNT">-</Col><Col id="STATE_CD">REUSE</Col><Col id="STATE_TXT">결과 재사용</Col></Row>
-          <Row><Col id="REQ_ID">R1101</Col><Col id="REQ_TIME">11:30</Col><Col id="PRODUCT_ID">P1101</Col><Col id="PRODUCT_NM">전기포트 F</Col><Col id="USER_ID">demo05</Col><Col id="REVIEW_CNT">0건</Col><Col id="STATE_CD">FAIL</Col><Col id="STATE_TXT">수집 실패</Col></Row>
+          <Row>
+            <Col id="REQ_ID">R1105</Col>
+            <Col id="REQ_TIME">14:20</Col>
+            <Col id="PRODUCT_ID">P1105</Col>
+            <Col id="PRODUCT_NM">음식물 처리기 PRO</Col>
+            <Col id="USER_ID">demo02</Col>
+            <Col id="REVIEW_CNT">1,250건</Col>
+            <Col id="STATE_CD">RUN</Col>
+            <Col id="STATE_TXT">분석 중</Col>
+          </Row>
+          <Row>
+            <Col id="REQ_ID">R1104</Col>
+            <Col id="REQ_TIME">13:55</Col>
+            <Col id="PRODUCT_ID">P1104</Col>
+            <Col id="PRODUCT_NM">무선청소기 E</Col>
+            <Col id="USER_ID">demo01</Col>
+            <Col id="REVIEW_CNT">980건</Col>
+            <Col id="STATE_CD">DONE</Col>
+            <Col id="STATE_TXT">완료</Col>
+          </Row>
+          <Row>
+            <Col id="REQ_ID">R1103</Col>
+            <Col id="REQ_TIME">13:10</Col>
+            <Col id="PRODUCT_ID">P1103</Col>
+            <Col id="PRODUCT_NM">공기청정기 D</Col>
+            <Col id="USER_ID">demo03</Col>
+            <Col id="REVIEW_CNT">0건</Col>
+            <Col id="STATE_CD">FAIL</Col>
+            <Col id="STATE_TXT">수집 실패</Col>
+          </Row>
+          <Row>
+            <Col id="REQ_ID">R1102</Col>
+            <Col id="REQ_TIME">12:42</Col>
+            <Col id="PRODUCT_ID">P1102</Col>
+            <Col id="PRODUCT_NM">커피머신 C</Col>
+            <Col id="USER_ID">demo01</Col>
+            <Col id="REVIEW_CNT">-</Col>
+            <Col id="STATE_CD">REUSE</Col>
+            <Col id="STATE_TXT">결과 재사용</Col>
+          </Row>
+          <Row>
+            <Col id="REQ_ID">R1101</Col>
+            <Col id="REQ_TIME">11:30</Col>
+            <Col id="PRODUCT_ID">P1101</Col>
+            <Col id="PRODUCT_NM">전기포트 F</Col>
+            <Col id="USER_ID">demo05</Col>
+            <Col id="REVIEW_CNT">0건</Col>
+            <Col id="STATE_CD">FAIL</Col>
+            <Col id="STATE_TXT">수집 실패</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_CsvCheck">
@@ -124,10 +219,22 @@
           <Column id="VALUE" type="STRING" size="50"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="LABEL">전체 행</Col><Col id="VALUE">-</Col></Row>
-          <Row><Col id="LABEL">평점 집계 행 (제외)</Col><Col id="VALUE">-</Col></Row>
-          <Row><Col id="LABEL">본문 있는 리뷰</Col><Col id="VALUE">-</Col></Row>
-          <Row><Col id="LABEL">별점만 있는 리뷰</Col><Col id="VALUE">-</Col></Row>
+          <Row>
+            <Col id="LABEL">전체 행</Col>
+            <Col id="VALUE">-</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">평점 집계 행 (제외)</Col>
+            <Col id="VALUE">-</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">본문 있는 리뷰</Col>
+            <Col id="VALUE">-</Col>
+          </Row>
+          <Row>
+            <Col id="LABEL">별점만 있는 리뷰</Col>
+            <Col id="VALUE">-</Col>
+          </Row>
         </Rows>
       </Dataset>
       <Dataset id="ds_CsvIn">

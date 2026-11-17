@@ -16,6 +16,11 @@ import java.util.Objects;
 import java.util.Random;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.regex.Pattern;
 
 /**
@@ -89,14 +94,16 @@ public class ReviewAnalyzer {
         // [4] Gemini 분류
         Map<String, Map<String, Object>> analyzed = new LinkedHashMap<>();
         int batches = (sample.size() + BATCH_SIZE - 1) / BATCH_SIZE;
+        List<Callable<List<Object>>> jobs = new ArrayList<>();
         for (int b = 0; b < batches; b++) {
             List<Map<String, Object>> batch = sample.subList(b * BATCH_SIZE, Math.min((b + 1) * BATCH_SIZE, sample.size()));
-            for (Object o : classify(batch)) {
+            jobs.add(() -> classify(batch));
+        }
+        for (List<Object> part : parallel(jobs))          // 묶음들을 동시에 보내고 순서대로 받는다
+            for (Object o : part) {
                 Map<String, Object> r = map(o);
                 analyzed.put(String.valueOf(r.get("review_id")), r);
             }
-            if (b < batches - 1) Thread.sleep(3000);
-        }
 
         // [5] 합치기 + 근거 검증
         List<Object> outReviews = new ArrayList<>();
@@ -318,59 +325,62 @@ public class ReviewAnalyzer {
         List<Object> answers = new ArrayList<>();
         List<String> ids = new ArrayList<>(byId.keySet());
         int batches = (ids.size() + LABEL_BATCH - 1) / LABEL_BATCH;
+        List<Callable<List<Object>>> labelJobs = new ArrayList<>();
         for (int b = 0; b < batches; b++) {
             List<String> part = ids.subList(b * LABEL_BATCH, Math.min((b + 1) * LABEL_BATCH, ids.size()));
-            StringBuilder sb = new StringBuilder();
-            sb.append("아래 각 리뷰를 읽고 답하라. 모든 리뷰에 대해 빠짐없이 답하라.\n")
-              .append("단점 묶음: ").append(consLabels).append("\n")
-              .append("장점 묶음: ").append(prosLabels).append("\n\n")
-              .append("- cons: 이 리뷰 작성자가 '직접 겪은' 단점에 해당하는 묶음과 그 근거 문장\n")
-              .append("- pros: 이 리뷰 작성자가 직접 느낀 장점에 해당하는 묶음과 그 근거 문장\n")
-              .append("    quote 는 리뷰 원문에서 한 글자도 바꾸지 않고 복사한 짧은 구절 (80자 이내)\n")
-              .append("    반대 뜻이면 표시하지 마라. 예) '세척이 너무 쉬움' 은 '세척 번거로움' 이 아니다.\n")
-              .append("    '소리가 안 나요' 는 소음 단점이 아니라 장점이다.\n")
-              .append("    다른 사람 이야기, 구매 전 걱정, 남에게 주는 조언은 표시하지 마라.\n")
-              .append("    해당 없으면 빈 배열.\n")
-              .append("- failure: 제품을 정상적으로 쓸 수 없게 된 일에 대한 '사실'만 적어라 (판정은 하지 마라)\n")
-              .append("    has_failure: 고장·작동 멈춤·오류·누수·핵심 기능이 아예 안 됨·파손·불량 도착을 작성자가 직접 겪었으면 true\n")
-              .append("        소음·냄새·관리 불편·느림처럼 쓰면서 감수하는 불편은 false\n")
-              .append("        흠집·스크래치·코팅 벗겨짐처럼 겉이 상했어도 계속 쓸 수 있으면 false (내구성 단점 묶음으로 표시)\n")
-              .append("    failure_quote: 그 일을 말한 구절 (원문 그대로, 없으면 빈 문자열)\n")
-              .append("    failure_type: 작동 오류 / 누수 / 핵심 기능 불가 / 파손 / 불량 도착 / 기타\n")
-              .append("    cause: 원인이 리뷰에 쓰여 있는 대로. 이사 중 파손·떨어뜨림처럼 작성자 쪽 사고면 '사용자 과실·사고',\n")
-              .append("        그런 말이 없으면 '제품 결함', 판단할 내용이 없으면 '알 수 없음'\n")
-              .append("    cause_quote: cause 가 '사용자 과실·사고' 면 그 근거 구절 (원문 그대로), 아니면 빈 문자열\n")
-              .append("    period: 구매(사용 시작) 후 그 일이 생기기까지 기간. 리뷰에 쓰여 있을 때만 고르고, 없으면 '알 수 없음'\n")
-              .append("    period_quote: 기간을 말한 구절 (원문 그대로, '알 수 없음'이면 빈 문자열)\n")
-              .append("    repeated: 같은 고장이 두 번 이상 났거나 수리 후 다시 났으면 true\n")
-              .append("    has_failure 가 false 면 나머지는 빈 문자열/알 수 없음/false\n\n");
-            for (String id : part) {
-                Map<String, Object> r = byId.get(id);
-                sb.append("[review_id=").append(id).append(", 별점=").append(r.get("rating")).append("]\n");
-                if (!String.valueOf(r.get("title")).isEmpty()) sb.append("제목: ").append(r.get("title")).append("\n");
-                sb.append(cut(String.valueOf(r.get("content")), 1500)).append("\n\n");
-            }
-            Map<String, Object> fp = new LinkedHashMap<>();
-            fp.put("has_failure", Map.of("type", "BOOLEAN"));
-            fp.put("failure_quote", Map.of("type", "STRING"));
-            fp.put("failure_type", Map.of("type", "STRING", "enum", List.of(FAILURE_TYPES)));
-            fp.put("cause", Map.of("type", "STRING", "enum", List.of("제품 결함", "사용자 과실·사고", "알 수 없음")));
-            fp.put("cause_quote", Map.of("type", "STRING"));
-            fp.put("period", Map.of("type", "STRING", "enum", List.of("1개월 이내", "1~12개월", "1년 이상", "알 수 없음")));
-            fp.put("period_quote", Map.of("type", "STRING"));
-            fp.put("repeated", Map.of("type", "BOOLEAN"));
-            Map<String, Object> ip = new LinkedHashMap<>();
-            ip.put("review_id", Map.of("type", "STRING"));
-            ip.put("cons", Map.of("type", "ARRAY", "items", labelQuote(consLabels)));
-            ip.put("pros", Map.of("type", "ARRAY", "items", labelQuote(prosLabels)));
-            ip.put("failure", Map.of("type", "OBJECT", "properties", fp, "required", new ArrayList<>(fp.keySet())));
-            Map<String, Object> item = new LinkedHashMap<>();
-            item.put("type", "OBJECT");
-            item.put("properties", ip);
-            item.put("required", List.of("review_id", "cons", "pros", "failure"));
-            answers.addAll(list(gemini.call(sb.toString(), Map.of("type", "ARRAY", "items", item))));
-            if (b < batches - 1) Thread.sleep(3000);
+            labelJobs.add(() -> {
+                StringBuilder sb = new StringBuilder();
+                sb.append("아래 각 리뷰를 읽고 답하라. 모든 리뷰에 대해 빠짐없이 답하라.\n")
+                  .append("단점 묶음: ").append(consLabels).append("\n")
+                  .append("장점 묶음: ").append(prosLabels).append("\n\n")
+                  .append("- cons: 이 리뷰 작성자가 '직접 겪은' 단점에 해당하는 묶음과 그 근거 문장\n")
+                  .append("- pros: 이 리뷰 작성자가 직접 느낀 장점에 해당하는 묶음과 그 근거 문장\n")
+                  .append("    quote 는 리뷰 원문에서 한 글자도 바꾸지 않고 복사한 짧은 구절 (80자 이내)\n")
+                  .append("    반대 뜻이면 표시하지 마라. 예) '세척이 너무 쉬움' 은 '세척 번거로움' 이 아니다.\n")
+                  .append("    '소리가 안 나요' 는 소음 단점이 아니라 장점이다.\n")
+                  .append("    다른 사람 이야기, 구매 전 걱정, 남에게 주는 조언은 표시하지 마라.\n")
+                  .append("    해당 없으면 빈 배열.\n")
+                  .append("- failure: 제품을 정상적으로 쓸 수 없게 된 일에 대한 '사실'만 적어라 (판정은 하지 마라)\n")
+                  .append("    has_failure: 고장·작동 멈춤·오류·누수·핵심 기능이 아예 안 됨·파손·불량 도착을 작성자가 직접 겪었으면 true\n")
+                  .append("        소음·냄새·관리 불편·느림처럼 쓰면서 감수하는 불편은 false\n")
+                  .append("        흠집·스크래치·코팅 벗겨짐처럼 겉이 상했어도 계속 쓸 수 있으면 false (내구성 단점 묶음으로 표시)\n")
+                  .append("    failure_quote: 그 일을 말한 구절 (원문 그대로, 없으면 빈 문자열)\n")
+                  .append("    failure_type: 작동 오류 / 누수 / 핵심 기능 불가 / 파손 / 불량 도착 / 기타\n")
+                  .append("    cause: 원인이 리뷰에 쓰여 있는 대로. 이사 중 파손·떨어뜨림처럼 작성자 쪽 사고면 '사용자 과실·사고',\n")
+                  .append("        그런 말이 없으면 '제품 결함', 판단할 내용이 없으면 '알 수 없음'\n")
+                  .append("    cause_quote: cause 가 '사용자 과실·사고' 면 그 근거 구절 (원문 그대로), 아니면 빈 문자열\n")
+                  .append("    period: 구매(사용 시작) 후 그 일이 생기기까지 기간. 리뷰에 쓰여 있을 때만 고르고, 없으면 '알 수 없음'\n")
+                  .append("    period_quote: 기간을 말한 구절 (원문 그대로, '알 수 없음'이면 빈 문자열)\n")
+                  .append("    repeated: 같은 고장이 두 번 이상 났거나 수리 후 다시 났으면 true\n")
+                  .append("    has_failure 가 false 면 나머지는 빈 문자열/알 수 없음/false\n\n");
+                for (String id : part) {
+                    Map<String, Object> r = byId.get(id);
+                    sb.append("[review_id=").append(id).append(", 별점=").append(r.get("rating")).append("]\n");
+                    if (!String.valueOf(r.get("title")).isEmpty()) sb.append("제목: ").append(r.get("title")).append("\n");
+                    sb.append(cut(String.valueOf(r.get("content")), 1500)).append("\n\n");
+                }
+                Map<String, Object> fp = new LinkedHashMap<>();
+                fp.put("has_failure", Map.of("type", "BOOLEAN"));
+                fp.put("failure_quote", Map.of("type", "STRING"));
+                fp.put("failure_type", Map.of("type", "STRING", "enum", List.of(FAILURE_TYPES)));
+                fp.put("cause", Map.of("type", "STRING", "enum", List.of("제품 결함", "사용자 과실·사고", "알 수 없음")));
+                fp.put("cause_quote", Map.of("type", "STRING"));
+                fp.put("period", Map.of("type", "STRING", "enum", List.of("1개월 이내", "1~12개월", "1년 이상", "알 수 없음")));
+                fp.put("period_quote", Map.of("type", "STRING"));
+                fp.put("repeated", Map.of("type", "BOOLEAN"));
+                Map<String, Object> ip = new LinkedHashMap<>();
+                ip.put("review_id", Map.of("type", "STRING"));
+                ip.put("cons", Map.of("type", "ARRAY", "items", labelQuote(consLabels)));
+                ip.put("pros", Map.of("type", "ARRAY", "items", labelQuote(prosLabels)));
+                ip.put("failure", Map.of("type", "OBJECT", "properties", fp, "required", new ArrayList<>(fp.keySet())));
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("type", "OBJECT");
+                item.put("properties", ip);
+                item.put("required", List.of("review_id", "cons", "pros", "failure"));
+                return list(gemini.call(sb.toString(), Map.of("type", "ARRAY", "items", item)));
+            });
         }
+        for (List<Object> part : parallel(labelJobs)) answers.addAll(part);
 
         // ③ 검증·집계
         Map<String, Map<String, String>> consHits = new LinkedHashMap<>(), prosHits = new LinkedHashMap<>();
@@ -448,7 +458,10 @@ public class ReviewAnalyzer {
         Map<String, Map<String, Object>> byId = new LinkedHashMap<>();
         for (Object o : list(saved.get("reviews"))) byId.put(String.valueOf(map(o).get("reviewId")), map(o));
 
-        List<Object> allCons = list(s.get("consTop")), prosAll = list(s.get("prosTop"));
+        // 화면에는 최소 minM개 리뷰가 말한 묶음만 올림 (1개짜리는 우연일 수 있음)
+        int minM = n >= 150 ? 3 : 2;
+        List<Object> allCons = list(s.get("consTop")).stream().filter(o -> num(map(o).get("mentions")) >= minM).toList();
+        List<Object> prosAll = list(s.get("prosTop")).stream().filter(o -> num(map(o).get("mentions")) >= minM).toList();
         List<Object> consG = new ArrayList<>(allCons.subList(0, Math.min(SCREEN_CONS, allCons.size())));
         List<Object> prosG = new ArrayList<>(prosAll.subList(0, Math.min(SCREEN_PROS, prosAll.size())));
 
@@ -554,12 +567,19 @@ public class ReviewAnalyzer {
         StringBuilder facts = new StringBuilder("유효 리뷰 " + n + "개 분석 결과 (숫자 = 그 내용을 말한 리뷰 수)\n");
         for (Object o : prosG) facts.append("장점 ").append(map(o).get("label")).append(": ").append(num(map(o).get("mentions"))).append("\n");
         for (Object o : consG) facts.append("단점 ").append(map(o).get("label")).append(": ").append(num(map(o).get("mentions"))).append("\n");
+        // 고장 비율에 맞는 어조를 코드에서 정해 줌 (모델이 과장하지 않게)
+        double failRate = n > 0 ? (double) crit.size() / n : 0;
+        String failRule;
+        if (crit.isEmpty())        failRule = "고장 경험은 없음. 고장 얘기는 쓰지 말고 가장 많이 나온 단점을 20자 안팎으로";
+        else if (failRate < 0.05)  failRule = "고장 경험은 드묾. '드물지만 고장 사례가 있어요'처럼 담담하게 20자 안팎. '적지 않다', '많다', '자주' 금지";
+        else if (failRate < 0.10)  failRule = "고장 경험이 가끔 있음. '가끔 고장 사례가 보여요'처럼 20자 안팎. '많다' 금지";
+        else                       failRule = "고장 경험이 적지 않음. '고장 경험담이 적지 않아요'처럼 20자 안팎";
         facts.append("고장으로 못 쓰게 된 경험: ").append(crit.size()).append("\n");
         String prompt = facts + "\n구매를 고민하는 사람에게 줄 한 줄 판단을 3조각으로 써라. 숫자는 쓰지 마라. 존댓말 '~해요' 체.\n"
             + "- strength: 확실한 장점 (예: '조용하고 가벼운 건 확실해요') 20자 안팎\n"
             + "- tradeoff: 감수해야 할 점 (예: '대신 가격과 크기는 감수해야 하고') 25자 안팎\n"
-            + "- warning : 주의할 점. 고장 경험이 있으면 반드시 언급 (예: '고장 경험담이 적지 않아요'). 없으면 가장 많은 단점 20자 안팎\n"
-            + "위 목록에 없는 장단점은 지어내지 마라.";
+            + "- warning : " + failRule + "\n"
+            + "위 목록에 없는 장단점은 지어내지 마라. 단점이 하나도 없으면 tradeoff는 '눈에 띄는 단점은 적고'처럼 써라.";
         Map<String, Object> hl = map(gemini.call(prompt, Map.of("type", "OBJECT",
                 "properties", Map.of("strength", Map.of("type", "STRING"), "tradeoff", Map.of("type", "STRING"),
                                      "warning", Map.of("type", "STRING")),
@@ -578,6 +598,36 @@ public class ReviewAnalyzer {
         screen.put("pros", pros);
         screen.put("footer", footer);
         return screen;
+    }
+
+    /**
+     * Gemini 요청 여러 개를 동시에 보내고 보낸 순서대로 결과를 모은다.
+     * 예전에는 하나씩 보내고 3초씩 쉬어서, 리뷰 200개면 AI 분석만 몇 분씩 걸렸다.
+     * 한꺼번에 너무 많이 보내면 429(요청 과다)가 나므로 동시에 PARALLEL 개까지만.
+     * 429·503 은 GeminiClient 가 알아서 기다렸다 다시 보낸다.
+     */
+    private static final int PARALLEL = 4;
+
+    private static <T> List<T> parallel(List<Callable<T>> jobs) throws Exception {
+        if (jobs.size() <= 1) {
+            List<T> one = new ArrayList<>();
+            for (Callable<T> j : jobs) one.add(j.call());
+            return one;
+        }
+        ExecutorService pool = Executors.newFixedThreadPool(Math.min(PARALLEL, jobs.size()));
+        try {
+            List<T> out = new ArrayList<>();
+            for (Future<T> f : pool.invokeAll(jobs)) {
+                try {
+                    out.add(f.get());
+                } catch (ExecutionException e) {
+                    throw e.getCause() instanceof Exception ? (Exception) e.getCause() : e;
+                }
+            }
+            return out;
+        } finally {
+            pool.shutdownNow();
+        }
     }
 
     // ===================== PipelineTest 에서 그대로 옮긴 보조 함수 =====================

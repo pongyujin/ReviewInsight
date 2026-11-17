@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_MyAccount" width="1228" height="700" titletext="내 계정" background="#FFFFFF" onload="frm_MyAccount_onload">
+  <Form id="frm_MyAccount" width="1228" height="700" titletext="내 계정" background="#FFFFFF" scrollbartype="none auto" onload="frm_MyAccount_onload">
     <Layouts>
       <Layout width="1228" height="700">
         <Static id="sta_Path1" text="계정" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -53,9 +53,6 @@
         <ColumnInfo>
           <Column id="JOIN_DT" type="STRING" size="20"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="JOIN_DT">2026.11.01</Col></Row>
-        </Rows>
       </Dataset>
       <Dataset id="ds_Usage">
         <ColumnInfo>
@@ -64,15 +61,9 @@
           <Column id="PCT" type="INT" size="10"/>
           <Column id="NOTE" type="STRING" size="100"/>
         </ColumnInfo>
-        <Rows>
-          <Row><Col id="LABEL">오늘 분석 요청</Col><Col id="VALUE_TXT">4 / 10회</Col><Col id="PCT">40</Col><Col id="NOTE">자정에 다시 10회로 채워져요</Col></Row>
-          <Row><Col id="LABEL">이번 달 분석</Col><Col id="VALUE_TXT">23개 상품</Col><Col id="PCT">100</Col><Col id="NOTE">재사용 결과 7개 포함</Col></Row>
-          <Row><Col id="LABEL">비교 목록</Col><Col id="VALUE_TXT">4 / 20개</Col><Col id="PCT">20</Col><Col id="NOTE">최대 20개까지 담을 수 있어요</Col></Row>
-        </Rows>
       </Dataset>
       <Dataset id="ds_PwIn">
         <ColumnInfo>
-          <Column id="USER_ID" type="STRING" size="30"/>
           <Column id="CUR_PW" type="STRING" size="100"/>
           <Column id="NEW_PW" type="STRING" size="100"/>
         </ColumnInfo>
@@ -83,30 +74,33 @@
  * 화면명 : 내 계정 (frm_MyAccount)
  * 설명   : 회원 정보, 사용량(오늘 요청 · 이번 달 분석 · 비교 목록),
  *          비밀번호 변경, 로그아웃.
+ * 서버   : member/selectMyAccount.do · changePw.do · logout.do
  ***********************************************************************/
 
-/* 왼쪽 메뉴 열기/닫기 · 작업 화면 바꾸기
- * 프레임 구조: mainframe > HFrameSet00 > LeftFrame / WorkFrame */
+/* 프레임 구조: mainframe > HFrameSet00 > LeftFrame / WorkFrame */
 this.fn_frameSet = function() { return nexacro.getApplication().mainframe.HFrameSet00; };
 this.fn_showMenu = function(show) { this.fn_frameSet().set_separatesize(show ? "212,*" : "0,*"); };
 this.fn_goForm   = function(name) { this.fn_frameSet().WorkFrame.set_formurl("Base::" + name + ".xfdl"); };
+this.fn_userArg  = function() { return "userId=" + nexacro.wrapQuote(nexacro.getApplication().gv_userId || ""); };
 
 this.frm_MyAccount_onload = function(obj, e)
 {
     var app = nexacro.getApplication();
-    // [서버 연결 후 사용] 가입일 · 사용량 조회
-    // this.transaction("selectMy", "svcUrl::member/selectMyAccount.do", "",
-    //                  "ds_MyInfo=ds_MyInfo ds_Usage=ds_Usage", "", "fn_callback");
-
-    var vals = [app.gv_userId || "-", app.gv_userNm || "-",
-                app.gv_roleCd == "ADMIN" ? "관리자" : "일반 회원", this.ds_MyInfo.getColumn(0, "JOIN_DT")];
+    var vals = [app.gv_userId || "-", app.gv_userNm || "-", app.gv_roleCd == "ADMIN" ? "관리자" : "일반 회원", "-"];
     for (var i = 0; i < 4; i++) this["sta_InfoVal" + i].set_text(vals[i]);
 
+    this.transaction("selectMy", "svcUrl::member/selectMyAccount.do", "",
+                     "ds_MyInfo=ds_MyInfo ds_Usage=ds_Usage", this.fn_userArg(), "fn_callback");
+};
+
+this.fn_drawUsage = function()
+{
+    this.sta_InfoVal3.set_text(this.ds_MyInfo.getColumn(0, "JOIN_DT") || "-");
     for (var k = 0; k < 3; k++) {
-        this["sta_UseLbl"  + k].set_text(this.ds_Usage.getColumn(k, "LABEL"));
-        this["sta_UseVal"  + k].set_text(this.ds_Usage.getColumn(k, "VALUE_TXT"));
-        this["sta_UseNote" + k].set_text(this.ds_Usage.getColumn(k, "NOTE"));
-        this["sta_UseFill" + k].set_width(Math.round(240 * (this.ds_Usage.getColumn(k, "PCT") || 0) / 100));
+        this["sta_UseLbl"  + k].set_text(this.ds_Usage.getColumn(k, "LABEL") || "");
+        this["sta_UseVal"  + k].set_text(this.ds_Usage.getColumn(k, "VALUE_TXT") || "");
+        this["sta_UseNote" + k].set_text(this.ds_Usage.getColumn(k, "NOTE") || "");
+        this["sta_UseFill" + k].set_width(Math.round(240 * (parseInt(this.ds_Usage.getColumn(k, "PCT")) || 0) / 100));
     }
 };
 
@@ -122,31 +116,80 @@ this.btn_ChangePw_onclick = function(obj, e)
 
     this.ds_PwIn.clearData();
     var r = this.ds_PwIn.addRow();
-    this.ds_PwIn.setColumn(r, "USER_ID", nexacro.getApplication().gv_userId);
     this.ds_PwIn.setColumn(r, "CUR_PW", cur);
     this.ds_PwIn.setColumn(r, "NEW_PW", nw);
-    // [서버 연결 후 사용] 서버가 현재 비밀번호를 확인한 뒤 바꾼다
-    // this.transaction("changePw", "svcUrl::member/changePw.do", "ds_PwIn=ds_PwIn", "", "", "fn_callback");
-    // return;
-    this.alert("비밀번호를 바꿨어요. (예시)");
-    this.edt_PwNow.set_value(""); this.edt_PwNew.set_value(""); this.edt_PwNew2.set_value("");
+    // 서버가 현재 비밀번호를 확인한 뒤 바꾼다 (누구 비밀번호인지는 로그인 정보로 정함)
+    this.transaction("changePw", "svcUrl::member/changePw.do", "ds_PwIn=ds_PwIn", "", this.fn_userArg(), "fn_callback");
 };
 
 this.fn_callback = function(svcId, errorCode, errorMsg)
 {
     if (errorCode < 0) { this.alert(errorMsg || "요청 중 오류가 발생했어요."); return; }
-    if (svcId == "changePw") this.alert("비밀번호를 바꿨어요.");
+    switch (svcId) {
+        case "selectMy":
+            this.fn_drawUsage();
+            break;
+        case "changePw":
+            this.ds_PwIn.clearData();
+            this.edt_PwNow.set_value(""); this.edt_PwNew.set_value(""); this.edt_PwNew2.set_value("");
+            this.alert("비밀번호를 바꿨어요. 다음 로그인부터 새 비밀번호를 쓰세요.");
+            break;
+    }
 };
 
-/* 로그아웃: 회원 정보 지우고 메뉴 숨긴 뒤 로그인 화면으로 */
+/* 로그아웃: 서버 세션 끊고, 회원 정보 지우고, 메뉴 숨긴 뒤 로그인 화면으로 */
 this.btn_Logout_onclick = function(obj, e)
 {
-    if (!this.confirm("로그아웃할까요?")) return;
-    // [서버 연결 후 사용] this.transaction("logout", "svcUrl::member/logout.do", "", "", "", "");
+    this.fn_confirm("dlgLogout", "로그아웃할까요?", "로그아웃", function() {
+        this.transaction("logout", "svcUrl::member/logout.do", "", "", "", "fn_afterLogout");
+    });
+};
+
+this.fn_afterLogout = function(svcId, errorCode, errorMsg)
+{
     var app = nexacro.getApplication();
-    app.gv_userId = ""; app.gv_userNm = ""; app.gv_roleCd = "";
+    app.gv_userId = ""; app.gv_userNm = ""; app.gv_roleCd = ""; app.gv_productId = "";
     this.fn_showMenu(false);
     this.fn_goForm("frm_Login");
+};
+
+/* ------------------------------------------------------------------
+ * 디자인된 알림 · 확인 창 (Base::frm_Dialog.xfdl)
+ *   this.alert(msg)                         → 확인 버튼만 있는 창 (기본 alert 대신)
+ *   this.fn_confirm(id, msg, okText, fnOk)  → 확인/취소 창. 확인을 누르면 fnOk 실행
+ * 기본 confirm 은 답을 바로 돌려주지만, 이 창은 버튼을 누를 때 함수가 불린다.
+ * ------------------------------------------------------------------ */
+this.dlgOk = {};
+
+this.fn_dialog = function(id, msg, mode, okText, danger)
+{
+    var cf = new ChildFrame();
+    cf.init(id, 0, 0, 420, 220, null, null, "Base::frm_Dialog.xfdl");
+    cf.set_showtitlebar(false);
+    cf.set_resizable(false);
+    cf.set_openalign("center middle");
+    cf.set_overlaycolor("RGBA(0,0,0,0.35)");
+    cf.showModal(this.getOwnerFrame(),
+        { msg: msg, mode: mode, okText: okText || "확인", cancelText: "취소", danger: !!danger },
+        this, "fn_dialogCallback");
+};
+
+this.alert = function(msg)
+{
+    this.fn_dialog("dlgAlert" + (new Date()).getTime(), String(msg), "alert", "확인");
+};
+
+this.fn_confirm = function(id, msg, okText, fnOk, danger)
+{
+    this.dlgOk[id] = fnOk;
+    this.fn_dialog(id, msg, "confirm", okText, danger);
+};
+
+this.fn_dialogCallback = function(id, ret)
+{
+    var fn = this.dlgOk[id];
+    delete this.dlgOk[id];
+    if (ret == "OK" && fn) fn.call(this);
 };
 ]]></Script>
   </Form>

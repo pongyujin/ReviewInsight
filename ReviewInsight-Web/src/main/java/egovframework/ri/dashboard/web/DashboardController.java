@@ -35,8 +35,8 @@ public class DashboardController {
             out.dataset("ds_Stat", List.of("LABEL", "VALUE", "NOTE"), List.of(), dashboardService.selectStats(userId));
             out.dataset("ds_Recent", List.of("PRODUCT_ID", "PRODUCT_NM", "REVIEW_CNT", "POS_RATE", "MAIN_ISSUE", "ANALYZED_DT"),
                     List.of(), dashboardService.selectRecent());
-            out.dataset("ds_Activity", List.of("MSG", "TIME_TXT"), List.of(), dashboardService.selectActivity(userId));
-            out.dataset("ds_Watch", List.of("CHK", "PRODUCT_ID", "PRODUCT_NM", "POS_RATE"), List.of(), dashboardService.selectWatch(userId));
+            out.dataset("ds_Activity", List.of("MSG", "TIME_TXT", "PRODUCT_ID", "STATUS_CD"), List.of(), dashboardService.selectActivity(userId));
+            out.dataset("ds_Watch", List.of("CHK", "PRODUCT_ID", "PRODUCT_NM", "POS_RATE", "MAIN_ISSUE", "ADD_DT"), List.of(), dashboardService.selectWatch(userId));
         } catch (IllegalStateException e) {
             out.error(e.getMessage());
         } catch (Exception e) {

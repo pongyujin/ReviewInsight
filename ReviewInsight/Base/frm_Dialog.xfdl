@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FDL version="2.1">
+  <Form id="frm_Dialog" width="420" height="220" titletext="알림" background="transparent" scrollbartype="none none" onload="frm_Dialog_onload">
+    <Layouts>
+      <Layout width="420" height="220">
+        <Static id="sta_Box" left="0" top="0" width="420" height="220" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="16px"/>
+        <Static id="sta_Icon" text="i" left="28" top="28" width="28" height="28" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="14px"/>
+        <Static id="sta_Title" text="Review Insight" left="66" top="30" width="320" height="24" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_Msg" text="" left="28" top="70" width="364" height="76" font="normal 14px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="left" verticalAlign="top" wordWrap="char"/>
+        <Button id="btn_Cancel" text="취소" left="196" top="156" width="92" height="40" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" onclick="btn_Cancel_onclick" taborder="1"/>
+        <Button id="btn_Ok" text="확인" left="300" top="156" width="92" height="40" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Ok_onclick" taborder="0"/>
+      </Layout>
+    </Layouts>
+    <Script type="xscript5.1"><![CDATA[
+/***********************************************************************
+ * 화면명 : 공통 알림 · 확인 창 (frm_Dialog)
+ * 설명   : 기본 alert/confirm 창 대신 쓰는 디자인된 팝업.
+ *          여는 쪽에서 showModal(..., {msg, mode, okText, cancelText, title}) 로 값을 넘기면
+ *          이 Form 의 부모 ChildFrame 속성(this.parent.xxx)으로 들어온다.
+ *          닫을 때 "OK" / "CANCEL" 을 돌려준다.
+ ***********************************************************************/
+this.frm_Dialog_onload = function(obj, e)
+{
+    var p = this.parent;
+    var isConfirm = (p.mode == "confirm");
+    this.sta_Title.set_text(p.title || "Review Insight");
+    this.sta_Msg.set_text(p.msg || "");
+    this.btn_Ok.set_text(p.okText || "확인");
+    this.btn_Cancel.set_text(p.cancelText || "취소");
+    this.btn_Cancel.set_visible(isConfirm);
+    if (p.danger) { this.sta_Icon.set_text("!"); this.sta_Icon.set_background("#C0392B"); }
+    this.btn_Ok.setFocus();
+};
+
+this.btn_Ok_onclick     = function(obj, e) { this.close("OK"); };
+this.btn_Cancel_onclick = function(obj, e) { this.close("CANCEL"); };
+]]></Script>
+  </Form>
+</FDL>

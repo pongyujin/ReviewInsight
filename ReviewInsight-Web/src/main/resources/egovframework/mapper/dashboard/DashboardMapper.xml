@@ -39,7 +39,7 @@
     </select>
 
     <select id="selectMyActivity" parameterType="string" resultType="map">
-        SELECT p.PRODUCT_NM, h.STATUS_CD, IFNULL(h.REUSED_SEQ, 0) AS REUSED_SEQ,
+        SELECT p.MALL_PRODUCT_ID AS PRODUCT_ID, p.PRODUCT_NM, h.STATUS_CD, IFNULL(h.REUSED_SEQ, 0) AS REUSED_SEQ,
                DATE_FORMAT(h.REQ_DT, '%m.%d %H:%i') AS TIME_TXT
           FROM ANALYSIS_HISTORY h JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
          WHERE h.USER_ID = #{userId}

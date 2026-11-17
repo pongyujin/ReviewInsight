@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_LeftMenu" width="212" height="1240" titletext="왼쪽 메뉴" background="#FFFFFF" onload="frm_LeftMenu_onload">
+  <Form id="frm_LeftMenu" width="212" height="1240" titletext="왼쪽 메뉴" background="#FFFFFF" onload="frm_LeftMenu_onload" scrolltype="none">
     <Layouts>
       <Layout width="212" height="1240">
         <Static id="sta_Line" left="211" top="0" width="1" height="1240" background="#EDEDED" border="0px none" borderRadius="0px"/>

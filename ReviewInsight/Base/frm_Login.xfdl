@@ -1,26 +1,26 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_Login" width="1440" height="900" titletext="로그인" background="#F9F9FA" onload="frm_Login_onload" onsize="frm_Login_onsize">
+  <Form id="frm_Login" width="1440" height="900" titletext="로그인" background="#F9F9FA" onload="frm_Login_onload" onsize="frm_Login_onsize" scrolltype="vertical">
     <Layouts>
       <Layout width="1440" height="900">
         <Div id="div_Card" taborder="0" left="520" top="120" width="400" height="520" background="transparent" border="0px none">
           <Layouts>
             <Layout>
-            <Static id="sta_LogoMark" text="R" left="0" top="0" width="28" height="28" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="8px" border="0px none"/>
-            <Static id="sta_LogoTxt" text="Review Insight" left="36" top="4" width="200" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Static id="sta_CardBg" left="0" top="52" width="400" height="380" background="#FFFFFF" border="1px solid #EDEDED" borderRadius="16px"/>
-            <Static id="sta_Title" text="로그인" left="32" top="84" width="300" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Static id="sta_Sub" text="분석한 상품과 비교 목록은 내 계정에 저장돼요." left="32" top="114" width="340" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-            <Static id="sta_IdLbl" text="아이디" left="32" top="148" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Edit id="edt_Id" left="32" top="170" width="336" height="44" displaynulltext="아이디" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="0"/>
-            <Static id="sta_PwLbl" text="비밀번호" left="32" top="226" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Edit id="edt_Pw" left="32" top="248" width="336" height="44" displaynulltext="비밀번호" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="1"/>
-            <Button id="btn_Login" text="로그인" left="32" top="310" width="336" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" taborder="2"/>
-            <Static id="sta_NoAcct" text="계정이 없나요?" left="72" top="376" width="150" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
-            <Static id="sta_GoSignup" text="회원가입" left="230" top="376" width="80" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer"/>
-            <Static id="sta_DemoBg" text="" left="0" top="452" width="400" height="64" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" background="#E3F5FF" borderRadius="12px" border="0px none"/>
-            <Static id="sta_DemoTitle" text="시연용 계정" left="16" top="464" width="360" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
-            <Static id="sta_DemoTxt" text="일반 demo01 / 관리자 admin01 · 비밀번호는 발표 자료 참고" left="16" top="484" width="370" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
+              <Static id="sta_LogoMark" text="R" left="0" top="0" width="28" height="28" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="8px" border="0px none"/>
+              <Static id="sta_LogoTxt" text="Review Insight" left="36" top="4" width="200" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Static id="sta_CardBg" left="0" top="52" width="400" height="380" background="#FFFFFF" border="1px solid #EDEDED" borderRadius="16px"/>
+              <Static id="sta_Title" text="로그인" left="32" top="84" width="300" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Static id="sta_Sub" text="분석한 상품과 비교 목록은 내 계정에 저장돼요." left="32" top="114" width="340" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+              <Static id="sta_IdLbl" text="아이디" left="32" top="148" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Edit id="edt_Id" left="32" top="170" width="336" height="44" displaynulltext="아이디" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="0"/>
+              <Static id="sta_PwLbl" text="비밀번호" left="32" top="226" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Edit id="edt_Pw" left="32" top="248" width="336" height="44" displaynulltext="비밀번호" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="1"/>
+              <Button id="btn_Login" text="로그인" left="32" top="310" width="336" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" taborder="2"/>
+              <Static id="sta_NoAcct" text="계정이 없나요?" left="72" top="376" width="150" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+              <Static id="sta_GoSignup" text="회원가입" left="230" top="376" width="80" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer"/>
+              <Static id="sta_DemoBg" text="" left="0" top="452" width="400" height="64" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" background="#E3F5FF" borderRadius="12px" border="0px none"/>
+              <Static id="sta_DemoTitle" text="시연용 계정" left="16" top="464" width="360" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
+              <Static id="sta_DemoTxt" text="일반 demo01 / 관리자 admin01 · 비밀번호는 발표 자료 참고" left="16" top="484" width="370" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
             </Layout>
           </Layouts>
         </Div>
@@ -49,10 +49,30 @@
           <Column id="STATE_CD" type="STRING" size="10"/>
         </ColumnInfo>
         <Rows>
-          <Row><Col id="USER_ID">admin01</Col><Col id="USER_NM">정유진</Col><Col id="ROLE_CD">ADMIN</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo01</Col><Col id="USER_NM">김민지</Col><Col id="ROLE_CD">USER</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo02</Col><Col id="USER_NM">이서준</Col><Col id="ROLE_CD">USER</Col><Col id="STATE_CD">USE</Col></Row>
-          <Row><Col id="USER_ID">demo04</Col><Col id="USER_NM">최도윤</Col><Col id="ROLE_CD">USER</Col><Col id="STATE_CD">STOP</Col></Row>
+          <Row>
+            <Col id="USER_ID">admin01</Col>
+            <Col id="USER_NM">정유진</Col>
+            <Col id="ROLE_CD">ADMIN</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo01</Col>
+            <Col id="USER_NM">김민지</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo02</Col>
+            <Col id="USER_NM">이서준</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="STATE_CD">USE</Col>
+          </Row>
+          <Row>
+            <Col id="USER_ID">demo04</Col>
+            <Col id="USER_NM">최도윤</Col>
+            <Col id="ROLE_CD">USER</Col>
+            <Col id="STATE_CD">STOP</Col>
+          </Row>
         </Rows>
       </Dataset>
     </Objects>

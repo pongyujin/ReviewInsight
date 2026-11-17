@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 내 계정: 가입일 · 사용량 · 비밀번호 변경 -->
+<mapper namespace="egovframework.ri.account.service.AccountMapper">
+
+    <select id="selectMyAccount" parameterType="string" resultType="map">
+        SELECT DATE_FORMAT(u.REG_DT, '%Y.%m.%d')                                   AS JOIN_DT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE USER_ID = u.USER_ID AND REQ_DT &gt;= CURDATE())                AS TODAY_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE USER_ID = u.USER_ID
+                   AND REQ_DT &gt;= DATE_FORMAT(CURDATE(), '%Y-%m-01'))             AS MONTH_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE USER_ID = u.USER_ID AND REUSED_SEQ IS NOT NULL
+                   AND REQ_DT &gt;= DATE_FORMAT(CURDATE(), '%Y-%m-01'))             AS MONTH_REUSE_CNT,
+               (SELECT COUNT(*) FROM WATCHLIST WHERE USER_ID = u.USER_ID)         AS WATCH_CNT
+          FROM USERS u
+         WHERE u.USER_ID = #{userId}
+    </select>
+
+    <select id="selectPwHash" parameterType="string" resultType="string">
+        SELECT USER_PW FROM USERS WHERE USER_ID = #{userId}
+    </select>
+
+    <update id="updatePw">
+        UPDATE USERS SET USER_PW = #{pwHash} WHERE USER_ID = #{userId}
+    </update>
+</mapper>

@@ -2,7 +2,7 @@
 <ADL version="2.0">
   <Application id="Application_Desktop" screenid="Desktop_screen">
     <Layout>
-      <MainFrame id="mainframe" showtitlebar="false" showstatusbar="false" left="0" top="0" width="1440" height="1024" titletext="LeftFrame">
+      <MainFrame id="mainframe" showtitlebar="true" showstatusbar="false" left="0" top="0" width="1440" height="1024" titletext="Review Insight" openstatus="maximize">
         <HFrameSet id="HFrameSet00" separatesize="212,*">
           <Frames>
             <ChildFrame id="LeftFrame" showtitlebar="false" showstatusbar="false" formurl="FrameBase::frm_LeftMenu.xfdl"/>

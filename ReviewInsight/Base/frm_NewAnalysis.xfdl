@@ -28,27 +28,27 @@
         <Static id="sta_StepDot0" text="" left="64" top="522" width="22" height="22" font="bold 11px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="11px" border="0px none"/>
         <Static id="sta_StepNm0" text="" left="94" top="523" width="86" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_StepDesc0" text="" left="64" top="552" width="112" height="36" font="normal 12px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left" wordWrap="char" verticalAlign="top"/>
-        <Static id="sta_StepState0" text="" left="64" top="596" width="112" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StepState0" text="" left="64" top="590" width="112" height="32" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
         <Static id="sta_StepBg1" left="197" top="510" width="132" height="116" background="#FFFFFF" border="0px none" borderRadius="12px"/>
         <Static id="sta_StepDot1" text="" left="209" top="522" width="22" height="22" font="bold 11px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="11px" border="0px none"/>
         <Static id="sta_StepNm1" text="" left="239" top="523" width="86" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_StepDesc1" text="" left="209" top="552" width="112" height="36" font="normal 12px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left" wordWrap="char" verticalAlign="top"/>
-        <Static id="sta_StepState1" text="" left="209" top="596" width="112" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StepState1" text="" left="209" top="590" width="112" height="32" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
         <Static id="sta_StepBg2" left="342" top="510" width="132" height="116" background="#FFFFFF" border="0px none" borderRadius="12px"/>
         <Static id="sta_StepDot2" text="" left="354" top="522" width="22" height="22" font="bold 11px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="11px" border="0px none"/>
         <Static id="sta_StepNm2" text="" left="384" top="523" width="86" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_StepDesc2" text="" left="354" top="552" width="112" height="36" font="normal 12px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left" wordWrap="char" verticalAlign="top"/>
-        <Static id="sta_StepState2" text="" left="354" top="596" width="112" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StepState2" text="" left="354" top="590" width="112" height="32" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
         <Static id="sta_StepBg3" left="487" top="510" width="132" height="116" background="#FFFFFF" border="0px none" borderRadius="12px"/>
         <Static id="sta_StepDot3" text="" left="499" top="522" width="22" height="22" font="bold 11px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="11px" border="0px none"/>
         <Static id="sta_StepNm3" text="" left="529" top="523" width="86" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_StepDesc3" text="" left="499" top="552" width="112" height="36" font="normal 12px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left" wordWrap="char" verticalAlign="top"/>
-        <Static id="sta_StepState3" text="" left="499" top="596" width="112" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StepState3" text="" left="499" top="590" width="112" height="32" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
         <Static id="sta_StepBg4" left="632" top="510" width="132" height="116" background="#FFFFFF" border="0px none" borderRadius="12px"/>
         <Static id="sta_StepDot4" text="" left="644" top="522" width="22" height="22" font="bold 11px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="11px" border="0px none"/>
         <Static id="sta_StepNm4" text="" left="674" top="523" width="86" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_StepDesc4" text="" left="644" top="552" width="112" height="36" font="normal 12px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left" wordWrap="char" verticalAlign="top"/>
-        <Static id="sta_StepState4" text="" left="644" top="596" width="112" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StepState4" text="" left="644" top="590" width="112" height="32" font="bold 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
         <Static id="sta_CntBg0" left="52" top="646" width="169" height="80" background="#FFFFFF" border="0px none" borderRadius="12px"/>
         <Static id="sta_CntLbl0" text="" left="66" top="660" width="140" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_CntVal0" text="" left="66" top="684" width="140" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
@@ -168,6 +168,13 @@ this.STATUS_TEXT = {
  * ------------------------------------------------------------------ */
 this.frm_NewAnalysis_onload = function(obj, e)
 {
+    // 대시보드에서 URL 을 넣고 넘어온 경우: 주소를 채우고 리뷰 수만 고르게
+    var app = nexacro.getApplication();
+    if (app.gv_newUrl) {
+        this.edt_Url.set_value(app.gv_newUrl);
+        app.gv_newUrl = "";
+        this.rdo_Size.setFocus();
+    }
     this.fn_clearStatus();
     this.fn_searchStatus();
 };
@@ -286,8 +293,9 @@ this.fn_drawStatus = function()
 /* 결과 화면 열기 */
 this.fn_askOpenResult = function(msg)
 {
-    if (this.confirm(msg + "\n분석 결과를 볼까요?"))
-        this.fn_openResult(this.ds_Request.getColumn(0, "PRODUCT_ID"));
+    var pid = this.ds_Request.getColumn(0, "PRODUCT_ID");
+    this.fn_confirm("dlgOpenResult", msg + "\n분석 결과를 볼까요?", "결과 보기",
+                    function() { this.fn_openResult(pid); });
 };
 
 this.fn_openResult = function(productId)
@@ -345,6 +353,45 @@ this.grd_Hist_oncelldblclick = function(obj, e)
         this.lastStatus = "";
         this.fn_searchStatus();
     }
+};
+
+/* ------------------------------------------------------------------
+ * 디자인된 알림 · 확인 창 (Base::frm_Dialog.xfdl)
+ *   this.alert(msg)                         → 확인 버튼만 있는 창 (기본 alert 대신)
+ *   this.fn_confirm(id, msg, okText, fnOk)  → 확인/취소 창. 확인을 누르면 fnOk 실행
+ * 기본 confirm 은 답을 바로 돌려주지만, 이 창은 버튼을 누를 때 함수가 불린다.
+ * ------------------------------------------------------------------ */
+this.dlgOk = {};
+
+this.fn_dialog = function(id, msg, mode, okText, danger)
+{
+    var cf = new ChildFrame();
+    cf.init(id, 0, 0, 420, 220, null, null, "Base::frm_Dialog.xfdl");
+    cf.set_showtitlebar(false);
+    cf.set_resizable(false);
+    cf.set_openalign("center middle");
+    cf.set_overlaycolor("RGBA(0,0,0,0.35)");
+    cf.showModal(this.getOwnerFrame(),
+        { msg: msg, mode: mode, okText: okText || "확인", cancelText: "취소", danger: !!danger },
+        this, "fn_dialogCallback");
+};
+
+this.alert = function(msg)
+{
+    this.fn_dialog("dlgAlert" + (new Date()).getTime(), String(msg), "alert", "확인");
+};
+
+this.fn_confirm = function(id, msg, okText, fnOk, danger)
+{
+    this.dlgOk[id] = fnOk;
+    this.fn_dialog(id, msg, "confirm", okText, danger);
+};
+
+this.fn_dialogCallback = function(id, ret)
+{
+    var fn = this.dlgOk[id];
+    delete this.dlgOk[id];
+    if (ret == "OK" && fn) fn.call(this);
 };
 ]]></Script>
   </Form>

@@ -153,6 +153,7 @@ public class AnalysisJobService {
                 c.put("exclSponsorCnt", a.sponsoredCount);
                 c.put("sampleCnt", a.sampleCount);
                 c.put("aiCallTotal", total[0]);
+                AI_START.putIfAbsent(seq, System.currentTimeMillis());   // 남은 시간 계산용
                 update(seq, "ANALYZING", 35, text, c);
             });
             String name = col.productName.isEmpty() ? "네이버 상품 " + pid : col.productName;
@@ -164,12 +165,14 @@ public class AnalysisJobService {
             Map<String, Object> c = new HashMap<>();
             c.put("validCnt", holder[0].validCount);
             update(seq, "DONE", 100, "분석 완료", c);
+            AI_START.remove(seq);
         } catch (Throwable e) {
             String msg = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
             e.printStackTrace();
             Map<String, Object> c = new HashMap<>();
             c.put("errorMsg", msg.length() > 1000 ? msg.substring(0, 1000) : msg);
             update(seq, "FAILED", null, "중단됨", c);
+            AI_START.remove(seq);
         }
     }
 
@@ -188,6 +191,22 @@ public class AnalysisJobService {
     }
 
     // ------------------------------------------------------------------ 진행 화면용
+    /** 분석 번호 → AI 분석을 시작한 시각 (서버 메모리. 재시작하면 사라지지만 그땐 진행 중 분석도 실패 처리됨) */
+    private static final java.util.Map<Long, Long> AI_START = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** AI 단계 남은 시간 어림: 지금까지 걸린 시간 ÷ 끝난 요청 수 × 남은 요청 수 */
+    public static String aiEta(Map<String, Object> h) {
+        int done = num(h.get("AI_CALL_DONE")), total = num(h.get("AI_CALL_TOTAL"));
+        if (total <= 0) return "";
+        if (done >= total) return "거의 끝났어요";
+        Object seqObj = h.get("ANALYSIS_SEQ");
+        Long start = seqObj instanceof Number ? AI_START.get(((Number) seqObj).longValue()) : null;
+        if (start == null || done == 0) return "보통 1~3분 걸려요";
+        double sec = (System.currentTimeMillis() - start) / 1000.0 / done * (total - done);
+        if (sec < 50) return "1분 안에 끝나요";
+        return "약 " + Math.round(sec / 60.0) + "분 남았어요";
+    }
+
     /** reqId 가 없으면 이 회원의 가장 최근 요청 */
     public Map<String, Object> history(String userId, Long seq) {
         return seq == null ? mapper.selectLatestHistory(userId) : mapper.selectHistory(seq, userId);
@@ -224,7 +243,7 @@ public class AnalysisJobService {
             else if (i == now) {
                 kind = "NOW";
                 state = i == 3 && num(h.get("AI_CALL_TOTAL")) > 0
-                        ? num(h.get("AI_CALL_DONE")) + " / " + num(h.get("AI_CALL_TOTAL")) + " 요청" : "진행 중";
+                        ? num(h.get("AI_CALL_DONE")) + " / " + num(h.get("AI_CALL_TOTAL")) + " · " + aiEta(h) : "진행 중";
             } else { kind = "WAIT"; state = "대기"; }
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("NAME", names[i]);
@@ -251,8 +270,8 @@ public class AnalysisJobService {
         out.add(count("분석 표본", num(h.get("SAMPLE_CNT")), "건"));
         int total = num(h.get("AI_CALL_TOTAL"));
         Map<String, Object> ai = new LinkedHashMap<>();
-        ai.put("LABEL", "AI 요청");
-        ai.put("VALUE", total > 0 ? num(h.get("AI_CALL_DONE")) + " / " + total + "회" : "-");
+        ai.put("LABEL", "AI 분석 진행");       // Gemini 에 나눠 보낸 질문 묶음 수 (하루 분석 횟수와 다름)
+        ai.put("VALUE", total > 0 ? num(h.get("AI_CALL_DONE")) + " / " + total + "묶음" : "-");
         out.add(ai);
         return out;
     }

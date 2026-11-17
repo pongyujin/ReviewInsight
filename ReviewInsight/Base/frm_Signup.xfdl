@@ -1,29 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_Signup" width="1440" height="900" titletext="회원가입" background="#F9F9FA" onload="frm_Signup_onload" onsize="frm_Signup_onsize">
+  <Form id="frm_Signup" width="1440" height="900" titletext="회원가입" background="#F9F9FA" onload="frm_Signup_onload" onsize="frm_Signup_onsize" scrolltype="vertical">
     <Layouts>
       <Layout width="1440" height="900">
         <Div id="div_Card" taborder="0" left="520" top="80" width="400" height="640" background="transparent" border="0px none">
           <Layouts>
             <Layout>
-            <Static id="sta_LogoMark" text="R" left="0" top="0" width="28" height="28" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="8px" border="0px none"/>
-            <Static id="sta_LogoTxt" text="Review Insight" left="36" top="4" width="200" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Static id="sta_CardBg" left="0" top="52" width="400" height="560" background="#FFFFFF" border="1px solid #EDEDED" borderRadius="16px"/>
-            <Static id="sta_Title" text="회원가입" left="32" top="84" width="300" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Static id="sta_Sub" text="가입하면 일반 회원으로 시작해요. 분석 요청은 하루 10회까지예요." left="32" top="114" width="340" height="36" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
-            <Static id="sta_IdLbl" text="아이디" left="32" top="160" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Edit id="edt_Id" left="32" top="182" width="240" height="44" displaynulltext="영문 · 숫자 4~20자" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="0"/>
-            <Button id="btn_CheckId" text="중복 확인" left="280" top="182" width="88" height="44" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" taborder="1"/>
-            <Static id="sta_IdMsg" text="" left="32" top="230" width="336" height="16" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-            <Static id="sta_NmLbl" text="이름" left="32" top="250" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Edit id="edt_Nm" left="32" top="272" width="336" height="44" displaynulltext="이름" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="2"/>
-            <Static id="sta_PwLbl" text="비밀번호" left="32" top="324" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Edit id="edt_Pw" left="32" top="346" width="336" height="44" displaynulltext="8자 이상, 영문 · 숫자 포함" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="3"/>
-            <Static id="sta_Pw2Lbl" text="비밀번호 확인" left="32" top="398" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-            <Edit id="edt_Pw2" left="32" top="420" width="336" height="44" displaynulltext="비밀번호를 한 번 더" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="4"/>
-            <Button id="btn_Join" text="가입하기" left="32" top="484" width="336" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" taborder="5"/>
-            <Static id="sta_HasAcct" text="이미 계정이 있나요?" left="72" top="552" width="160" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
-            <Static id="sta_GoLogin" text="로그인" left="240" top="552" width="80" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer"/>
+              <Static id="sta_LogoMark" text="R" left="0" top="0" width="28" height="28" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="8px" border="0px none"/>
+              <Static id="sta_LogoTxt" text="Review Insight" left="36" top="4" width="200" height="20" font="bold 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Static id="sta_CardBg" left="0" top="52" width="400" height="560" background="#FFFFFF" border="1px solid #EDEDED" borderRadius="16px"/>
+              <Static id="sta_Title" text="회원가입" left="32" top="84" width="300" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Static id="sta_Sub" text="가입하면 일반 회원으로 시작해요. 분석 요청은 하루 10회까지예요." left="32" top="114" width="340" height="36" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" wordWrap="char" verticalAlign="top"/>
+              <Static id="sta_IdLbl" text="아이디" left="32" top="160" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Edit id="edt_Id" left="32" top="182" width="240" height="44" displaynulltext="영문 · 숫자 4~20자" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="0"/>
+              <Button id="btn_CheckId" text="중복 확인" left="280" top="182" width="88" height="44" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" taborder="1"/>
+              <Static id="sta_IdMsg" text="" left="32" top="230" width="336" height="16" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+              <Static id="sta_NmLbl" text="이름" left="32" top="250" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Edit id="edt_Nm" left="32" top="272" width="336" height="44" displaynulltext="이름" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="2"/>
+              <Static id="sta_PwLbl" text="비밀번호" left="32" top="324" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Edit id="edt_Pw" left="32" top="346" width="336" height="44" displaynulltext="8자 이상, 영문 · 숫자 포함" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="3"/>
+              <Static id="sta_Pw2Lbl" text="비밀번호 확인" left="32" top="398" width="200" height="18" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+              <Edit id="edt_Pw2" left="32" top="420" width="336" height="44" displaynulltext="비밀번호를 한 번 더" password="true" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="4"/>
+              <Button id="btn_Join" text="가입하기" left="32" top="484" width="336" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" taborder="5"/>
+              <Static id="sta_HasAcct" text="이미 계정이 있나요?" left="72" top="552" width="160" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+              <Static id="sta_GoLogin" text="로그인" left="240" top="552" width="80" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer"/>
             </Layout>
           </Layouts>
         </Div>

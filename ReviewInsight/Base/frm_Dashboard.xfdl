@@ -45,10 +45,10 @@
         <Static id="sta_NewTitle" text="새 상품 분석" left="52" top="560" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_UrlLbl" text="네이버 상품 URL" left="52" top="586" width="200" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Edit id="edt_Url" left="52" top="610" width="700" height="44" displaynulltext="https://smartstore.naver.com/가게이름/products/..." font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 12px" taborder="3"/>
-        <Button id="btn_Analyze" text="분석 시작" left="768" top="610" width="128" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Analyze_onclick" taborder="4"/>
-        <Static id="sta_NewNote" text="리뷰 200개를 표본으로 분석해요. 7일 안에 분석한 상품은 저장된 결과를 다시 보여 줘요. 진행 상황은 새 상품 분석 화면에서 봐요." left="52" top="662" width="844" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Button id="btn_Analyze" text="다음 ›" left="768" top="610" width="128" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Analyze_onclick" taborder="4"/>
+        <Static id="sta_NewNote" text="다음 화면에서 분석할 리뷰 수(100 · 200 · 300개)를 고른 뒤 시작해요. 7일 안에 분석한 상품은 저장된 결과를 다시 보여 줘요." left="52" top="662" width="844" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_ActTitle" text="최근 활동" left="968" top="24" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Grid id="grd_Activity" taborder="5" left="968" top="56" width="240" height="220" binddataset="ds_Activity" background="transparent" border="0px none" selecttype="none" scrollbartype="none none">
+        <Grid id="grd_Activity" taborder="5" left="968" top="56" width="240" height="220" binddataset="ds_Activity" background="transparent" border="0px none" selecttype="none" scrollbartype="none none" cursor="pointer" oncellclick="grd_Activity_oncellclick">
           <Formats>
             <Format id="default">
               <Columns><Column size="240"/></Columns>
@@ -59,12 +59,12 @@
         </Grid>
         <Static id="sta_WatchTitle" text="비교 목록" left="968" top="300" width="120" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_WatchCnt" text="" left="1128" top="300" width="80" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
-        <Grid id="grd_Watch" taborder="6" left="968" top="332" width="240" height="150" binddataset="ds_Watch" background="transparent" border="0px none" autoenter="select" scrollbartype="none none">
+        <Grid id="grd_Watch" taborder="6" left="968" top="332" width="240" height="150" binddataset="ds_Watch" background="transparent" border="0px none" autoenter="select" scrollbartype="none none" oncelldblclick="grd_Watch_oncelldblclick">
           <Formats>
             <Format id="default">
               <Columns><Column size="36"/><Column size="124"/><Column size="80"/></Columns>
               <Rows><Row size="48"/></Rows>
-              <Band id="body"><Cell displaytype="checkboxcontrol" edittype="checkbox" text="bind:CHK" background="#F9F9FA" border="0px none"/><Cell col="1" text="bind:PRODUCT_NM" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" background="#F9F9FA" border="0px none" textAlign="left"/><Cell col="2" text="expr:'긍정 ' + POS_RATE" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" background="#F9F9FA" border="0px none" textAlign="right" padding="0px 12px 0px 0px"/></Band>
+              <Band id="body"><Cell displaytype="checkboxcontrol" edittype="checkbox" text="bind:CHK" background="#F9F9FA" border="0px none"/><Cell col="1" text="bind:PRODUCT_NM" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" background="#F9F9FA" border="0px none" textAlign="left"/><Cell col="2" text="bind:POS_RATE" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" background="#F9F9FA" border="0px none" textAlign="right" padding="0px 12px 0px 0px"/></Band>
             </Format>
           </Formats>
         </Grid>
@@ -107,6 +107,8 @@
         <ColumnInfo>
           <Column id="MSG" type="STRING" size="100"/>
           <Column id="TIME_TXT" type="STRING" size="20"/>
+          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+          <Column id="STATUS_CD" type="STRING" size="20"/>
         </ColumnInfo>
       </Dataset>
       <Dataset id="ds_Watch">
@@ -127,7 +129,7 @@
     <Script type="xscript5.1"><![CDATA[
 /***********************************************************************
  * 화면명 : 메인 대시보드 (frm_Dashboard)
- * 설명   : 숫자 카드 4개, 최근 분석된 상품(더블클릭 → 결과), 새 상품 분석 바로 요청,
+ * 설명   : 숫자 카드 4개, 최근 분석된 상품(더블클릭 → 결과), 새 상품 분석(URL → 다음 화면),
  *          내 최근 활동, 비교 목록.
  * 서버   : dashboard/selectDashboard.do, analysis/requestAnalysis.do
  ***********************************************************************/
@@ -179,7 +181,8 @@ this.fn_goForm = function(name)
     nexacro.getApplication().mainframe.HFrameSet00.WorkFrame.set_formurl("Base::" + name + ".xfdl");
 };
 
-/* 새 상품 분석: 주소 확인 → 요청 → 진행 화면으로 */
+/* 새 상품 분석: 주소만 확인하고 새 상품 분석 화면으로 넘긴다
+ * (거기서 분석할 리뷰 수를 고르고 시작) */
 this.btn_Analyze_onclick = function(obj, e)
 {
     var url = nexacro.trim(this.edt_Url.value || "");
@@ -194,14 +197,37 @@ this.btn_Analyze_onclick = function(obj, e)
         this.alert("네이버 쇼핑 상품 페이지 주소가 아니에요.\n예) https://smartstore.naver.com/가게이름/products/1234567890");
         return;
     }
-    this.ds_AnalyzeIn.clearData();
-    var row = this.ds_AnalyzeIn.addRow();
-    this.ds_AnalyzeIn.setColumn(row, "PRODUCT_URL", url);
-    this.ds_AnalyzeIn.setColumn(row, "SAMPLE_SIZE", 200);
+    nexacro.getApplication().gv_newUrl = url;
+    this.fn_goMenu("frm_NewAnalysis");
+};
 
-    var app = nexacro.getApplication();
-    this.transaction("analyzeProduct", "svcUrl::analysis/requestAnalysis.do",
-                     "ds_AnalyzeIn=ds_AnalyzeIn", "", "userId=" + nexacro.wrapQuote(app.gv_userId || ""), "fn_callback");
+/* 화면 이동 + 왼쪽 메뉴 표시 맞추기 */
+this.fn_goMenu = function(name)
+{
+    this.fn_goForm(name);
+    var left = nexacro.getApplication().mainframe.HFrameSet00.LeftFrame.form;
+    if (left && left.fn_syncMenu) left.fn_syncMenu(name);
+};
+
+/* 최근 활동 누르기: 끝난 분석 → 결과 화면 / 진행 중·실패 → 새 상품 분석(진행 상태) */
+this.grd_Activity_oncellclick = function(obj, e)
+{
+    if (e.row < 0) return;
+    var st = this.ds_Activity.getColumn(e.row, "STATUS_CD");
+    if (st == "DONE") {
+        nexacro.getApplication().gv_productId = this.ds_Activity.getColumn(e.row, "PRODUCT_ID");
+        this.fn_goForm("frm_AnalysisResult");
+    } else {
+        this.fn_goMenu("frm_NewAnalysis");
+    }
+};
+
+/* 비교 목록 상품명 두 번 누르기 → 결과 화면 */
+this.grd_Watch_oncelldblclick = function(obj, e)
+{
+    if (e.col == 0) return;
+    nexacro.getApplication().gv_productId = this.ds_Watch.getColumn(e.row, "PRODUCT_ID");
+    this.fn_goForm("frm_AnalysisResult");
 };
 
 /* 최근 분석된 상품 더블클릭 → 분석 결과 화면 */
@@ -217,10 +243,57 @@ this.sta_RecentMore_onclick = function(obj, e)
     this.fn_goForm("frm_NewAnalysis");
 };
 
-/* 비교 목록: 비교 화면은 아직 없음 */
+/* 비교 목록: 2개 고르면 비교 화면에서 바로 비교, 안 고르면 비교 화면만 열기 */
 this.btn_Compare_onclick = function(obj, e)
 {
-    this.alert("상품 비교 화면은 준비 중이에요.");
+    var ids = [];
+    for (var i = 0; i < this.ds_Watch.rowcount; i++)
+        if (this.ds_Watch.getColumn(i, "CHK") == "1") ids.push(this.ds_Watch.getColumn(i, "PRODUCT_ID"));
+    if (ids.length == 1 || ids.length > 2) {
+        this.alert("비교할 상품을 2개 골라 주세요. (지금 " + ids.length + "개)");
+        return;
+    }
+    nexacro.getApplication().gv_cmpIds = ids.length == 2 ? ids : null;
+    this.fn_goMenu("frm_WatchList");
+};
+
+/* ------------------------------------------------------------------
+ * 디자인된 알림 · 확인 창 (Base::frm_Dialog.xfdl)
+ *   this.alert(msg)                         → 확인 버튼만 있는 창 (기본 alert 대신)
+ *   this.fn_confirm(id, msg, okText, fnOk)  → 확인/취소 창. 확인을 누르면 fnOk 실행
+ * 기본 confirm 은 답을 바로 돌려주지만, 이 창은 버튼을 누를 때 함수가 불린다.
+ * ------------------------------------------------------------------ */
+this.dlgOk = {};
+
+this.fn_dialog = function(id, msg, mode, okText, danger)
+{
+    var cf = new ChildFrame();
+    cf.init(id, 0, 0, 420, 220, null, null, "Base::frm_Dialog.xfdl");
+    cf.set_showtitlebar(false);
+    cf.set_resizable(false);
+    cf.set_openalign("center middle");
+    cf.set_overlaycolor("RGBA(0,0,0,0.35)");
+    cf.showModal(this.getOwnerFrame(),
+        { msg: msg, mode: mode, okText: okText || "확인", cancelText: "취소", danger: !!danger },
+        this, "fn_dialogCallback");
+};
+
+this.alert = function(msg)
+{
+    this.fn_dialog("dlgAlert" + (new Date()).getTime(), String(msg), "alert", "확인");
+};
+
+this.fn_confirm = function(id, msg, okText, fnOk, danger)
+{
+    this.dlgOk[id] = fnOk;
+    this.fn_dialog(id, msg, "confirm", okText, danger);
+};
+
+this.fn_dialogCallback = function(id, ret)
+{
+    var fn = this.dlgOk[id];
+    delete this.dlgOk[id];
+    if (ret == "OK" && fn) fn.call(this);
 };
 ]]></Script>
   </Form>

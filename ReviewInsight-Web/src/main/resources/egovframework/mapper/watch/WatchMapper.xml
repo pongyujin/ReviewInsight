@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 비교 목록 (WATCHLIST) + 두 상품 비교 -->
+<mapper namespace="egovframework.ri.watch.service.WatchMapper">
+
+    <!-- 상품마다 가장 최근의 "결과가 있는" 완료 분석 번호 -->
+    <sql id="latestDone">
+        (SELECT MAX(h2.ANALYSIS_SEQ)
+           FROM ANALYSIS_HISTORY h2
+           JOIN ANALYSIS_RESULTS r2 ON r2.ANALYSIS_SEQ = h2.ANALYSIS_SEQ
+          WHERE h2.PRODUCT_SEQ = p.PRODUCT_SEQ AND h2.STATUS_CD = 'DONE')
+    </sql>
+
+    <select id="selectWatchList" parameterType="string" resultType="map">
+        SELECT p.MALL_PRODUCT_ID                       AS PRODUCT_ID,
+               p.PRODUCT_NM                            AS PRODUCT_NM,
+               DATE_FORMAT(w.REG_DT, '%m.%d')          AS ADD_DT,
+               IFNULL(h.VALID_CNT, 0)                  AS VALID_CNT,
+               IFNULL(r.POSITIVE_CNT, 0)               AS POSITIVE_CNT,
+               IFNULL((SELECT CONCAT(i.LABEL, ' · ', i.MENTION_CNT, '개 리뷰')
+                         FROM ANALYSIS_ITEMS i
+                        WHERE i.ANALYSIS_SEQ = h.ANALYSIS_SEQ AND i.KIND_CD = 'CON'
+                          AND i.SHOW_YN = 'Y' AND i.MENTION_CNT &gt;= 2
+                        ORDER BY i.SORT_NO LIMIT 1), '-') AS MAIN_ISSUE
+          FROM WATCHLIST w
+          JOIN PRODUCTS p              ON p.PRODUCT_SEQ  = w.PRODUCT_SEQ
+          LEFT JOIN ANALYSIS_HISTORY h ON h.ANALYSIS_SEQ = <include refid="latestDone"/>
+          LEFT JOIN ANALYSIS_RESULTS r ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ
+         WHERE w.USER_ID = #{userId}
+         ORDER BY w.REG_DT DESC
+    </select>
+
+    <select id="selectProductSeq" parameterType="string" resultType="long">
+        SELECT PRODUCT_SEQ FROM PRODUCTS WHERE MALL_PRODUCT_ID = #{mallProductId}
+    </select>
+
+    <select id="countWatch" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM WATCHLIST WHERE USER_ID = #{userId}
+    </select>
+
+    <!-- 이미 담긴 상품이면 아무 일도 안 함 (0 반환) -->
+    <insert id="insertWatch">
+        INSERT IGNORE INTO WATCHLIST (USER_ID, PRODUCT_SEQ) VALUES (#{userId}, #{productSeq})
+    </insert>
+
+    <delete id="deleteWatch">
+        DELETE w FROM WATCHLIST w
+          JOIN PRODUCTS p ON p.PRODUCT_SEQ = w.PRODUCT_SEQ
+         WHERE w.USER_ID = #{userId} AND p.MALL_PRODUCT_ID = #{mallProductId}
+    </delete>
+
+    <!-- 비교용: 상품 + 최근 분석 숫자 + 유효 리뷰 평균 별점 -->
+    <select id="selectCompareBase" parameterType="string" resultType="map">
+        SELECT p.MALL_PRODUCT_ID                  AS PRODUCT_ID,
+               p.PRODUCT_NM                       AS PRODUCT_NM,
+               h.ANALYSIS_SEQ                     AS ANALYSIS_SEQ,
+               IFNULL(h.VALID_CNT, 0)             AS VALID_CNT,
+               IFNULL(r.POSITIVE_CNT, 0)          AS POSITIVE_CNT,
+               IFNULL(r.FAIL_CNT, 0)              AS FAIL_CNT,
+               DATE_FORMAT(h.DONE_DT, '%m.%d')    AS DONE_DT,
+               (SELECT ROUND(AVG(v.RATING), 1)
+                  FROM REVIEWS v
+                 WHERE v.PRODUCT_SEQ = p.PRODUCT_SEQ AND v.EXCLUDE_CD IS NULL) AS AVG_STAR
+          FROM PRODUCTS p
+          JOIN ANALYSIS_HISTORY h ON h.ANALYSIS_SEQ = <include refid="latestDone"/>
+          JOIN ANALYSIS_RESULTS r ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ
+         WHERE p.MALL_PRODUCT_ID = #{mallProductId}
+    </select>
+
+    <!-- 화면에 보이는 장점·아쉬운 점 (리뷰 2개 이상) -->
+    <select id="selectItems" parameterType="long" resultType="map">
+        SELECT KIND_CD, LABEL, MENTION_CNT
+          FROM ANALYSIS_ITEMS
+         WHERE ANALYSIS_SEQ = #{analysisSeq}
+           AND KIND_CD IN ('PRO', 'CON') AND SHOW_YN = 'Y' AND MENTION_CNT &gt;= 2
+         ORDER BY KIND_CD, SORT_NO
+    </select>
+</mapper>

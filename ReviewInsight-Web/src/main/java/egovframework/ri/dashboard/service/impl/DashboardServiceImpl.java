@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import egovframework.ri.analysis.job.AnalysisJobService;
 import egovframework.ri.dashboard.service.DashboardService;
+import egovframework.ri.watch.service.WatchService;
 
 /**
  * 대시보드. 화면 Dataset 컬럼 이름에 맞춰 행을 만든다.
@@ -21,6 +22,9 @@ public class DashboardServiceImpl implements DashboardService {
 
     @Resource(name = "dashboardMapper")
     private DashboardMapper mapper;
+
+    @Resource(name = "watchService")
+    private WatchService watchService;
 
     /** ds_Stat: LABEL, VALUE, NOTE 4행 */
     @Override
@@ -54,32 +58,27 @@ public class DashboardServiceImpl implements DashboardService {
         return out;
     }
 
-    /** ds_Activity: MSG, TIME_TXT */
+    /** ds_Activity: MSG, TIME_TXT, PRODUCT_ID, STATUS_CD (오른쪽 좁은 칸이라 상품명은 줄여서) */
     @Override
     public List<Map<String, Object>> selectActivity(String userId) {
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> r : mapper.selectMyActivity(userId)) {
             Map<String, Object> m = new LinkedHashMap<>();
-            m.put("MSG", str(r.get("PRODUCT_NM")) + " · " + AnalysisJobService.stateText(r));
+            String nm = str(r.get("PRODUCT_NM"));
+            if (nm.length() > 12) nm = nm.substring(0, 12) + "…";
+            m.put("MSG", nm + " · " + AnalysisJobService.stateText(r));
             m.put("TIME_TXT", str(r.get("TIME_TXT")));
+            m.put("PRODUCT_ID", str(r.get("PRODUCT_ID")));
+            m.put("STATUS_CD", str(r.get("STATUS_CD")));
             out.add(m);
         }
         return out;
     }
 
-    /** ds_Watch: CHK, PRODUCT_ID, PRODUCT_NM, POS_RATE */
+    /** ds_Watch: 비교 목록 화면과 같은 값 (POS_RATE = "만족 리뷰 / 유효 리뷰") */
     @Override
     public List<Map<String, Object>> selectWatch(String userId) {
-        List<Map<String, Object>> out = new ArrayList<>();
-        for (Map<String, Object> r : mapper.selectMyWatch(userId)) {
-            Map<String, Object> m = new LinkedHashMap<>();
-            m.put("CHK", "0");
-            m.put("PRODUCT_ID", str(r.get("PRODUCT_ID")));
-            m.put("PRODUCT_NM", str(r.get("PRODUCT_NM")));
-            m.put("POS_RATE", "");
-            out.add(m);
-        }
-        return out;
+        return watchService.selectList(userId);
     }
 
     private static Map<String, Object> stat(String label, String value, String note) {
