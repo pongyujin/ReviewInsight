@@ -18,6 +18,7 @@
         <set>
             <if test="productNm != null and productNm != ''">PRODUCT_NM = #{productNm},</if>
             <if test="productUrl != null">PRODUCT_URL = #{productUrl},</if>
+            <if test="imageUrl != null">IMAGE_URL = #{imageUrl},</if>
             <if test="star5 != null">TOTAL_STAR5 = #{star5}, TOTAL_STAR4 = #{star4}, TOTAL_STAR3 = #{star3},
                                      TOTAL_STAR2 = #{star2}, TOTAL_STAR1 = #{star1},</if>
         </set>
@@ -33,13 +34,15 @@
         SELECT COUNT(*) FROM USERS WHERE USER_ID = #{userId} AND USE_YN = 'Y'
     </select>
 
-    <!-- 최근 며칠 안에 끝난, 결과가 있는 분석 -->
+    <!-- 최근 며칠 안에 끝난, 결과가 있는 분석 중 이번 요청과 리뷰 수가 같거나 더 많은 것
+         (더 많은 리뷰 수를 고르면 7일 안이어도 새로 분석 = "다시 분석") -->
     <select id="selectRecentDone" resultType="long">
         SELECT h.ANALYSIS_SEQ
           FROM ANALYSIS_HISTORY h
          WHERE h.PRODUCT_SEQ = #{productSeq}
            AND h.STATUS_CD = 'DONE'
            AND h.DONE_DT &gt;= NOW() - INTERVAL #{days} DAY
+           AND IFNULL(h.REQ_SAMPLE_CNT, 100) &gt;= #{sampleSize}
            AND EXISTS (SELECT 1 FROM ANALYSIS_RESULTS r WHERE r.ANALYSIS_SEQ = h.ANALYSIS_SEQ)
          ORDER BY h.DONE_DT DESC
          LIMIT 1

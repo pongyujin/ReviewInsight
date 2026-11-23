@@ -354,9 +354,23 @@ this.btn_AddWatch_onclick = function(obj, e)
                      "userId=" + nexacro.wrapQuote(nexacro.getApplication().gv_userId || ""), "fn_callback");
 };
 
+/* 다시 분석: 상품 주소를 채운 새 상품 분석 화면으로 보내 리뷰 수를 고르게 한다.
+ * 서버 규칙 - 7일이 지났거나, 7일 안이라도 지난번보다 많은 리뷰 수를 고르면 새로 분석.
+ *            7일 안 + 같거나 적은 리뷰 수면 저장된 결과를 다시 보여 준다 (비용 절약). */
 this.btn_Reanalyze_onclick = function(obj, e)
 {
-    this.alert("다시 분석은 준비 중이에요.\n최근 7일 안에 분석한 상품은 저장된 결과를 보여 줘요.");
+    var url = nexacro.trim(String(this.ds_Screen.getColumn(0, "PRODUCT_URL") || ""));
+    if (!/^https?:\/\//.test(url)) { this.alert("상품 주소가 올바르지 않아 다시 분석할 수 없어요."); return; }
+    this.fn_confirm("dlgReanalyze",
+        "다음 화면에서 리뷰 수를 골라 주세요.\n"
+        + "7일 안에 분석한 상품은 지난번보다 많이 골라야 새로 분석해요.",
+        "리뷰 수 고르기", function() {
+            var app = nexacro.getApplication();
+            app.gv_newUrl = url;
+            app.mainframe.HFrameSet00.WorkFrame.set_formurl("Base::frm_NewAnalysis.xfdl");
+            var left = app.mainframe.HFrameSet00.LeftFrame.form;
+            if (left && left.fn_syncMenu) left.fn_syncMenu("frm_NewAnalysis");
+        });
 };
 
 this.sta_Path1_onclick = function(obj, e)

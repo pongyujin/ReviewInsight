@@ -5,7 +5,7 @@
       <MainFrame id="mainframe" showtitlebar="true" showstatusbar="false" left="0" top="0" width="1440" height="1024" titletext="Review Insight" openstatus="maximize">
         <HFrameSet id="HFrameSet00" separatesize="212,*">
           <Frames>
-            <ChildFrame id="LeftFrame" showtitlebar="false" showstatusbar="false" formurl="FrameBase::frm_LeftMenu.xfdl"/>
+            <ChildFrame id="LeftFrame" showtitlebar="false" showstatusbar="false" formurl="Base::frm_LeftMenu.xfdl"/>
             <ChildFrame id="WorkFrame" showtitlebar="false" showstatusbar="false" formurl="Base::frm_Login.xfdl"/>
           </Frames>
         </HFrameSet>

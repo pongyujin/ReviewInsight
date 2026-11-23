@@ -13,6 +13,7 @@ import egovframework.ri.analysis.web.AnalysisJobController;
 import egovframework.ri.cmmn.NexacroRequest;
 import egovframework.ri.cmmn.NexacroXml;
 import egovframework.ri.dashboard.service.DashboardService;
+import egovframework.ri.dashboard.service.impl.DashboardServiceImpl;
 
 /**
  * 대시보드 (frm_Dashboard)
@@ -33,8 +34,8 @@ public class DashboardController {
         try {
             String userId = login.loginUser(request, NexacroRequest.parse(request));
             out.dataset("ds_Stat", List.of("LABEL", "VALUE", "NOTE"), List.of(), dashboardService.selectStats(userId));
-            out.dataset("ds_Recent", List.of("PRODUCT_ID", "PRODUCT_NM", "REVIEW_CNT", "POS_RATE", "MAIN_ISSUE", "ANALYZED_DT"),
-                    List.of(), dashboardService.selectRecent());
+            out.dataset("ds_Recent", DashboardServiceImpl.RECENT_COLS, DashboardServiceImpl.RECENT_INT_COLS,
+                    dashboardService.selectRecent());
             out.dataset("ds_Activity", List.of("MSG", "TIME_TXT", "PRODUCT_ID", "STATUS_CD"), List.of(), dashboardService.selectActivity(userId));
             out.dataset("ds_Watch", List.of("CHK", "PRODUCT_ID", "PRODUCT_NM", "POS_RATE", "MAIN_ISSUE", "ADD_DT"), List.of(), dashboardService.selectWatch(userId));
         } catch (IllegalStateException e) {

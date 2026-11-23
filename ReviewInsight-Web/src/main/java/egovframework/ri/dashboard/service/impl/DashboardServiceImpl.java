@@ -40,18 +40,23 @@ public class DashboardServiceImpl implements DashboardService {
         return out;
     }
 
-    /** ds_Recent: PRODUCT_ID, PRODUCT_NM, REVIEW_CNT, POS_RATE, MAIN_ISSUE, ANALYZED_DT */
+    /** ds_Recent 컬럼 (카드 4장). 막대 길이용 숫자(VALID_CNT, POS_CNT, ISSUE_CNT)는 int 로 보낸다 */
+    public static final List<String> RECENT_COLS = List.of("PRODUCT_ID", "PRODUCT_NM", "IMAGE_URL",
+            "VALID_CNT", "POS_CNT", "ISSUE_LABEL", "ISSUE_CNT", "ANALYZED_DT");
+    public static final List<String> RECENT_INT_COLS = List.of("VALID_CNT", "POS_CNT", "ISSUE_CNT");
+
     @Override
     public List<Map<String, Object>> selectRecent() {
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> r : mapper.selectRecentProducts()) {
-            int valid = num(r.get("VALID_CNT"));
             Map<String, Object> m = new LinkedHashMap<>();
             m.put("PRODUCT_ID", str(r.get("PRODUCT_ID")));
             m.put("PRODUCT_NM", str(r.get("PRODUCT_NM")));
-            m.put("REVIEW_CNT", "유효 " + valid + "개");
-            m.put("POS_RATE", num(r.get("POSITIVE_CNT")) + " / " + valid + "개");   // 컬럼 이름은 예전 그대로, 값은 개수
-            m.put("MAIN_ISSUE", str(r.get("MAIN_ISSUE")));
+            m.put("IMAGE_URL", str(r.get("IMAGE_URL")));
+            m.put("VALID_CNT", num(r.get("VALID_CNT")));
+            m.put("POS_CNT", num(r.get("POSITIVE_CNT")));
+            m.put("ISSUE_LABEL", str(r.get("ISSUE_LABEL")));        // 아쉬운 점이 없으면 ""
+            m.put("ISSUE_CNT", num(r.get("ISSUE_CNT")));
             m.put("ANALYZED_DT", str(r.get("ANALYZED_DT")));
             out.add(m);
         }

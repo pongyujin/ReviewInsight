@@ -31,6 +31,8 @@ public class NaverCollector {
     /** 지원하는 주소: 스마트스토어 · 브랜드스토어 상품, 가격비교(카탈로그) 상품 */
     private static final Pattern STORE = Pattern.compile("^https?://(?:m\\.)?(?:smartstore|brand)\\.naver\\.com/[^/?#]+/products/(\\d+)");
     private static final Pattern CATALOG = Pattern.compile("^https?://(?:m\\.)?search\\.shopping\\.naver\\.com/catalog/(\\d+)");
+    /** 대표 사진: 네이버 이미지 서버(https, *.pstatic.net) 주소만 받는다. 파일은 저장하지 않는다 */
+    private static final Pattern NAVER_IMAGE = Pattern.compile("^https://[a-z0-9.-]+\\.pstatic\\.net/[^\\s\"'<>]{1,450}$");
 
     private final String token;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
@@ -53,6 +55,7 @@ public class NaverCollector {
     /** 수집 결과 */
     public static class Result {
         public String productName = "";
+        public String imageUrl;                                             // 대표 사진 주소. 검증 통과 못 하면 null
         public Map<Integer, Integer> totalByStar = new LinkedHashMap<>();   // 상품 전체 별점별 리뷰 수
         public List<Map<String, Object>> reviews = new ArrayList<>();      // PipelineTest.clean() 이 받는 모양
         public int fetched;                                                 // 받은 리뷰 수 (중복 포함)
@@ -82,7 +85,7 @@ public class NaverCollector {
 
             // 상품 정보 (기본 데이터셋 첫 행)
             List<Object> prod = Json.list(Json.parse(get("/datasets/" + run.get("defaultDatasetId") + "/items?clean=true&limit=1"
-                    + "&fields=productName,catalogName,reviewCountByScore")));
+                    + "&fields=productName,catalogName,reviewCountByScore,representativeImageUrl,images,catalogImages")));
             if (!prod.isEmpty()) {
                 Map<String, Object> p = Json.map(prod.get(0));
                 String nm = String.valueOf(p.getOrDefault("productName", ""));
@@ -90,6 +93,15 @@ public class NaverCollector {
                 if (out.productName.isEmpty() && !"null".equals(nm)) out.productName = nm;
                 if (out.totalByStar.isEmpty() && p.get("reviewCountByScore") instanceof Map)
                     Json.map(p.get("reviewCountByScore")).forEach((k, v) -> out.totalByStar.put(Integer.parseInt(k), Json.num(v)));
+                if (out.imageUrl == null) {
+                    // 대표 사진 → 상품 사진 첫 장 → 카탈로그 사진 첫 장 순으로
+                    String raw = str(p.get("representativeImageUrl"));
+                    if (raw.isEmpty() || "null".equals(raw)) raw = firstImage(p.get("images"));
+                    if (raw.isEmpty() || "null".equals(raw)) raw = firstImage(p.get("catalogImages"));
+                    out.imageUrl = imageUrl(raw);
+                    System.out.println("[NaverCollector] 사진 주소 받음=[" + (raw.length() > 200 ? raw.substring(0, 200) + "…" : raw)
+                            + "] → " + (out.imageUrl != null ? "저장" : "버림"));
+                }
             }
 
             // 리뷰 데이터셋 찾기
@@ -141,6 +153,20 @@ public class NaverCollector {
 
     private static String label(String sort) { return "RECENT".equals(sort) ? "최신순" : "랭킹순"; }
     private static String str(Object o) { return o == null ? "" : String.valueOf(o).trim(); }
+
+    /** [{imageUrl: "..."}, ...] 의 첫 imageUrl. 없으면 "" */
+    private static String firstImage(Object list) {
+        if (!(list instanceof List) || ((List<?>) list).isEmpty()) return "";
+        Object first = ((List<?>) list).get(0);
+        return first instanceof Map ? str(((Map<?, ?>) first).get("imageUrl")) : "";
+    }
+
+    /** 외부(Apify)에서 받은 사진 주소 검증. 네이버 이미지 서버 https 주소가 아니면 null */
+    static String imageUrl(String u) {
+        if (u == null) return null;
+        if (u.startsWith("http://") && u.contains(".pstatic.net/")) u = "https://" + u.substring(7);
+        return NAVER_IMAGE.matcher(u).matches() ? u : null;
+    }
 
     /** 실행 시작 → 끝날 때까지 10초마다 확인 (최대 20분) */
     private Map<String, Object> startAndWait(Map<String, Object> input) throws Exception {

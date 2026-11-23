@@ -146,6 +146,7 @@ this.fn_searchList = function()
 
 this.fn_callback = function(svcId, errorCode, errorMsg)
 {
+    if (svcId == "compare") this.btn_Compare.set_enable(true);   // 비교 중에 끈 버튼 다시 켜기
     if (errorCode < 0) {
         if (svcId == "compare") this.fn_clearCompare();
         this.alert(errorMsg || "요청 중 오류가 발생했어요.");
@@ -198,7 +199,7 @@ this.fn_updateSelCount = function()
 {
     var n = this.fn_getCheckedIds().length;
     this.sta_SelCnt.set_text(n + "개 선택됨" + (n > 2 ? " · 2개만 골라 주세요" : ""));
-    this.btn_Compare.set_enable(n == 2);
+    // 버튼은 끄지 않는다. 2개가 아니면 누를 때 "지금 n개" 팝업으로 알려 준다.
 };
 
 this.ds_Watch_oncolumnchanged = function(obj, e)

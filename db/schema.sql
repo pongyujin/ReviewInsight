@@ -45,6 +45,7 @@ CREATE TABLE PRODUCTS (
   MALL_PRODUCT_ID  VARCHAR(30)  NOT NULL COMMENT '쇼핑몰 상품번호 (URL 에서 추출)',
   PRODUCT_NM       VARCHAR(300) NOT NULL,
   PRODUCT_URL      VARCHAR(500) NOT NULL,
+  IMAGE_URL        VARCHAR(500)          COMMENT '대표 사진 주소 (네이버 이미지 서버, 파일은 저장 안 함)',
   -- 쇼핑몰에 표시된 상품 전체 별점별 리뷰 수 (분석 범위 표시용, 수집 시점 기준)
   TOTAL_STAR5      INT, TOTAL_STAR4 INT, TOTAL_STAR3 INT, TOTAL_STAR2 INT, TOTAL_STAR1 INT,
   REG_USER_ID      VARCHAR(30)           COMMENT '처음 등록한 회원',

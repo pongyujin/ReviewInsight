@@ -17,7 +17,7 @@ public interface AnalysisJobMapper {
 
     // ---------- 요청·진행 ----------
     int countTodayRequests(String userId);
-    Long selectRecentDone(@Param("productSeq") long productSeq, @Param("days") int days);
+    Long selectRecentDone(@Param("productSeq") long productSeq, @Param("days") int days, @Param("sampleSize") int sampleSize);
     int insertHistory(Map<String, Object> h);            // h.analysisSeq 에 새 번호
     int updateHistory(Map<String, Object> h);            // 값이 있는 칸만 바꿈
     int failUnfinished();                                // 서버가 다시 켜졌을 때 멈춘 요청 정리

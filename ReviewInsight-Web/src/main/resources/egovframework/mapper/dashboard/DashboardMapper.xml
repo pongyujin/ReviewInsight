@@ -19,12 +19,15 @@
     <select id="selectRecentProducts" resultType="map">
         SELECT p.MALL_PRODUCT_ID                                  AS PRODUCT_ID,
                p.PRODUCT_NM                                       AS PRODUCT_NM,
+               p.IMAGE_URL                                        AS IMAGE_URL,
                IFNULL(h.VALID_CNT, 0)                             AS VALID_CNT,
                IFNULL(r.POSITIVE_CNT, 0)                          AS POSITIVE_CNT,
-               IFNULL((SELECT CONCAT(i.LABEL, ' · ', i.MENTION_CNT, '개 리뷰')
-                         FROM ANALYSIS_ITEMS i
-                        WHERE i.ANALYSIS_SEQ = h.ANALYSIS_SEQ AND i.KIND_CD = 'CON'
-                        ORDER BY i.SORT_NO LIMIT 1), '-')         AS MAIN_ISSUE,
+               (SELECT i.LABEL FROM ANALYSIS_ITEMS i
+                 WHERE i.ANALYSIS_SEQ = h.ANALYSIS_SEQ AND i.KIND_CD = 'CON'
+                 ORDER BY i.SORT_NO LIMIT 1)                      AS ISSUE_LABEL,
+               (SELECT i.MENTION_CNT FROM ANALYSIS_ITEMS i
+                 WHERE i.ANALYSIS_SEQ = h.ANALYSIS_SEQ AND i.KIND_CD = 'CON'
+                 ORDER BY i.SORT_NO LIMIT 1)                      AS ISSUE_CNT,
                DATE_FORMAT(h.DONE_DT, '%Y.%m.%d')                 AS ANALYZED_DT
           FROM ANALYSIS_HISTORY h
           JOIN ANALYSIS_RESULTS r ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ
@@ -35,7 +38,7 @@
                                    WHERE h2.STATUS_CD = 'DONE'
                                    GROUP BY h2.PRODUCT_SEQ)
          ORDER BY h.DONE_DT DESC
-         LIMIT 10
+         LIMIT 4
     </select>
 
     <select id="selectMyActivity" parameterType="string" resultType="map">

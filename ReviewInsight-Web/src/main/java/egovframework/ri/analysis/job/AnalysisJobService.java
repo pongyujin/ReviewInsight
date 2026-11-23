@@ -85,12 +85,13 @@ public class AnalysisJobService {
         h.put("reqSampleCnt", sampleSize);
         h.put("aiModel", GeminiClient.MODEL);
 
-        // 최근에 분석한 상품이면 수집·AI 분석 없이 그 결과를 보여 준다 (크레딧 절약)
-        Long recent = mapper.selectRecentDone(productSeq, REUSE_DAYS);
+        // 최근에 같거나 더 많은 리뷰 수로 분석한 상품이면 수집·AI 분석 없이 그 결과를 보여 준다 (크레딧 절약)
+        // 더 많은 리뷰 수를 고르면 7일 안이어도 새로 분석한다 (결과 화면의 "다시 분석")
+        Long recent = mapper.selectRecentDone(productSeq, REUSE_DAYS, sampleSize);
         if (recent != null) {
             h.put("statusCd", "DONE");
             h.put("progressPct", 100);
-            h.put("stepTxt", "최근 " + REUSE_DAYS + "일 안에 분석한 결과를 다시 보여 줘요");
+            h.put("stepTxt", "최근 " + REUSE_DAYS + "일 안에 같거나 더 많은 리뷰로 분석한 결과를 보여 줘요");
             h.put("reusedSeq", recent);
             mapper.insertHistory(h);
             return ((Number) h.get("analysisSeq")).longValue();
@@ -123,6 +124,7 @@ public class AnalysisJobService {
             pu.put("productSeq", productSeq);
             pu.put("productNm", col.productName.length() > 300 ? col.productName.substring(0, 300) : col.productName);
             pu.put("productUrl", url);
+            pu.put("imageUrl", col.imageUrl);                         // 주소만. 사진 파일은 저장 안 함
             if (!col.totalByStar.isEmpty())
                 for (int s = 1; s <= 5; s++) pu.put("star" + s, col.totalByStar.getOrDefault(s, 0));
             mapper.updateProduct(pu);
