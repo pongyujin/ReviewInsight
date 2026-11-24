@@ -18,17 +18,21 @@ import java.util.Map;
 public class GeminiClient {
 
     public static final String MODEL = "gemini-3.5-flash-lite";
-    private static final int MAX_TRY = 10;
+    private final int MAX_TRY;
 
     private final String key;
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
     private final Runnable onCall;     // 호출 1번 끝날 때마다 (진행률 표시용)
 
-    public GeminiClient(Runnable onCall) {
+    public GeminiClient(Runnable onCall) { this(onCall, 10); }
+
+    /** maxTry: 화면이 답을 기다리는 호출(AI에게 물어보기)은 적게 잡아 오래 매달리지 않게 */
+    public GeminiClient(Runnable onCall, int maxTry) {
         this.key = System.getenv("GEMINI_API_KEY");
         if (key == null || key.isBlank())
             throw new IllegalStateException("서버 환경변수 GEMINI_API_KEY 가 없어요.");
         this.onCall = onCall;
+        this.MAX_TRY = Math.max(1, maxTry);
     }
 
     public Object call(String prompt, Map<String, Object> schema) throws Exception {

@@ -15,7 +15,9 @@
         <Button id="btn_Collect" text="수집 현황" left="16" top="308" width="180" height="40" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" padding="0px 0px 0px 12px" background="transparent" border="0px none" borderRadius="8px" onclick="fn_menuClick" taborder="5"/>
         <Static id="sta_Grp_408" text="계정" left="24" top="364" width="160" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Button id="btn_MyAcct" text="내 계정" left="16" top="388" width="180" height="40" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" padding="0px 0px 0px 12px" background="transparent" border="0px none" borderRadius="8px" onclick="fn_menuClick" taborder="6"/>
-        <Static id="sta_UserNm" text="" left="24" top="860" width="170" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_UserLine" left="16" top="836" width="180" height="1" background="#EDEDED" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UserNm" text="" left="24" top="852" width="110" height="28" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Button id="btn_Logout" text="로그아웃" left="132" top="852" width="64" height="28" font="normal 12px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="6px" onclick="btn_Logout_onclick" taborder="7"/>
       </Layout>
     </Layouts>
     <Objects>
@@ -103,6 +105,65 @@ this.fn_setSelected = function(selBtn)
         btn.set_background(on ? this.SELECTED_BG : this.NORMAL_BG);
         btn.set_font(on ? 'bold 14px/normal "Pretendard"' : 'normal 14px/normal "Pretendard"');
     }
+};
+
+/* ------------------------------------------------------------------
+ * 로그아웃 (어느 화면에서든 왼쪽 메뉴 맨 아래에서)
+ *   내 계정 화면의 로그아웃과 같은 일: 서버 세션 끊기 → 전역 변수 비우기 → 메뉴 숨기고 로그인 화면
+ * ------------------------------------------------------------------ */
+this.btn_Logout_onclick = function(obj, e)
+{
+    this.fn_confirm("dlgLogout", "로그아웃할까요?", "로그아웃", function() {
+        this.transaction("logout", "svcUrl::member/logout.do", "", "", "", "fn_afterLogout");
+    });
+};
+
+this.fn_afterLogout = function(svcId, errorCode, errorMsg)
+{
+    // 서버 응답이 실패여도 화면은 로그아웃 상태로 돌린다 (세션은 시간이 지나면 끊김)
+    var app = nexacro.getApplication();
+    app.gv_userId = ""; app.gv_userNm = ""; app.gv_roleCd = ""; app.gv_productId = ""; app.gv_newUrl = ""; app.gv_cmpIds = "";
+    this.sta_UserNm.set_text("");
+    var fs = app.mainframe.HFrameSet00;
+    fs.set_separatesize("0,*");
+    fs.WorkFrame.set_formurl("Base::frm_Login.xfdl");
+};
+
+/* ------------------------------------------------------------------
+ * 디자인된 확인 창 (Base::frm_Dialog.xfdl)
+ *   왼쪽 메뉴는 폭이 좁아서 창을 전체 화면(mainframe) 가운데에 띄운다.
+ * ------------------------------------------------------------------ */
+this.dlgOk = {};
+
+this.fn_dialog = function(id, msg, mode, okText, danger)
+{
+    var cf = new ChildFrame();
+    cf.init(id, 0, 0, 420, 220, null, null, "Base::frm_Dialog.xfdl");
+    cf.set_showtitlebar(false);
+    cf.set_resizable(false);
+    cf.set_openalign("center middle");
+    cf.set_overlaycolor("RGBA(0,0,0,0.35)");
+    cf.showModal(nexacro.getApplication().mainframe,
+        { msg: msg, mode: mode, okText: okText || "확인", cancelText: "취소", danger: !!danger },
+        this, "fn_dialogCallback");
+};
+
+this.alert = function(msg)
+{
+    this.fn_dialog("dlgAlert" + (new Date()).getTime(), String(msg), "alert", "확인");
+};
+
+this.fn_confirm = function(id, msg, okText, fnOk, danger)
+{
+    this.dlgOk[id] = fnOk;
+    this.fn_dialog(id, msg, "confirm", okText, danger);
+};
+
+this.fn_dialogCallback = function(id, ret)
+{
+    var fn = this.dlgOk[id];
+    delete this.dlgOk[id];
+    if (ret == "OK" && fn) fn.call(this);
 };
 ]]></Script>
   </Form>

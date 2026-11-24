@@ -95,4 +95,33 @@
         </choose>
                , r.REVIEWED_AT DESC, r.REVIEW_SEQ
     </select>
+
+    <!-- ===================== AI에게 물어보기 ===================== -->
+    <!-- 근거 구절 전부: 고장 → 아쉬운 점 → 좋은 점, 묶음 순서대로. 빈 구절은 뺀다 -->
+    <select id="selectAskEvidence" parameterType="long" resultType="map">
+        SELECT i.KIND_CD                                         AS KIND,
+               i.LABEL                                           AS LABEL,
+               i.MENTION_CNT                                     AS MENTIONS,
+               e.QUOTE_TXT                                       AS QUOTE,
+               IFNULL(e.DETAIL_TXT, '')                          AS DETAIL,
+               r.RATING                                          AS RATING,
+               IFNULL(DATE_FORMAT(r.REVIEWED_AT, '%Y-%m-%d'), '') AS REVIEWED_AT
+          FROM ANALYSIS_ITEMS i
+          JOIN ANALYSIS_EVIDENCE e ON e.ITEM_SEQ   = i.ITEM_SEQ
+          JOIN REVIEWS r           ON r.REVIEW_SEQ = e.REVIEW_SEQ
+         WHERE i.ANALYSIS_SEQ = #{analysisSeq}
+           AND (i.KIND_CD = 'FAIL' OR i.SHOW_YN = 'Y')
+           AND e.QUOTE_TXT IS NOT NULL AND e.QUOTE_TXT &lt;&gt; ''
+         ORDER BY CASE i.KIND_CD WHEN 'FAIL' THEN 0 WHEN 'CON' THEN 1 ELSE 2 END, i.SORT_NO, r.RATING, r.REVIEW_SEQ
+         LIMIT 400
+    </select>
+
+    <select id="countTodayAsks" parameterType="string" resultType="int">
+        SELECT COUNT(*) FROM ASK_HISTORY WHERE USER_ID = #{userId} AND REQ_DT &gt;= CURDATE()
+    </select>
+
+    <insert id="insertAsk" parameterType="map">
+        INSERT INTO ASK_HISTORY (USER_ID, ANALYSIS_SEQ, QUESTION, ANSWER, ENOUGH_YN, QUOTE_CNT, STATUS_CD)
+        VALUES (#{userId}, #{analysisSeq}, #{question}, #{answer}, #{enoughYn}, #{quoteCnt}, #{statusCd})
+    </insert>
 </mapper>

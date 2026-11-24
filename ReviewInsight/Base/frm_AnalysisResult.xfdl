@@ -28,6 +28,31 @@
         <Static id="sta_BoxLbl2" text="전체 별점 평균" left="1068" top="182" width="100" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_BoxVal2" left="1068" top="204" width="104" height="30" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" usedecorate="true"/>
 
+        <!-- ========== AI에게 물어보기 (위치는 스크립트가 고장·최근 변화 칸 아래로 옮김) ========== -->
+        <Static id="sta_AskBg" left="28" top="900" width="1172" height="158" background="#FFFFFF" border="1px solid #D9DCF5" borderRadius="14px"/>
+        <Static id="sta_AskTitle" text="AI에게 물어보기" left="52" top="920" width="140" height="22" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_AskHint" text="분석에 쓴 리뷰 구절만 보고 답해요 · 답마다 근거가 된 구절이 붙어요" left="192" top="923" width="600" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_AskLeft" text="하루 20회까지" left="900" top="923" width="276" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
+        <Edit id="edt_Ask" left="52" top="956" width="980" height="44" displaynulltext="예) 밤에 써도 시끄럽지 않나요?" maxlength="200" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" padding="0px 14px" onkeyup="edt_Ask_onkeyup" taborder="6"/>
+        <Button id="btn_Ask" text="물어보기" left="1040" top="956" width="136" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#3B3F8F" border="0px none" borderRadius="8px" onclick="btn_Ask_onclick" taborder="7"/>
+        <Static id="sta_AskEx0" left="52" top="1012" width="300" height="30" font="normal 13px/normal &quot;Pretendard&quot;" color="#3B3F8F" textAlign="center" background="#F5F6FF" border="0px none" borderRadius="15px" cursor="pointer" onclick="sta_AskEx_onclick"/>
+        <Static id="sta_AskEx1" left="360" top="1012" width="300" height="30" font="normal 13px/normal &quot;Pretendard&quot;" color="#3B3F8F" textAlign="center" background="#F5F6FF" border="0px none" borderRadius="15px" cursor="pointer" onclick="sta_AskEx_onclick"/>
+        <Static id="sta_AskEx2" left="668" top="1012" width="300" height="30" font="normal 13px/normal &quot;Pretendard&quot;" color="#3B3F8F" textAlign="center" background="#F5F6FF" border="0px none" borderRadius="15px" cursor="pointer" onclick="sta_AskEx_onclick"/>
+        <Static id="sta_AskAnsBg" left="52" top="1060" width="1124" height="120" background="#F9F9FA" border="0px none" borderRadius="10px" visible="false"/>
+        <Static id="sta_AskQ" left="68" top="1072" width="1090" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" visible="false"/>
+        <Static id="sta_AskAnswer" left="68" top="1094" width="1090" height="80" font="normal 15px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" verticalAlign="top" wordWrap="char" visible="false"/>
+        <Static id="sta_AskBasis" left="52" top="1192" width="800" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#3B3F8F" textAlign="left" visible="false"/>
+        <Grid id="grd_AskQuote" taborder="8" left="52" top="1218" width="1124" height="250" binddataset="ds_AskQuote" background="transparent" border="0px none" autofittype="col" autosizingtype="row" extendsizetype="row" selecttype="row" visible="false">
+          <Formats>
+            <Format id="default">
+              <Columns><Column size="90"/><Column size="170"/><Column size="60"/><Column size="100"/><Column size="704"/></Columns>
+              <Rows><Row size="32" band="head"/><Row size="38"/></Rows>
+              <Band id="head"><Cell col="0" text="구분" background="transparent" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="1" text="묶음" background="transparent" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="2" text="별점" background="transparent" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="3" text="작성일" background="transparent" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/><Cell col="4" text="리뷰 구절 (원문은 보관하지 않아요)" background="transparent" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/></Band>
+              <Band id="body"><Cell col="0" text="bind:KIND_TXT" background="transparent" color="expr:KIND=='PRO'?'#2E7D52':'#B03A2E'" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="10px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/><Cell col="1" text="bind:LABEL" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="10px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/><Cell col="2" text="expr:RATING+'★'" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="10px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/><Cell col="3" text="bind:REVIEWED_AT" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="10px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/><Cell col="4" text="expr:'“' + QUOTE + '”'" wordWrap="char" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" padding="10px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/></Band>
+            </Format>
+          </Formats>
+        </Grid>
+
         <!-- ========== 아래 칸들(저울·의견 갈림·고장·최근 변화)은 스크립트로 그림. 맨 아래 한 줄은 위치만 옮김 ========== -->
         <Static id="sta_FootLine" left="28" top="812" width="1172" height="1" background="#EDEDED"/>
         <Static id="sta_Footer" left="28" top="824" width="1172" height="36" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left" verticalAlign="top" wordWrap="char"/>
@@ -66,6 +91,13 @@
       <Dataset id="ds_Evid">
         <ColumnInfo><Column id="ITEM_KEY" type="STRING" size="60"/><Column id="RATING" type="INT" size="1"/><Column id="REVIEWED_AT" type="STRING" size="10"/><Column id="CONTENT" type="STRING" size="4000"/><Column id="QUOTE" type="STRING" size="300"/><Column id="DECO" type="STRING" size="5000"/></ColumnInfo>
         <Rows><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">1</Col><Col id="REVIEWED_AT">2026-05-20</Col><Col id="CONTENT"></Col><Col id="QUOTE">베란다에서는 머리 아플정도로 냄새가 납니다</Col><Col id="DECO"></Col></Row><Row><Col id="ITEM_KEY">CON:건조 중 냄새</Col><Col id="RATING">2</Col><Col id="REVIEWED_AT">2025-10-02</Col><Col id="CONTENT"></Col><Col id="QUOTE">냄새는 많이 나요.</Col><Col id="DECO"></Col></Row></Rows>
+      </Dataset>
+      <!-- AI에게 물어보기: 답 1행 + 근거 구절 (서버 analysis/ask.do) -->
+      <Dataset id="ds_Ask">
+        <ColumnInfo><Column id="QUESTION" type="STRING" size="300"/><Column id="ANSWER" type="STRING" size="2000"/><Column id="ENOUGH_YN" type="STRING" size="1"/><Column id="LEFT_TXT" type="STRING" size="50"/><Column id="BASIS_TXT" type="STRING" size="100"/></ColumnInfo>
+      </Dataset>
+      <Dataset id="ds_AskQuote">
+        <ColumnInfo><Column id="NO" type="INT" size="5"/><Column id="KIND" type="STRING" size="4"/><Column id="KIND_TXT" type="STRING" size="10"/><Column id="LABEL" type="STRING" size="50"/><Column id="RATING" type="INT" size="1"/><Column id="REVIEWED_AT" type="STRING" size="10"/><Column id="QUOTE" type="STRING" size="500"/></ColumnInfo>
       </Dataset>
       <Dataset id="ds_WatchIn">
         <ColumnInfo><Column id="PRODUCT_ID" type="STRING" size="20"/></ColumnInfo>
@@ -117,12 +149,18 @@ this.fn_search = function()
 
 this.fn_callback = function(svcId, errorCode, errorMsg)
 {
+    if (svcId == "ask") {               // 성공이든 실패든 버튼은 되돌린다
+        this.asking = false;
+        this.btn_Ask.set_text("물어보기");
+        this.btn_Ask.set_enable(true);
+    }
     if (errorCode < 0) {
         this.alert(errorMsg || "요청 중 오류가 발생했어요.");
         return;
     }
     switch (svcId) {
         case "selectScreen":   this.fn_drawAll(); break;
+        case "ask":            this.fn_showAnswer(); break;
         case "selectEvidence": this.fn_showPopRows(); break;
         case "addWatch":
             this.fn_confirm("dlgGoWatch", this.ds_Msg.getColumn(0, "MSG") + "\n비교 목록으로 갈까요?", "비교 목록 보기", function() {
@@ -174,13 +212,113 @@ this.fn_drawAll = function()
     var y = 284;
     y = this.fn_drawScale(y) + 16;
     y = this.fn_drawConflict(y);          // 의견 갈림이 없으면 y 그대로
-    y = this.fn_drawBottom(y) + 20;
+    y = this.fn_drawBottom(y) + 16;
 
-    // ⑤ 맨 아래
+    // ⑥ AI에게 물어보기 (새 상품을 열면 지난 답은 지움)
+    this.askTop = y;
+    this.askShown = false;
+    this.edt_Ask.set_value("");
+    this.ds_Ask.clearData();
+    this.ds_AskQuote.clearData();
+    this.fn_askExamples();
+    this.sta_Footer.set_text(this.fn_val("FOOTER"));
+    this.fn_addStatic("sta_EndPad", this.LEFT, y, 10, 20);       // 스크롤 끝 여백 (위치는 fn_placeAsk 가 옮김)
+    this.fn_placeAsk();
+};
+
+/* ------------------------------------------------------------------
+ * ⑥ AI에게 물어보기
+ *   질문 → analysis/ask.do → 서버가 저장된 근거 구절만 Gemini 에 넘기고,
+ *   답이 쓴 구절 번호를 코드가 검사해 실제 있는 구절만 돌려준다.
+ * ------------------------------------------------------------------ */
+// 칸 맨 위(askTop) 기준 각 부품의 세로 위치
+this.ASK_POS = { sta_AskBg: 0, sta_AskTitle: 20, sta_AskHint: 23, sta_AskLeft: 23, edt_Ask: 56, btn_Ask: 56,
+                 sta_AskEx0: 112, sta_AskEx1: 112, sta_AskEx2: 112,
+                 sta_AskAnsBg: 160, sta_AskQ: 172, sta_AskAnswer: 194, sta_AskBasis: 292, grd_AskQuote: 318 };
+this.ASK_H_SMALL = 158;    // 답이 없을 때 칸 높이
+this.ASK_H_BIG   = 586;    // 답이 있을 때 칸 높이
+this.askTop = 900;
+this.askShown = false;
+this.asking = false;
+
+/* 칸 위치·높이 맞추고, 그 아래 맨 아래 한 줄도 옮긴다 */
+this.fn_placeAsk = function()
+{
+    for (var id in this.ASK_POS) this[id].set_top(this.askTop + this.ASK_POS[id]);
+    var big = this.askShown;
+    this.sta_AskBg.set_height(big ? this.ASK_H_BIG : this.ASK_H_SMALL);
+    var ids = ["sta_AskAnsBg", "sta_AskQ", "sta_AskAnswer", "sta_AskBasis"];
+    for (var i = 0; i < ids.length; i++) this[ids[i]].set_visible(big);
+    this.grd_AskQuote.set_visible(big && this.ds_AskQuote.rowcount > 0);
+
+    var y = this.askTop + (big ? this.ASK_H_BIG : this.ASK_H_SMALL) + 20;
     this.sta_FootLine.set_top(y);
     this.sta_Footer.set_top(y + 12);
-    this.sta_Footer.set_text(this.fn_val("FOOTER"));
-    this.fn_addStatic("sta_EndPad", this.LEFT, y + 52, 10, 20);   // 스크롤 끝 여백
+    if (this.sta_EndPad) this.sta_EndPad.set_top(y + 52);
+};
+
+/* 예시 질문 3개: 가장 많이 나온 아쉬운 점 · 좋은 점 + 고장 여부에 따라 하나 */
+this.fn_askExamples = function()
+{
+    var ds = this.ds_Item, con = "", pro = "";
+    for (var i = 0; i < ds.rowcount; i++) {
+        if (!con && ds.getColumn(i, "KIND") == "CON") con = ds.getColumn(i, "LABEL");
+        if (!pro && ds.getColumn(i, "KIND") == "PRO") pro = ds.getColumn(i, "LABEL");
+    }
+    var failCnt = parseInt(this.fn_val("FAIL_CNT")) || 0;
+    var ex = [
+        con ? "'" + con + "' 얼마나 심한가요?" : "아쉬운 점은 뭐가 있나요?",
+        pro ? "'" + pro + "' 정말 그런가요?" : "좋다는 점은 뭔가요?",
+        failCnt > 0 ? "고장은 주로 언제 나나요?" : "오래 써도 괜찮나요?"
+    ];
+    for (var k = 0; k < 3; k++) {
+        this["sta_AskEx" + k].set_text(ex[k]);
+        this["sta_AskEx" + k].askText = ex[k];
+    }
+};
+
+this.sta_AskEx_onclick = function(obj, e)
+{
+    this.edt_Ask.set_value(obj.askText || obj.text);
+    this.fn_ask();
+};
+
+this.btn_Ask_onclick = function(obj, e) { this.fn_ask(); };
+
+this.edt_Ask_onkeyup = function(obj, e)
+{
+    if (e.keycode == 13) this.fn_ask();
+};
+
+this.fn_ask = function()
+{
+    if (this.asking) return;
+    var q = nexacro.trim(String(this.edt_Ask.value || ""));
+    if (q == "") { this.alert("질문을 입력해 주세요."); return; }
+    if (q.length > 200) { this.alert("질문은 200자 안으로 적어 주세요."); return; }
+
+    this.asking = true;
+    this.btn_Ask.set_text("답을 찾는 중…");
+    this.btn_Ask.set_enable(false);
+    this.transaction("ask", "svcUrl::analysis/ask.do", "",
+        "ds_Ask=ds_Ask ds_AskQuote=ds_AskQuote",
+        "productId=" + nexacro.wrapQuote(this.productId)
+        + " question=" + nexacro.wrapQuote(q)
+        + " userId=" + nexacro.wrapQuote(nexacro.getApplication().gv_userId || ""),
+        "fn_callback");
+};
+
+this.fn_showAnswer = function()
+{
+    var ds = this.ds_Ask;
+    var enough = ds.getColumn(0, "ENOUGH_YN") == "Y";
+    this.sta_AskQ.set_text("질문 · " + (ds.getColumn(0, "QUESTION") || ""));
+    this.sta_AskAnswer.set_text(ds.getColumn(0, "ANSWER") || "");
+    this.sta_AskBasis.set_text(ds.getColumn(0, "BASIS_TXT") || "");
+    this.sta_AskBasis.set_color(enough ? "#3B3F8F" : "#6B6B6B");
+    this.sta_AskLeft.set_text(ds.getColumn(0, "LEFT_TXT") || "");
+    this.askShown = true;
+    this.fn_placeAsk();
 };
 
 /* ------------------------------------------------------------------

@@ -76,7 +76,7 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 | `frm_LeftMenu` | 메뉴. 관리자 메뉴는 ADMIN만. `fn_syncMenu(formName)`으로 선택 표시 맞춤 | - |
 | `frm_Dashboard` | 숫자 카드 4개, 최근 분석 상품(카드 4장), URL 입력 후 "다음 ›", 최근 활동, 비교 목록 | `dashboard/selectDashboard.do` |
 | `frm_NewAnalysis` | URL·리뷰 수(100/200/300) 선택, 진행 5단계, 남은 시간, 내 요청 목록 | `analysis/requestAnalysis.do`, `selectStatus.do` |
-| `frm_AnalysisResult` | 한 줄 판단 + 숫자 3개, 아쉬운 점 vs 좋은 점 저울 막대, 의견 갈림, 고장, 최근 변화, 근거 팝업, 원문 보기, 비교 목록 담기, 다시 분석. 아래 칸은 스크립트로 그리고 세로 스크롤 | `analysis/*.do`, `watch/addWatch.do` |
+| `frm_AnalysisResult` | 한 줄 판단 + 숫자 3개, 아쉬운 점 vs 좋은 점 저울 막대, 의견 갈림, 고장, 최근 변화, AI에게 물어보기, 근거 팝업, 원문 보기, 비교 목록 담기, 다시 분석. 아래 칸은 스크립트로 그리고 세로 스크롤 | `analysis/*.do`(`ask.do` 포함), `watch/addWatch.do` |
 | `frm_WatchList` | 비교 목록, 빼기, 2개 비교 | `watch/*.do` |
 | `frm_MyAccount` | 회원 정보, 사용량, 비밀번호 변경, 로그아웃 | `member/selectMyAccount.do`, `changePw.do`, `logout.do` |
 | `frm_Dialog` | 디자인된 알림·확인 팝업 | - |
@@ -93,7 +93,7 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 ## 6. 실행 순서
 
 1. Pull.
-2. DBeaver에서 `db/` 실행: `schema.sql`(처음만) → `migrate_02.sql` → `migrate_03.sql` → `migrate_04.sql` → `migrate_05.sql` → `migrate_06.sql` → `seed.sql`.
+2. DBeaver에서 `db/` 실행: `schema.sql`(처음만) → `migrate_02.sql` → `migrate_03.sql` → `migrate_04.sql` → `migrate_05.sql` → `migrate_06.sql` → `migrate_07.sql` → `seed.sql`.
 3. 이클립스 Tomcat → Open launch configuration → Environment에 `GEMINI_API_KEY`, `APIFY_TOKEN`.
 4. 이클립스 F5, Tomcat Restart. (서버 코드를 바꾸면 Restart 필요. 11/24 학교에서 F5만으로 `target/classes`가 안 바뀐 적 있음 → Project → Clean 후 Restart)
 5. 넥사크로 Generate → Application, 그다음 **Launch**. (Quick View는 프레임이 없어서 화면 이동 안 됨. 화면만 바꿨으면 Generate + Launch만)
@@ -145,6 +145,8 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 | 관리자 "다시 시도"는 관리자 이름으로 새 요청 (관리자 한도·7일 재사용 규칙 적용) | 원래 회원 한도를 쓰지 않게 |
 | CSV 등록은 하지 않음 ("준비 중" 안내만) | 원문 미보관 원칙, 시연 범위 |
 | `system` 계정(seed, 로그인 불가)은 관리자 목록·숫자에서 뺌 | 시연 때 혼동 방지 |
+| AI에게 물어보기: 저장된 근거 구절(120자)만 번호 붙여 Gemini 1회. 답이 쓴 번호를 코드가 검사해 실제 구절만 붙이고, 못 붙이면 "근거 없음". 회원당 하루 20회(실패 포함), 질문 200자, 재시도 3번 | 지어낸 근거 방지, 비용 |
+| 로그아웃은 왼쪽 메뉴 맨 아래에도 둠 (내 계정 것도 유지) | 매번 내 계정에 가야 해서 불편 |
 
 ## 9. 진행 상황 (2026-11-24 오전 기준)
 
@@ -168,8 +170,10 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
   - 관리자 회원 관리·수집 현황 서버 연결, 화면 연결, 링크형 버튼. `admin01`이 ADMIN
   - 학교 DB 관리자는 DBeaver에서 `UPDATE USERS SET USER_ROLE='ADMIN'`으로 지정 (집 DB도 따로 지정 필요)
 
+- 11/24 낮(학교 PC): 관리자 권한 변경·한도 초기화·이용 정지/풀기 확인, 로그인·회원가입 디자인 알림, 왼쪽 메뉴 로그아웃, `migrate_07.sql` + "AI에게 물어보기" 실행 확인
+
 ### 안 됨 / 확인 못 함
-- 관리자: 권한 변경 저장, 한도 초기화, 이용 정지/풀기, 실패 요청 "다시 시도" 실제 클릭 확인 안 함
+- 관리자 수집 현황의 실패 요청 "다시 시도" (실패한 요청이 없어 확인 못 함)
 - AI 분석 병렬화와 남은 시간 표시 ("AI 분석 진행 n / m묶음") 실행 확인 안 함
 
 ### 반응형 배율: 포기 (11/23 밤)

@@ -26,4 +26,13 @@ public interface AnalysisMapper {
     List<Map<String, Object>> selectEvidence(@Param("analysisSeq") long analysisSeq,
                                              @Param("kind") String kind,
                                              @Param("label") String label);
+
+    // ------------------------------------------------ AI에게 물어보기
+    /** 이 분석의 근거 구절 전부 (아쉬운 점·좋은 점·고장). AI 에게 번호를 붙여 넘긴다 */
+    List<Map<String, Object>> selectAskEvidence(long analysisSeq);
+
+    /** 오늘 이 회원이 한 질문 수 */
+    int countTodayAsks(String userId);
+
+    int insertAsk(Map<String, Object> row);
 }
