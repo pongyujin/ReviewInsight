@@ -46,36 +46,6 @@ this.frm_LeftMenu_onload = function(obj, e)
 {
     this.fn_setSelected(this.btn_Dash);
     this.fn_applyRole();
-    // 작업 화면 배율 맞추기: 화면이 바뀌었는지·창 크기가 바뀌었는지 0.3초마다 확인
-    this.addEventHandler("ontimer", this.fn_fitTimer, this);
-    this.setTimer(this.FIT_TIMER_ID, 300);
-};
-
-/* ------------------------------------------------------------------
- * 작업 화면(WorkFrame) 배율을 창 너비에 맞춘다 (반응형 대신)
- *   작업 화면은 모두 너비 1228 로 설계되어 있다. 창이 넓으면 키우고, 좁으면 줄인다.
- *   로그인·회원가입은 전체 화면(1440) 설계라 손대지 않는다.
- *   왼쪽 메뉴(212)는 그대로.
- * ------------------------------------------------------------------ */
-this.FIT_TIMER_ID = 9001;
-this.FIT_BASE_W = 1228;
-this.FIT_SKIP = { "frm_Login": true, "frm_Signup": true };
-this.fitForm = null;
-this.fitW = 0;
-
-this.fn_fitTimer = function(obj, e)
-{
-    if (e.timerid != this.FIT_TIMER_ID) return;
-    var wf = nexacro.getApplication().mainframe.HFrameSet00.WorkFrame;
-    var f = wf.form;
-    if (!f || this.FIT_SKIP[f.name] || typeof f.zoom != "function") return;
-    var w = wf.getOffsetWidth();
-    if (!w || (f === this.fitForm && w == this.fitW)) return;     // 바뀐 게 없으면 그대로
-    this.fitForm = f;
-    this.fitW = w;
-    var pct = Math.round(w / this.FIT_BASE_W * 100);
-    pct = Math.max(60, Math.min(200, pct));
-    f.zoom(pct);
 };
 
 /* 로그인한 회원 권한에 맞게 메뉴 정리 (로그인 화면에서 성공 후 호출)
