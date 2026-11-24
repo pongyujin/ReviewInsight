@@ -48,7 +48,70 @@ public class AnalysisServiceImpl implements AnalysisService {
                 "FAIL_TYPE", "FAIL_PERIOD", "FAIL_Q1", "FAIL_Q1_STAR", "FAIL_Q2", "FAIL_Q2_STAR", "FOOTER" })
             m.put(c, str(r.get(c)));                          // ds_Screen 은 전부 string 컬럼
         m.put("PRODUCT_URL", url);                            // 팝업의 "원문 보기" 링크
+        m.put("AVG_STAR", r.get("AVG_STAR") == null ? "-" : str(r.get("AVG_STAR")));
+        m.put("FAIL_LEVEL", failLevel(num(r.get("FAIL_CNT")), num(r.get("SAT_TOTAL"))));
+        putTrend(m, r);
         return m;
+    }
+
+    /**
+     * 고장 정도 한 단어 (결과 화면 배지·고장 칸). 한 줄 판단과 같은 기준 (ReviewAnalyzer 의 failRule)
+     *   0개 → "없어요" / 5% 미만 → "드물어요" / 10% 미만 → "가끔 있어요" / 그 이상 → "적지 않아요"
+     */
+    static String failLevel(int fail, int total) {
+        if (fail <= 0) return "없어요";
+        double rate = total > 0 ? (double) fail / total : 1;
+        if (rate < 0.05) return "드물어요";
+        if (rate < 0.10) return "가끔 있어요";
+        return "적지 않아요";
+    }
+
+    /** 최근 변화 비교에 필요한 최소 리뷰 수 (양쪽 모두) */
+    private static final int TREND_MIN = 10;
+
+    /**
+     * 최근 변화 (최근 3개월 vs 그 전). 숫자는 분석할 때 저장한 값, 문구는 여기서 코드가 정한다.
+     *   TREND_TXT  : 한 줄 문구. 비교할 수 없으면 이유를 적는다
+     *   TREND_FLAG : UP_FAIL / DOWN_FAIL / UP_SAT / DOWN_SAT / SAME / FEW / NONE (화면 색 고르기용)
+     *   TREND_OLD_* / TREND_NEW_* : "43 / 48개" 처럼 화면에 그대로 쓰는 글자
+     * 고장 비율 차이를 먼저 보고, 3%p 안이면 만족 비율 차이를 본다. 둘 다 3%p 안이면 "비슷해요".
+     */
+    private static void putTrend(Map<String, Object> m, Map<String, Object> r) {
+        String txt, flag;
+        String oldSat = "", oldFail = "", newSat = "", newFail = "", oldCnt = "", newCnt = "";
+        if (r.get("RECENT_CNT") == null || r.get("OLD_CNT") == null) {
+            flag = "NONE";
+            txt = "이 결과는 최근 변화 기능 전에 분석했어요. 다시 분석하면 보여요.";
+        } else {
+            int nc = num(r.get("RECENT_CNT")), np = num(r.get("RECENT_POS_CNT")), nf = num(r.get("RECENT_FAIL_CNT"));
+            int oc = num(r.get("OLD_CNT")),    op = num(r.get("OLD_POS_CNT")),    of = num(r.get("OLD_FAIL_CNT"));
+            newCnt = String.valueOf(nc);
+            oldCnt = String.valueOf(oc);
+            newSat = np + " / " + nc + "개";
+            newFail = nf + " / " + nc + "개";
+            oldSat = op + " / " + oc + "개";
+            oldFail = of + " / " + oc + "개";
+            if (nc < TREND_MIN || oc < TREND_MIN) {
+                flag = "FEW";
+                txt = "최근 3개월 리뷰 " + nc + "개, 그 전 " + oc + "개라 비교하기엔 적어요.";
+            } else {
+                double failDiff = 100.0 * nf / nc - 100.0 * of / oc;
+                double satDiff = 100.0 * np / nc - 100.0 * op / oc;
+                if (failDiff > 3)       { flag = "UP_FAIL";   txt = "최근 리뷰에서 고장 언급이 늘었어요"; }
+                else if (failDiff < -3) { flag = "DOWN_FAIL"; txt = "최근 리뷰에서 고장 언급이 줄었어요"; }
+                else if (satDiff < -3)  { flag = "DOWN_SAT";  txt = "최근 리뷰에서 만족이 줄었어요"; }
+                else if (satDiff > 3)   { flag = "UP_SAT";    txt = "최근 리뷰에서 만족이 늘었어요"; }
+                else                    { flag = "SAME";      txt = "최근 리뷰도 그 전과 비슷해요"; }
+            }
+        }
+        m.put("TREND_TXT", txt);
+        m.put("TREND_FLAG", flag);
+        m.put("TREND_OLD_CNT", oldCnt);
+        m.put("TREND_OLD_SAT", oldSat);
+        m.put("TREND_OLD_FAIL", oldFail);
+        m.put("TREND_NEW_CNT", newCnt);
+        m.put("TREND_NEW_SAT", newSat);
+        m.put("TREND_NEW_FAIL", newFail);
     }
 
     // ------------------------------------------------------------------ 아쉬운 점 · 좋은 점

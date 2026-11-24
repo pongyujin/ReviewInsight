@@ -36,7 +36,20 @@
                IFNULL(q1.RATING, '')                     AS FAIL_Q1_STAR,
                IFNULL(r.FAIL_Q2_TXT, '')                 AS FAIL_Q2,
                IFNULL(q2.RATING, '')                     AS FAIL_Q2_STAR,
-               IFNULL(r.LIMIT_TXT, '')                   AS FOOTER
+               IFNULL(r.LIMIT_TXT, '')                   AS FOOTER,
+               -- 별점 평균: 쇼핑몰이 알려 준 상품 전체 별점 수로 계산, 없으면 받은 리뷰(체험단·빈 글 제외) 평균
+               IFNULL(ROUND((5 * IFNULL(p.TOTAL_STAR5, 0) + 4 * IFNULL(p.TOTAL_STAR4, 0) + 3 * IFNULL(p.TOTAL_STAR3, 0)
+                             + 2 * IFNULL(p.TOTAL_STAR2, 0) + IFNULL(p.TOTAL_STAR1, 0))
+                             / NULLIF(IFNULL(p.TOTAL_STAR5, 0) + IFNULL(p.TOTAL_STAR4, 0) + IFNULL(p.TOTAL_STAR3, 0)
+                                      + IFNULL(p.TOTAL_STAR2, 0) + IFNULL(p.TOTAL_STAR1, 0), 0), 1),
+                      (SELECT ROUND(AVG(v.RATING), 1) FROM REVIEWS v
+                        WHERE v.PRODUCT_SEQ = p.PRODUCT_SEQ AND v.EXCLUDE_CD IS NULL)) AS AVG_STAR,
+               r.RECENT_CNT                              AS RECENT_CNT,
+               r.RECENT_POS_CNT                          AS RECENT_POS_CNT,
+               r.RECENT_FAIL_CNT                         AS RECENT_FAIL_CNT,
+               r.OLD_CNT                                 AS OLD_CNT,
+               r.OLD_POS_CNT                             AS OLD_POS_CNT,
+               r.OLD_FAIL_CNT                            AS OLD_FAIL_CNT
           FROM ANALYSIS_HISTORY h
           JOIN PRODUCTS p          ON p.PRODUCT_SEQ  = h.PRODUCT_SEQ
           JOIN ANALYSIS_RESULTS r  ON r.ANALYSIS_SEQ = h.ANALYSIS_SEQ

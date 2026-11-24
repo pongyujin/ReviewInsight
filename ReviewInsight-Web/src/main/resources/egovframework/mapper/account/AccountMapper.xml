@@ -6,7 +6,8 @@
     <select id="selectMyAccount" parameterType="string" resultType="map">
         SELECT DATE_FORMAT(u.REG_DT, '%Y.%m.%d')                                   AS JOIN_DT,
                (SELECT COUNT(*) FROM ANALYSIS_HISTORY
-                 WHERE USER_ID = u.USER_ID AND REQ_DT &gt;= CURDATE())                AS TODAY_CNT,
+                 WHERE USER_ID = u.USER_ID
+                   AND REQ_DT &gt;= GREATEST(CURDATE(), IFNULL(u.LIMIT_RESET_DT, CURDATE()))) AS TODAY_CNT,
                (SELECT COUNT(*) FROM ANALYSIS_HISTORY
                  WHERE USER_ID = u.USER_ID
                    AND REQ_DT &gt;= DATE_FORMAT(CURDATE(), '%Y-%m-01'))             AS MONTH_CNT,

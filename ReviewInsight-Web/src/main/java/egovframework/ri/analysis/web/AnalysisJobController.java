@@ -113,7 +113,12 @@ public class AnalysisJobController {
     public String loginUser(HttpServletRequest request, NexacroRequest req) {
         HttpSession s = request.getSession(false);
         Object u = s == null ? null : s.getAttribute(MemberController.LOGIN_USER);
-        if (u instanceof MemberVO) return ((MemberVO) u).getUserId();
+        if (u instanceof MemberVO) {
+            String sid = ((MemberVO) u).getUserId();
+            if (jobService.userExists(sid)) return sid;       // 로그인 뒤 관리자가 정지했으면 여기서 막힘
+            s.invalidate();
+            throw new IllegalStateException("사용이 정지된 계정이에요. 관리자에게 문의해 주세요.");
+        }
         String id = nvl(req.param("userId")).trim();
         if (jobService.userExists(id)) return id;
         throw new IllegalStateException("로그인이 필요해요. 다시 로그인해 주세요.");

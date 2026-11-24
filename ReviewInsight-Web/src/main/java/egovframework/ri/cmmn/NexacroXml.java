@@ -42,6 +42,12 @@ public class NexacroXml {
         return this;
     }
 
+    /** 성공 응답에 메시지를 싣는다: 넥사크로 콜백의 errorMsg 로 들어간다 (errorCode 는 0) */
+    public NexacroXml ok(String msg) {
+        params.put("ErrorMsg", msg);
+        return this;
+    }
+
     /**
      * Dataset 하나 추가. 컬럼은 첫 행의 키 순서대로 만들고,
      * 값이 정수면 int, 나머지는 string 으로 선언한다.

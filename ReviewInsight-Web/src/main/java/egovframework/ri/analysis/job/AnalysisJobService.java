@@ -258,7 +258,7 @@ public class AnalysisJobService {
     }
 
     /** 실패한 단계 추정: 받은 리뷰 수가 없으면 수집, 표본이 없으면 정제, 그다음은 AI 분석 */
-    private static int failedAt(Map<String, Object> h) {
+    public static int failedAt(Map<String, Object> h) {         // 관리자 수집 현황도 같은 규칙을 씀
         if (num(h.get("COLLECTED_CNT")) < 0) return 1;
         if (num(h.get("SAMPLE_CNT")) < 0) return 2;
         return num(h.get("AI_CALL_DONE")) >= num(h.get("AI_CALL_TOTAL")) && num(h.get("AI_CALL_TOTAL")) > 0 ? 4 : 3;

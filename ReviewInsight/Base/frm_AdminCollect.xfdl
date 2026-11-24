@@ -1,56 +1,68 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_AdminCollect" width="1228" height="1100" titletext="수집 현황" background="#FFFFFF" onload="frm_AdminCollect_onload" scrolltype="vertical">
+  <Form id="frm_AdminCollect" width="1228" height="960" titletext="수집 현황" background="#FFFFFF" onload="frm_AdminCollect_onload" ontimer="frm_AdminCollect_ontimer" scrolltype="vertical">
     <Layouts>
-      <Layout width="1228" height="1100">
+      <Layout width="1228" height="960">
         <Static id="sta_Path1" text="관리자" left="28" top="22" width="50" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_PathSep" text="/" left="78" top="22" width="14" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="center"/>
         <Static id="sta_Path2" text="수집 현황" left="94" top="22" width="160" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_AdminBadge" text="관리자 계정" left="1100" top="19" width="100" height="26" font="bold 12px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="13px" border="0px none"/>
+        <Static id="sta_AdminBadge" text="관리자 계정" left="1100" top="19" width="100" height="26" font="bold 12px/normal &quot;Pretendard&quot;" color="#3B3F8F" textAlign="center" background="#F5F6FF" borderRadius="13px" border="0px none"/>
         <Static id="sta_HeadLine" left="0" top="64" width="1228" height="1" background="#EDEDED" border="0px none" borderRadius="0px"/>
         <Static id="sta_Title" text="수집 현황" left="28" top="88" width="300" height="28" font="bold 18px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_TitleSub" text="리뷰 수집 · AI 분석 요청을 확인하고, 실패한 상품은 CSV로 등록해요." left="28" top="118" width="700" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_StatBg0" left="28" top="152" width="278" height="104" background="#E3F5FF" border="0px none" borderRadius="16px"/>
-        <Static id="sta_StatLbl0" text="" left="48" top="172" width="238" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatVal0" text="" left="48" top="200" width="140" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatNote0" text="" left="178" top="208" width="108" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
-        <Static id="sta_StatBg1" left="326" top="152" width="278" height="104" background="#E5ECF6" border="0px none" borderRadius="16px"/>
-        <Static id="sta_StatLbl1" text="" left="346" top="172" width="238" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatVal1" text="" left="346" top="200" width="140" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatNote1" text="" left="476" top="208" width="108" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
-        <Static id="sta_StatBg2" left="624" top="152" width="278" height="104" background="#E3F5FF" border="0px none" borderRadius="16px"/>
-        <Static id="sta_StatLbl2" text="" left="644" top="172" width="238" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatVal2" text="" left="644" top="200" width="140" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatNote2" text="" left="774" top="208" width="108" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
-        <Static id="sta_StatBg3" left="922" top="152" width="278" height="104" background="#E5ECF6" border="0px none" borderRadius="16px"/>
-        <Static id="sta_StatLbl3" text="" left="942" top="172" width="238" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatVal3" text="" left="942" top="200" width="140" height="36" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_StatNote3" text="" left="1072" top="208" width="108" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#3A3A3A" textAlign="right"/>
-        <Static id="sta_UseBg0" left="28" top="276" width="576" height="120" background="#F9F9FA" border="0px none" borderRadius="16px"/>
-        <Static id="sta_UseTitle0" text="" left="52" top="296" width="260" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_UseVal0" text="" left="318" top="296" width="262" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="right"/>
-        <Static id="sta_UseTrack0" left="52" top="330" width="528" height="8" background="#E4E4E6" border="0px none" borderRadius="4px"/>
-        <Static id="sta_UseFill0" left="52" top="330" width="0" height="8" background="#1C1C1C" border="0px none" borderRadius="4px"/>
-        <Static id="sta_UseNote0" text="" left="52" top="352" width="528" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_UseBg1" left="624" top="276" width="576" height="120" background="#F9F9FA" border="0px none" borderRadius="16px"/>
-        <Static id="sta_UseTitle1" text="" left="648" top="296" width="260" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_UseVal1" text="" left="914" top="296" width="262" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="right"/>
-        <Static id="sta_UseTrack1" left="648" top="330" width="528" height="8" background="#E4E4E6" border="0px none" borderRadius="4px"/>
-        <Static id="sta_UseFill1" left="648" top="330" width="0" height="8" background="#1C1C1C" border="0px none" borderRadius="4px"/>
-        <Static id="sta_UseNote1" text="" left="648" top="352" width="528" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_JobBg" left="28" top="416" width="1172" height="330" background="#F9F9FA" border="0px none" borderRadius="16px"/>
-        <Static id="sta_JobTitle" text="수집 · 분석 요청" left="52" top="436" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_JobRange" text="최근 24시간" left="976" top="436" width="200" height="20" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
-        <Grid id="grd_Job" taborder="0" left="52" top="468" width="1124" height="260" binddataset="ds_Job" background="transparent" border="0px none" selecttype="row" oncellclick="grd_Job_oncellclick">
+        <Static id="sta_TitleSub" text="리뷰 수집 · AI 분석 요청을 확인하고, 실패한 요청은 다시 시도해요." left="28" top="118" width="700" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <!-- 숫자 카드 4개 (서버 ds_Stat 0~3행) -->
+        <Static id="sta_StatBg0" left="28" top="152" width="278" height="104" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_StatLbl0" text="" left="48" top="170" width="238" height="18" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatVal0" text="" left="48" top="192" width="238" height="34" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote0" text="" left="48" top="228" width="238" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatBg1" left="326" top="152" width="278" height="104" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_StatLbl1" text="" left="346" top="170" width="238" height="18" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatVal1" text="" left="346" top="192" width="238" height="34" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote1" text="" left="346" top="228" width="238" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatBg2" left="624" top="152" width="278" height="104" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_StatLbl2" text="" left="644" top="170" width="238" height="18" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatVal2" text="" left="644" top="192" width="238" height="34" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote2" text="" left="644" top="228" width="238" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatBg3" left="922" top="152" width="278" height="104" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_StatLbl3" text="" left="942" top="170" width="238" height="18" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_StatVal3" text="" left="942" top="192" width="238" height="34" font="bold 24px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_StatNote3" text="" left="942" top="228" width="238" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <!-- 오늘 사용량 2칸 (서버 ds_Use 0~1행). 막대는 A · B · C 세 칸 비율 -->
+        <Static id="sta_UseBg0" left="28" top="276" width="578" height="104" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_UseTitle0" text="" left="52" top="294" width="240" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseVal0" text="" left="292" top="294" width="290" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="right"/>
+        <Static id="sta_UseTrack0" left="52" top="326" width="530" height="10" background="#EDEDED" border="0px none" borderRadius="5px"/>
+        <Static id="sta_UseA0" left="52" top="326" width="0" height="10" background="#3B3F8F" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UseB0" left="52" top="326" width="0" height="10" background="#7C86E8" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UseC0" left="52" top="326" width="0" height="10" background="#C9C9CD" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UseNote0" text="" left="52" top="346" width="530" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_UseBg1" left="622" top="276" width="578" height="104" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_UseTitle1" text="" left="646" top="294" width="240" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_UseVal1" text="" left="886" top="294" width="290" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="right"/>
+        <Static id="sta_UseTrack1" left="646" top="326" width="530" height="10" background="#EDEDED" border="0px none" borderRadius="5px"/>
+        <Static id="sta_UseA1" left="646" top="326" width="0" height="10" background="#2E9B62" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UseB1" left="646" top="326" width="0" height="10" background="#7C86E8" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UseC1" left="646" top="326" width="0" height="10" background="#C9C9CD" border="0px none" borderRadius="0px"/>
+        <Static id="sta_UseNote1" text="" left="646" top="346" width="530" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <!-- 요청 목록 -->
+        <Static id="sta_JobBg" left="28" top="400" width="1172" height="500" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="14px"/>
+        <Static id="sta_JobTitle" text="수집 · 분석 요청" left="52" top="422" width="160" height="20" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
+        <Static id="sta_JobRange" text="최근 24시간 + 지금 진행 중 · 최대 50건" left="200" top="424" width="400" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Button id="btn_FltAll" text="전체" left="852" top="414" width="72" height="34" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#3B3F8F" border="1px solid #3B3F8F" borderRadius="17px" onclick="btn_Flt_onclick" taborder="0"/>
+        <Button id="btn_FltRun" text="진행 중" left="930" top="414" width="80" height="34" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="17px" onclick="btn_Flt_onclick" taborder="1"/>
+        <Button id="btn_FltFail" text="실패만" left="1016" top="414" width="80" height="34" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="17px" onclick="btn_Flt_onclick" taborder="2"/>
+        <Button id="btn_Refresh" text="새로고침" left="1104" top="414" width="72" height="34" font="normal 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #E4E4E6" borderRadius="8px" onclick="btn_Refresh_onclick" taborder="3"/>
+        <Grid id="grd_Job" taborder="4" left="52" top="462" width="1124" height="420" binddataset="ds_Job" background="transparent" border="0px none" selecttype="row" oncellclick="grd_Job_oncellclick">
           <Formats>
             <Format id="default">
               <Columns>
+                <Column size="110"/>
+                <Column size="290"/>
                 <Column size="100"/>
-                <Column size="300"/>
-                <Column size="180"/>
-                <Column size="160"/>
-                <Column size="184"/>
-                <Column size="200"/>
+                <Column size="60"/>
+                <Column size="130"/>
+                <Column size="304"/>
+                <Column size="130"/>
               </Columns>
               <Rows>
                 <Row size="36" band="head"/>
@@ -59,317 +71,234 @@
               <Band id="head">
                 <Cell text="요청" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
                 <Cell col="1" text="상품" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
-                <Cell col="2" text="요청 회원" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
-                <Cell col="3" text="수집 리뷰" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="2" text="회원" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="3" text="리뷰" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
                 <Cell col="4" text="상태" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
-                <Cell col="5" text="" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="5" text="단계 / 사유" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
+                <Cell col="6" text="관리" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #E4E4E6"/>
               </Band>
               <Band id="body">
-                <Cell text="bind:REQ_TIME" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
-                <Cell col="1" text="bind:PRODUCT_NM" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
-                <Cell col="2" text="bind:USER_ID" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
-                <Cell col="3" text="bind:REVIEW_CNT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none"/>
-                <Cell col="4" text="bind:STATE_TXT" background="transparent" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none" color="expr:STATE_CD=='DONE'?'#146C3E':STATE_CD=='RUN'?'#0B4F75':STATE_CD=='FAIL'?'#9B1C1C':'#3A3A3A'"/>
-                <Cell col="5" displaytype="expr:STATE_CD=='FAIL'?'buttoncontrol':'normal'" text="expr:STATE_CD=='FAIL'?'CSV 등록':''" color="#1C1C1C" font="bold 12px/normal &quot;Pretendard&quot;" background="transparent" border="0px none"/>
+                <Cell text="bind:REQ_TIME" background="transparent" color="#6B6B6B" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/>
+                <Cell col="1" text="bind:PRODUCT_NM" tooltiptext="bind:PRODUCT_NM" background="transparent" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/>
+                <Cell col="2" text="bind:USER_ID" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/>
+                <Cell col="3" text="bind:SAMPLE_TXT" background="transparent" color="#1C1C1C" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #F2F2F4"/>
+                <Cell col="4" text="bind:STATE_TXT" background="transparent" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #F2F2F4" color="expr:STATE_CD=='DONE'?'#2E7D52':STATE_CD=='RUN'?'#3B3F8F':STATE_CD=='FAIL'?'#B03A2E':'#6B6B6B'"/>
+                <Cell col="5" text="bind:DETAIL_TXT" tooltiptext="bind:DETAIL_TXT" background="transparent" font="normal 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" border="0px none, 0px none, 1px solid #F2F2F4" color="expr:STATE_CD=='FAIL'?'#B03A2E':'#6B6B6B'"/>
+                <Cell col="6" text="expr:RETRY_YN=='Y'?'다시 시도 ›':(RESULT_YN=='Y'?'결과 보기 ›':'')" cursor="expr:(RETRY_YN=='Y'||RESULT_YN=='Y')?'pointer':'default'" color="expr:RETRY_YN=='Y'?'#B03A2E':'#3B3F8F'" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" padding="0px 8px" background="transparent" border="0px none, 0px none, 1px solid #F2F2F4"/>
               </Band>
             </Format>
           </Formats>
         </Grid>
-        <Static id="sta_CsvBg" left="28" top="766" width="1172" height="300" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="16px"/>
-        <Static id="sta_CsvTitle" text="CSV로 리뷰 등록" left="52" top="786" width="700" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_CsvDesc" text="Apify에서 내려받은 CSV를 그대로 올리면 돼요. 필요한 열: rating, content, reviewedAt" left="52" top="810" width="900" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left"/>
-        <Static id="sta_FileBox" left="52" top="842" width="820" height="44" background="#FFFFFF" border="1px dashed #C9C9CD" borderRadius="8px"/>
-        <Button id="btn_FileSel" text="파일 선택" left="60" top="848" width="96" height="32" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#F2F2F3" border="0px none" borderRadius="6px" onclick="btn_FileSel_onclick" taborder="1"/>
-        <Static id="sta_FileNm" text="선택한 파일 없음" left="168" top="854" width="690" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Button id="btn_Register" text="등록 후 분석" left="1036" top="842" width="140" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" onclick="btn_Register_onclick" taborder="2"/>
-        <Static id="sta_ChkBg0" left="52" top="906" width="269" height="64" background="#F9F9FA" border="0px none" borderRadius="12px"/>
-        <Static id="sta_ChkLbl0" text="" left="66" top="916" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_ChkVal0" text="" left="66" top="936" width="240" height="24" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_ChkBg1" left="337" top="906" width="269" height="64" background="#F9F9FA" border="0px none" borderRadius="12px"/>
-        <Static id="sta_ChkLbl1" text="" left="351" top="916" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_ChkVal1" text="" left="351" top="936" width="240" height="24" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_ChkBg2" left="622" top="906" width="269" height="64" background="#F9F9FA" border="0px none" borderRadius="12px"/>
-        <Static id="sta_ChkLbl2" text="" left="636" top="916" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_ChkVal2" text="" left="636" top="936" width="240" height="24" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_ChkBg3" left="907" top="906" width="269" height="64" background="#F9F9FA" border="0px none" borderRadius="12px"/>
-        <Static id="sta_ChkLbl3" text="" left="921" top="916" width="240" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
-        <Static id="sta_ChkVal3" text="" left="921" top="936" width="240" height="24" font="bold 16px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_CsvNote" text="첫 줄의 상품 평점 집계 행과 본문이 빈 리뷰는 분석에서 빼고, 별점 통계에만 반영해요." left="52" top="990" width="900" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
+        <Static id="sta_CsvNote" text="CSV로 리뷰 등록은 준비 중이에요. 리뷰 원문을 보관하지 않는 원칙에 맞춰 시연 범위에서 뺐어요." left="28" top="914" width="1172" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
       </Layout>
     </Layouts>
     <Objects>
       <Dataset id="ds_Stat">
         <ColumnInfo>
           <Column id="LABEL" type="STRING" size="50"/>
-          <Column id="VALUE" type="STRING" size="50"/>
-          <Column id="NOTE" type="STRING" size="50"/>
-        </ColumnInfo>
-        <Rows>
-          <Row>
-            <Col id="LABEL">오늘 요청</Col>
-            <Col id="VALUE">18건</Col>
-            <Col id="NOTE">회원 9명</Col>
-          </Row>
-          <Row>
-            <Col id="LABEL">완료</Col>
-            <Col id="VALUE">15건</Col>
-            <Col id="NOTE">재사용 4건 포함</Col>
-          </Row>
-          <Row>
-            <Col id="LABEL">진행 중</Col>
-            <Col id="VALUE">1건</Col>
-            <Col id="NOTE">AI 분석 단계</Col>
-          </Row>
-          <Row>
-            <Col id="LABEL">수집 실패</Col>
-            <Col id="VALUE">2건</Col>
-            <Col id="NOTE">CSV 등록 필요</Col>
-          </Row>
-        </Rows>
-      </Dataset>
-      <Dataset id="ds_Usage">
-        <ColumnInfo>
-          <Column id="TITLE" type="STRING" size="50"/>
           <Column id="VALUE_TXT" type="STRING" size="50"/>
-          <Column id="PCT" type="INT" size="10"/>
           <Column id="NOTE" type="STRING" size="200"/>
+          <Column id="HL_YN" type="STRING" size="1"/>
         </ColumnInfo>
-        <Rows>
-          <Row>
-            <Col id="TITLE">Apify 크레딧</Col>
-            <Col id="VALUE_TXT">$1.80 / $5.00</Col>
-            <Col id="PCT">36</Col>
-            <Col id="NOTE">무료 크레딧 기준 · 이번 달 사용량</Col>
-          </Row>
-          <Row>
-            <Col id="TITLE">Gemini 요청</Col>
-            <Col id="VALUE_TXT">오늘 126회</Col>
-            <Col id="PCT">25</Col>
-            <Col id="NOTE">50개씩 묶어 요청 · 무료 한도는 AI Studio에서 확인</Col>
-          </Row>
-        </Rows>
       </Dataset>
-      <Dataset id="ds_Job">
-        <ColumnInfo>
-          <Column id="REQ_ID" type="STRING" size="20"/>
-          <Column id="REQ_TIME" type="STRING" size="10"/>
-          <Column id="PRODUCT_ID" type="STRING" size="20"/>
-          <Column id="PRODUCT_NM" type="STRING" size="200"/>
-          <Column id="USER_ID" type="STRING" size="30"/>
-          <Column id="REVIEW_CNT" type="STRING" size="20"/>
-          <Column id="STATE_CD" type="STRING" size="10"/>
-          <Column id="STATE_TXT" type="STRING" size="20"/>
-        </ColumnInfo>
-        <Rows>
-          <Row>
-            <Col id="REQ_ID">R1105</Col>
-            <Col id="REQ_TIME">14:20</Col>
-            <Col id="PRODUCT_ID">P1105</Col>
-            <Col id="PRODUCT_NM">음식물 처리기 PRO</Col>
-            <Col id="USER_ID">demo02</Col>
-            <Col id="REVIEW_CNT">1,250건</Col>
-            <Col id="STATE_CD">RUN</Col>
-            <Col id="STATE_TXT">분석 중</Col>
-          </Row>
-          <Row>
-            <Col id="REQ_ID">R1104</Col>
-            <Col id="REQ_TIME">13:55</Col>
-            <Col id="PRODUCT_ID">P1104</Col>
-            <Col id="PRODUCT_NM">무선청소기 E</Col>
-            <Col id="USER_ID">demo01</Col>
-            <Col id="REVIEW_CNT">980건</Col>
-            <Col id="STATE_CD">DONE</Col>
-            <Col id="STATE_TXT">완료</Col>
-          </Row>
-          <Row>
-            <Col id="REQ_ID">R1103</Col>
-            <Col id="REQ_TIME">13:10</Col>
-            <Col id="PRODUCT_ID">P1103</Col>
-            <Col id="PRODUCT_NM">공기청정기 D</Col>
-            <Col id="USER_ID">demo03</Col>
-            <Col id="REVIEW_CNT">0건</Col>
-            <Col id="STATE_CD">FAIL</Col>
-            <Col id="STATE_TXT">수집 실패</Col>
-          </Row>
-          <Row>
-            <Col id="REQ_ID">R1102</Col>
-            <Col id="REQ_TIME">12:42</Col>
-            <Col id="PRODUCT_ID">P1102</Col>
-            <Col id="PRODUCT_NM">커피머신 C</Col>
-            <Col id="USER_ID">demo01</Col>
-            <Col id="REVIEW_CNT">-</Col>
-            <Col id="STATE_CD">REUSE</Col>
-            <Col id="STATE_TXT">결과 재사용</Col>
-          </Row>
-          <Row>
-            <Col id="REQ_ID">R1101</Col>
-            <Col id="REQ_TIME">11:30</Col>
-            <Col id="PRODUCT_ID">P1101</Col>
-            <Col id="PRODUCT_NM">전기포트 F</Col>
-            <Col id="USER_ID">demo05</Col>
-            <Col id="REVIEW_CNT">0건</Col>
-            <Col id="STATE_CD">FAIL</Col>
-            <Col id="STATE_TXT">수집 실패</Col>
-          </Row>
-        </Rows>
-      </Dataset>
-      <Dataset id="ds_CsvCheck">
+      <Dataset id="ds_Use">
         <ColumnInfo>
           <Column id="LABEL" type="STRING" size="50"/>
-          <Column id="VALUE" type="STRING" size="50"/>
+          <Column id="VALUE_TXT" type="STRING" size="100"/>
+          <Column id="NOTE" type="STRING" size="200"/>
+          <Column id="HL_YN" type="STRING" size="1"/>
+          <Column id="A" type="INT" size="10"/>
+          <Column id="B" type="INT" size="10"/>
+          <Column id="C" type="INT" size="10"/>
         </ColumnInfo>
-        <Rows>
-          <Row>
-            <Col id="LABEL">전체 행</Col>
-            <Col id="VALUE">-</Col>
-          </Row>
-          <Row>
-            <Col id="LABEL">평점 집계 행 (제외)</Col>
-            <Col id="VALUE">-</Col>
-          </Row>
-          <Row>
-            <Col id="LABEL">본문 있는 리뷰</Col>
-            <Col id="VALUE">-</Col>
-          </Row>
-          <Row>
-            <Col id="LABEL">별점만 있는 리뷰</Col>
-            <Col id="VALUE">-</Col>
-          </Row>
-        </Rows>
       </Dataset>
-      <Dataset id="ds_CsvIn">
+      <!-- 서버 admin/selectCollect.do 가 채운다 -->
+      <Dataset id="ds_Job">
         <ColumnInfo>
-          <Column id="REQ_ID" type="STRING" size="20"/>
-          <Column id="PRODUCT_ID" type="STRING" size="20"/>
+          <Column id="ANALYSIS_SEQ" type="STRING" size="20"/>
+          <Column id="REQ_TIME" type="STRING" size="20"/>
+          <Column id="PRODUCT_NM" type="STRING" size="300"/>
+          <Column id="MALL_PRODUCT_ID" type="STRING" size="30"/>
+          <Column id="USER_ID" type="STRING" size="30"/>
+          <Column id="SAMPLE_TXT" type="STRING" size="10"/>
+          <Column id="STATE_CD" type="STRING" size="10"/>
+          <Column id="STATE_TXT" type="STRING" size="30"/>
+          <Column id="DETAIL_TXT" type="STRING" size="1000"/>
+          <Column id="RESULT_YN" type="STRING" size="1"/>
+          <Column id="RETRY_YN" type="STRING" size="1"/>
         </ColumnInfo>
       </Dataset>
-      <FileDialog id="FileDialog00" onclose="FileDialog00_onclose"/>
-      <FileUpTransfer id="FileUpTransfer00" onsuccess="FileUpTransfer00_onsuccess" onerror="FileUpTransfer00_onerror"/>
     </Objects>
     <Script type="xscript5.1"><![CDATA[
 /***********************************************************************
- * 화면명 : 관리자 · 수집 현황 + CSV 등록 (frm_AdminCollect)
- * 설명   : 오늘 수집·분석 요청 현황, Apify·Gemini 사용량,
- *          수집 실패한 요청에 CSV 파일을 올려 분석을 이어 가기.
+ * 화면명 : 관리자 · 수집 현황 (frm_AdminCollect)
+ * 설명   : 숫자 카드 4개 (최근 24시간 요청 · 진행 중 · 실패 · 평균 걸린 시간),
+ *          오늘 사용량 2칸 (수집한 리뷰 · Gemini 호출),
+ *          요청 목록 (전체 / 진행 중 / 실패만), 결과 보기, 실패 요청 다시 시도.
+ *          진행 중인 요청이 있으면 5초마다 다시 읽는다.
+ * 서버   : admin/selectCollect.do, admin/retryJob.do (모두 ADMIN 확인)
  ***********************************************************************/
 
-this.selectedFile = null;   // 고른 CSV 파일 (VirtualFile)
-this.csvRow = -1;           // CSV 를 등록할 요청 행
+this.jobFilter = "ALL";      // ALL / RUN / FAIL
+this.TIMER_ID = 1;
+
+this.fn_userArg = function() { return "userId=" + nexacro.wrapQuote(nexacro.getApplication().gv_userId || ""); };
 
 this.frm_AdminCollect_onload = function(obj, e)
 {
-    this.fn_drawStats();
-    this.fn_drawUsage();
-    this.fn_drawCheck();
-    // 수집 실패한 첫 요청을 CSV 대상(기본값)으로
-    var r = this.ds_Job.findRow("STATE_CD", "FAIL");
-    if (r >= 0) this.fn_selectCsvTarget(r);
+    this.fn_search();
 };
 
-/* 숫자 카드 4개: ds_Stat 0~3번 행 */
+this.fn_search = function()
+{
+    this.transaction("selectCollect", "svcUrl::admin/selectCollect.do", "",
+        "ds_Stat=ds_Stat ds_Use=ds_Use ds_Job=ds_Job",
+        this.fn_userArg() + " filter=" + nexacro.wrapQuote(this.jobFilter), "fn_callback");
+};
+
+this.fn_callback = function(svcId, errorCode, errorMsg)
+{
+    if (errorCode < 0) {
+        this.killTimer(this.TIMER_ID);
+        this.alert(errorMsg || "요청 중 오류가 발생했어요.");
+        return;
+    }
+    switch (svcId) {
+        case "selectCollect":
+            this.fn_drawStats();
+            this.fn_drawUse();
+            // 진행 중인 요청이 있으면 5초 뒤 다시 읽기
+            var running = parseInt(this.ds_Stat.getColumn(1, "VALUE_TXT")) || 0;
+            this.killTimer(this.TIMER_ID);
+            if (running > 0) this.setTimer(this.TIMER_ID, 5000);
+            break;
+        case "retryJob":
+            this.alert(errorMsg && errorMsg != "SUCC" ? errorMsg : "다시 요청했어요.");
+            this.fn_search();
+            break;
+    }
+};
+
+this.frm_AdminCollect_ontimer = function(obj, e)
+{
+    if (e.timerid != this.TIMER_ID) return;
+    this.killTimer(this.TIMER_ID);
+    this.fn_search();
+};
+
+/* 숫자 카드 4개. HL_YN=Y(실패 있음) 면 빨간 강조 */
 this.fn_drawStats = function()
 {
     for (var i = 0; i < 4; i++) {
-        this["sta_StatLbl"  + i].set_text(this.ds_Stat.getColumn(i, "LABEL"));
-        this["sta_StatVal"  + i].set_text(this.ds_Stat.getColumn(i, "VALUE"));
-        this["sta_StatNote" + i].set_text(this.ds_Stat.getColumn(i, "NOTE"));
+        var hl = this.ds_Stat.getColumn(i, "HL_YN") == "Y";
+        this["sta_StatLbl"  + i].set_text(this.ds_Stat.getColumn(i, "LABEL") || "");
+        this["sta_StatVal"  + i].set_text(this.ds_Stat.getColumn(i, "VALUE_TXT") || "-");
+        this["sta_StatNote" + i].set_text(this.ds_Stat.getColumn(i, "NOTE") || "");
+        this["sta_StatBg"   + i].set_background(hl ? "#FFF4F2" : "#FFFFFF");
+        this["sta_StatBg"   + i].set_border(hl ? "1px solid #F2C4BD" : "1px solid #E4E4E6");
+        this["sta_StatVal"  + i].set_color(hl ? "#B03A2E" : "#1C1C1C");
     }
 };
 
-/* 사용량 카드 2개: 제목 · 값 · 막대 · 설명 */
-this.fn_drawUsage = function()
+/* 사용량 2칸: 막대는 A · B · C 를 합계 대비 비율로 이어 붙인다 */
+this.fn_drawUse = function()
 {
+    var TRACK_W = 530;
     for (var k = 0; k < 2; k++) {
-        this["sta_UseTitle" + k].set_text(this.ds_Usage.getColumn(k, "TITLE"));
-        this["sta_UseVal"   + k].set_text(this.ds_Usage.getColumn(k, "VALUE_TXT"));
-        this["sta_UseNote"  + k].set_text(this.ds_Usage.getColumn(k, "NOTE"));
-        var pct = this.ds_Usage.getColumn(k, "PCT") || 0;
-        this["sta_UseFill"  + k].set_width(Math.round(528 * pct / 100));
+        var ds = this.ds_Use;
+        this["sta_UseTitle" + k].set_text(ds.getColumn(k, "LABEL") || "");
+        this["sta_UseVal"   + k].set_text(ds.getColumn(k, "VALUE_TXT") || "");
+        this["sta_UseNote"  + k].set_text(ds.getColumn(k, "NOTE") || "");
+        var a = parseInt(ds.getColumn(k, "A")) || 0, b = parseInt(ds.getColumn(k, "B")) || 0, c = parseInt(ds.getColumn(k, "C")) || 0;
+        var sum = a + b + c;
+        var wa = sum == 0 ? 0 : Math.round(TRACK_W * a / sum);
+        var wb = sum == 0 ? 0 : Math.round(TRACK_W * b / sum);
+        var wc = sum == 0 ? 0 : TRACK_W - wa - wb;
+        var left = this["sta_UseTrack" + k].left;
+        this["sta_UseA" + k].set_left(left);            this["sta_UseA" + k].set_width(wa);
+        this["sta_UseB" + k].set_left(left + wa);       this["sta_UseB" + k].set_width(wb);
+        this["sta_UseC" + k].set_left(left + wa + wb);  this["sta_UseC" + k].set_width(Math.max(0, wc));
     }
-};
-
-/* CSV 검사 결과 4칸 */
-this.fn_drawCheck = function()
-{
-    for (var i = 0; i < 4; i++) {
-        this["sta_ChkLbl" + i].set_text(this.ds_CsvCheck.getColumn(i, "LABEL"));
-        this["sta_ChkVal" + i].set_text(this.ds_CsvCheck.getColumn(i, "VALUE"));
-    }
-};
-
-/* 목록의 "CSV 등록" 버튼 (6번째 칸 = col 5, 실패한 행에만 버튼이 보임) */
-this.grd_Job_oncellclick = function(obj, e)
-{
-    if (e.col != 5) return;
-    if (this.ds_Job.getColumn(e.row, "STATE_CD") != "FAIL") return;
-    this.fn_selectCsvTarget(e.row);
-};
-
-this.fn_selectCsvTarget = function(row)
-{
-    this.csvRow = row;
-    this.sta_CsvTitle.set_text("CSV로 리뷰 등록 · " + this.ds_Job.getColumn(row, "PRODUCT_NM"));
 };
 
 /* ------------------------------------------------------------------
- * 파일 선택 → 업로드
+ * 상태 필터
  * ------------------------------------------------------------------ */
-this.btn_FileSel_onclick = function(obj, e)
+this.btn_Flt_onclick = function(obj, e)
 {
-    this.FileDialog00.set_filter("CSV 파일(*.csv)|*.csv|");
-    this.FileDialog00.open("리뷰 CSV 선택", FileDialog.LOAD);
+    this.jobFilter = obj.name == "btn_FltRun" ? "RUN" : obj.name == "btn_FltFail" ? "FAIL" : "ALL";
+    var btns = ["btn_FltAll", "btn_FltRun", "btn_FltFail"];
+    for (var i = 0; i < btns.length; i++) {
+        var on = btns[i] == obj.name, b = this[btns[i]];
+        b.set_background(on ? "#3B3F8F" : "#FFFFFF");
+        b.set_color(on ? "#FFFFFF" : "#1C1C1C");
+        b.set_border(on ? "1px solid #3B3F8F" : "1px solid #E4E4E6");
+        b.set_font((on ? "bold" : "normal") + ' 13px/normal "Pretendard"');
+    }
+    this.fn_search();
 };
 
-/* 파일 선택 창이 닫히면 고른 파일을 기억 */
-this.FileDialog00_onclose = function(obj, e)
-{
-    if (!e.virtualfiles || e.virtualfiles.length == 0) return;
-    this.selectedFile = e.virtualfiles[0];
-    this.sta_FileNm.set_text(this.selectedFile.filename);
-    this.sta_FileNm.set_color("#1C1C1C");
-};
+this.btn_Refresh_onclick = function(obj, e) { this.fn_search(); };
 
-this.btn_Register_onclick = function(obj, e)
+/* ------------------------------------------------------------------
+ * 목록 7번째 칸(col 6): 결과 보기 / 다시 시도
+ * ------------------------------------------------------------------ */
+this.grd_Job_oncellclick = function(obj, e)
 {
-    if (this.csvRow < 0) {
-        this.alert("목록에서 CSV를 등록할 요청을 먼저 골라 주세요.");
+    if (e.col != 6 || e.row < 0) return;
+    var ds = this.ds_Job;
+    if (ds.getColumn(e.row, "RESULT_YN") == "Y") {
+        var app = nexacro.getApplication();
+        app.gv_productId = ds.getColumn(e.row, "MALL_PRODUCT_ID");
+        app.mainframe.HFrameSet00.WorkFrame.set_formurl("Base::frm_AnalysisResult.xfdl");
         return;
     }
-    if (!this.selectedFile) {
-        this.alert("CSV 파일을 선택해 주세요.");
-        return;
+    if (ds.getColumn(e.row, "RETRY_YN") == "Y") {
+        var seq = ds.getColumn(e.row, "ANALYSIS_SEQ");
+        this.fn_confirm("dlgRetry",
+            "같은 주소 · 리뷰 " + ds.getColumn(e.row, "SAMPLE_TXT") + "개로 다시 분석해요.\n"
+            + "관리자 계정의 하루 한도에서 1회를 쓰고, Apify · Gemini 비용이 들어요.",
+            "다시 시도", function() {
+                this.transaction("retryJob", "svcUrl::admin/retryJob.do", "", "",
+                    this.fn_userArg() + " analysisSeq=" + nexacro.wrapQuote(seq), "fn_callback");
+            });
     }
-    // 어떤 요청에 대한 CSV 인지 함께 보낸다
-    this.ds_CsvIn.clearData();
-    var r = this.ds_CsvIn.addRow();
-    this.ds_CsvIn.setColumn(r, "REQ_ID", this.ds_Job.getColumn(this.csvRow, "REQ_ID"));
-    this.ds_CsvIn.setColumn(r, "PRODUCT_ID", this.ds_Job.getColumn(this.csvRow, "PRODUCT_ID"));
-
-    // [서버 연결 후 사용] 파일 + 요청 정보를 올리면 Java 가 CSV 를 읽어
-    //  리뷰 저장 → 표본 추출 → Gemini 분석까지 이어서 처리하고, 검사 결과를 돌려준다.
-    // this.FileUpTransfer00.clearFileList();
-    // this.FileUpTransfer00.addFile(this.selectedFile.filename, this.selectedFile);
-    // this.FileUpTransfer00.upload("svcUrl::admin/uploadCsv.do");
-    // return;
-
-    // 예시: 테스트 CSV(11행) 검사 결과를 그대로 보여 줌
-    var vals = ["11행", "1행", "3건", "7건"];
-    for (var i = 0; i < 4; i++) this.ds_CsvCheck.setColumn(i, "VALUE", vals[i]);
-    this.fn_drawCheck();
-    this.ds_Job.setColumn(this.csvRow, "STATE_CD", "RUN");
-    this.ds_Job.setColumn(this.csvRow, "STATE_TXT", "분석 중");
-    this.alert("CSV를 등록했어요. 분석을 시작해요. (예시)");
 };
 
-this.FileUpTransfer00_onsuccess = function(obj, e)
+/* ------------------------------------------------------------------
+ * 디자인된 알림 · 확인 창 (Base::frm_Dialog.xfdl)
+ * ------------------------------------------------------------------ */
+this.dlgOk = {};
+
+this.fn_dialog = function(id, msg, mode, okText, danger)
 {
-    this.alert("CSV를 등록했어요. 분석을 시작해요.");
-    this.frm_AdminCollect_onload();
+    var cf = new ChildFrame();
+    cf.init(id, 0, 0, 420, 220, null, null, "Base::frm_Dialog.xfdl");
+    cf.set_showtitlebar(false);
+    cf.set_resizable(false);
+    cf.set_openalign("center middle");
+    cf.set_overlaycolor("RGBA(0,0,0,0.35)");
+    cf.showModal(this.getOwnerFrame(),
+        { msg: msg, mode: mode, okText: okText || "확인", cancelText: "취소", danger: !!danger },
+        this, "fn_dialogCallback");
 };
 
-this.FileUpTransfer00_onerror = function(obj, e)
+this.alert = function(msg)
 {
-    this.alert("업로드에 실패했어요.\n" + e.errormsg);
+    this.fn_dialog("dlgAlert" + (new Date()).getTime(), String(msg), "alert", "확인");
+};
+
+this.fn_confirm = function(id, msg, okText, fnOk, danger)
+{
+    this.dlgOk[id] = fnOk;
+    this.fn_dialog(id, msg, "confirm", okText, danger);
+};
+
+this.fn_dialogCallback = function(id, ret)
+{
+    var fn = this.dlgOk[id];
+    delete this.dlgOk[id];
+    if (ret == "OK" && fn) fn.call(this);
 };
 ]]></Script>
   </Form>

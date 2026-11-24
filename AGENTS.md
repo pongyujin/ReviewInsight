@@ -63,6 +63,7 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 | `analysis.job` | 백그라운드 분석 작업, 진행률, 저장 |
 | `analysis.web` | `AnalysisJobController`(요청·진행), `AnalysisController`(결과) |
 | `dashboard` | 대시보드 숫자 카드, 최근 상품, 최근 활동, 비교 목록 요약 |
+| `admin` | 관리자 회원 관리(`AdminService`), 수집 현황(`AdminCollectService`). 모든 요청에서 ADMIN 다시 확인 |
 | `watch` | 비교 목록 담기·빼기, 두 상품 비교 |
 
 서버 응답 규칙: `NexacroXml.error(msg)`를 부르면 `ErrorCode=-1` → 화면 콜백의 `errorCode < 0`. 예외를 잡고 `error()`를 안 부르면 화면은 성공으로 본다.
@@ -75,11 +76,12 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 | `frm_LeftMenu` | 메뉴. 관리자 메뉴는 ADMIN만. `fn_syncMenu(formName)`으로 선택 표시 맞춤 | - |
 | `frm_Dashboard` | 숫자 카드 4개, 최근 분석 상품(카드 4장), URL 입력 후 "다음 ›", 최근 활동, 비교 목록 | `dashboard/selectDashboard.do` |
 | `frm_NewAnalysis` | URL·리뷰 수(100/200/300) 선택, 진행 5단계, 남은 시간, 내 요청 목록 | `analysis/requestAnalysis.do`, `selectStatus.do` |
-| `frm_AnalysisResult` | 한 줄 판단, 고장, 아쉬운 점, 좋은 점, 근거 팝업, 원문 보기, 비교 목록 담기, 다시 분석 | `analysis/*.do`, `watch/addWatch.do` |
+| `frm_AnalysisResult` | 한 줄 판단 + 숫자 3개, 아쉬운 점 vs 좋은 점 저울 막대, 의견 갈림, 고장, 최근 변화, 근거 팝업, 원문 보기, 비교 목록 담기, 다시 분석. 아래 칸은 스크립트로 그리고 세로 스크롤 | `analysis/*.do`, `watch/addWatch.do` |
 | `frm_WatchList` | 비교 목록, 빼기, 2개 비교 | `watch/*.do` |
 | `frm_MyAccount` | 회원 정보, 사용량, 비밀번호 변경, 로그아웃 | `member/selectMyAccount.do`, `changePw.do`, `logout.do` |
 | `frm_Dialog` | 디자인된 알림·확인 팝업 | - |
-| `frm_AdminMember`, `frm_AdminCollect` | 관리자 화면. 디자인만 있고 서버 연결 없음 | - |
+| `frm_AdminMember` | 관리자: 숫자 카드, 회원 목록, 권한 저장, 오늘 한도 초기화, 이용 정지/풀기 | `admin/selectMembers.do`, `saveRoles.do`, `resetLimit.do`, `setUseYn.do` |
+| `frm_AdminCollect` | 관리자: 숫자 카드, 오늘 사용량, 요청 목록(필터), 결과 보기, 실패 다시 시도 | `admin/selectCollect.do`, `retryJob.do` |
 
 - 프레임: `mainframe.HFrameSet00 → LeftFrame(Base::frm_LeftMenu) / WorkFrame`.
 - 전역 변수: `gv_userId`, `gv_userNm`, `gv_roleCd`, `gv_productId`, `gv_newUrl`, `gv_cmpIds`.
@@ -91,9 +93,9 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 ## 6. 실행 순서
 
 1. Pull.
-2. DBeaver에서 `db/` 실행: `schema.sql`(처음만) → `migrate_02.sql` → `migrate_03.sql` → `migrate_04.sql` → `seed.sql`.
+2. DBeaver에서 `db/` 실행: `schema.sql`(처음만) → `migrate_02.sql` → `migrate_03.sql` → `migrate_04.sql` → `migrate_05.sql` → `migrate_06.sql` → `seed.sql`.
 3. 이클립스 Tomcat → Open launch configuration → Environment에 `GEMINI_API_KEY`, `APIFY_TOKEN`.
-4. 이클립스 F5, Tomcat Restart. (서버 코드를 바꾸면 Restart 필요)
+4. 이클립스 F5, Tomcat Restart. (서버 코드를 바꾸면 Restart 필요. 11/24 학교에서 F5만으로 `target/classes`가 안 바뀐 적 있음 → Project → Clean 후 Restart)
 5. 넥사크로 Generate → Application, 그다음 **Launch**. (Quick View는 프레임이 없어서 화면 이동 안 됨. 화면만 바꿨으면 Generate + Launch만)
 
 ## 7. 작업할 때 꼭 지킬 것
@@ -137,8 +139,14 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 | 대시보드에서 바로 분석하지 않고 새 상품 분석 화면으로 | 리뷰 수를 고르게 하려고 |
 | 같은 상품 7일 안 재요청은 결과 재사용, 회원당 하루 10회. 단, 지난번보다 많은 리뷰 수를 요청하면 새로 분석 | 비용 |
 | 상품 사진은 파일 저장 없이 주소만 (`PRODUCTS.IMAGE_URL`, `https://*.pstatic.net/`만) | 원문·자료 미보관 원칙 |
+| 결과 화면에 별점 분포는 넣지 않음 (11/24 시안에서 뺌) | 사용자 결정 |
+| 최근 변화: 표본을 작성일로 "최근 3개월 / 그 전"으로 나눠 숫자만 저장, 문구는 조회 때 코드가 정함 (고장 비율 먼저, 그다음 만족 비율, 3%p 안이면 "비슷해요", 양쪽 10개 미만이면 비교 안 함) | 리뷰별 만족 여부는 저장 안 함 |
+| 관리자 "오늘 한도 초기화"는 기록을 지우지 않고 `USERS.LIMIT_RESET_DT` 이후 요청만 셈 | 기록 유지 |
+| 관리자 "다시 시도"는 관리자 이름으로 새 요청 (관리자 한도·7일 재사용 규칙 적용) | 원래 회원 한도를 쓰지 않게 |
+| CSV 등록은 하지 않음 ("준비 중" 안내만) | 원문 미보관 원칙, 시연 범위 |
+| `system` 계정(seed, 로그인 불가)은 관리자 목록·숫자에서 뺌 | 시연 때 혼동 방지 |
 
-## 9. 진행 상황 (2026-11-23 저녁 기준)
+## 9. 진행 상황 (2026-11-24 오전 기준)
 
 ### 실행 확인 완료
 - 로그인, 회원가입, 전체 분석 흐름(URL → 수집 → 분석 → 저장 → 결과), 근거 팝업, 원문 보기
@@ -153,7 +161,15 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
   - 상품 사진: `db/migrate_04.sql`로 `PRODUCTS.IMAGE_URL` 추가. `NaverCollector`가 `representativeImageUrl` → `images` → `catalogImages` 순으로 찾음. 기존 상품은 다시 수집해야 사진이 생김
   - "다시 분석": 결과 화면 → 확인 팝업 → 주소 채운 새 상품 분석 화면. `selectRecentDone`에 `REQ_SAMPLE_CNT >= 요청 수`
 
+- 11/24 오전(학교 PC):
+  - `migrate_05.sql`(최근 변화 숫자 6칸), `migrate_06.sql`(`USERS.LIMIT_RESET_DT`) 실행
+  - 결과 화면 새 배치: 숫자 3개(만족·고장·전체 별점 평균), 저울 막대, 의견 갈림, 고장 비율 막대, 최근 변화. 근거 팝업 확인
+  - 최근 변화는 11/24 이후 분석한 결과에만 있음 (예전 결과는 "다시 분석하면 보여요")
+  - 관리자 회원 관리·수집 현황 서버 연결, 화면 연결, 링크형 버튼. `admin01`이 ADMIN
+  - 학교 DB 관리자는 DBeaver에서 `UPDATE USERS SET USER_ROLE='ADMIN'`으로 지정 (집 DB도 따로 지정 필요)
+
 ### 안 됨 / 확인 못 함
+- 관리자: 권한 변경 저장, 한도 초기화, 이용 정지/풀기, 실패 요청 "다시 시도" 실제 클릭 확인 안 함
 - AI 분석 병렬화와 남은 시간 표시 ("AI 분석 진행 n / m묶음") 실행 확인 안 함
 
 ### 반응형 배율: 포기 (11/23 밤)
@@ -165,7 +181,7 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 ### 남은 작업 (우선순위 순)
 1. 크롬 실행 점검(캐시)
 2. ~~집 PC: `migrate_04.sql` 실행~~ (11/23 완료. 집 MariaDB는 `--skip-ssl` 필요)
-3. 관리자 화면 서버 연결: 회원 관리, 수집 현황
+3. ~~관리자 화면 서버 연결: 회원 관리, 수집 현황~~ (11/24 완료, 버튼 동작 확인 남음)
 4. 보고서 "법적 고려사항" 절: 원문 미보관·짧은 인용과 출처 링크·개인정보 제외로 위험 감소. 남은 위험은 부정경쟁방지법(데이터·성과물 도용)과 네이버 약관. 실서비스는 공식 허락이나 공식 API 필요. 참고 판례: 사람인-잡코리아(DB권), 야놀자-여기어때, 네이버 부동산 크롤링 항소심
 5. 발표 준비, 완료 보고서 (11/30)
 6. 시간이 남으면: 반응형 A안(배치를 창 너비에 맞게 늘리기), 크롬 HTML5 실행 점검, CSV 업로드(지금 "준비 중")
@@ -175,7 +191,9 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 
 - 대시보드와 새 상품 분석은 창이 좁으면 오른쪽이 잘림 (고정 너비 1228).
 - 로그인 `userId` 대체 확인은 실서비스용으로 안전하지 않음.
-- 회원가입, 로그인, 관리자 화면은 아직 기본 alert 창.
+- 11/24부터 로그인·회원가입·관리자 화면도 `frm_Dialog` 알림을 쓴다. 알림 뒤에 화면을 바꿀 때는 `fn_alert(msg, fnOk)`로 확인을 누른 다음에 바꾼다.
+- 넥사크로 Grid 셀 `buttoncontrol`은 테마 회색 버튼이라 모양을 못 바꿈 → 색 있는 굵은 글자 + "›" 로 쓴다.
+- 스크립트로 그린 Static 위에 숨겨 둔 컴포넌트를 띄울 때는 `set_visible(true)` 다음에 `bringToFront()` (반대 순서면 뒤에 깔림).
 - Gemini 429/503이 이어지면 요청당 최대 10번 재시도해서 분석이 길어질 수 있음.
 - **크롬으로 실행할 때:**
   - 크롬이 옛 화면 JS를 캐시로 쓸 수 있다. 시연 전 F12 → Network → Disable cache, Ctrl+Shift+R.

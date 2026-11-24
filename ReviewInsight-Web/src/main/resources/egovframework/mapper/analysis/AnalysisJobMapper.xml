@@ -27,7 +27,10 @@
 
     <!-- ===================== 요청 · 진행 ===================== -->
     <select id="countTodayRequests" parameterType="string" resultType="int">
-        SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE USER_ID = #{userId} AND REQ_DT &gt;= CURDATE()
+        <!-- 관리자가 오늘 한도를 초기화했으면 그 뒤 요청만 센다 (migrate_06) -->
+        SELECT COUNT(*) FROM ANALYSIS_HISTORY h
+         WHERE h.USER_ID = #{userId}
+           AND h.REQ_DT &gt;= GREATEST(CURDATE(), IFNULL((SELECT u.LIMIT_RESET_DT FROM USERS u WHERE u.USER_ID = h.USER_ID), CURDATE()))
     </select>
 
     <select id="countUser" parameterType="string" resultType="int">
@@ -134,10 +137,12 @@
     <insert id="insertResult" parameterType="map">
         INSERT INTO ANALYSIS_RESULTS (ANALYSIS_SEQ, STRENGTH_TXT, TRADEOFF_TXT, WARNING_TXT, POSITIVE_CNT, FAIL_CNT,
                                       FAIL_TYPE_TXT, FAIL_PERIOD_TXT, LIMIT_TXT,
-                                      FAIL_Q1_REVIEW_SEQ, FAIL_Q1_TXT, FAIL_Q2_REVIEW_SEQ, FAIL_Q2_TXT)
+                                      FAIL_Q1_REVIEW_SEQ, FAIL_Q1_TXT, FAIL_Q2_REVIEW_SEQ, FAIL_Q2_TXT,
+                                      RECENT_CNT, RECENT_POS_CNT, RECENT_FAIL_CNT, OLD_CNT, OLD_POS_CNT, OLD_FAIL_CNT)
         VALUES (#{analysisSeq}, #{strength}, #{tradeoff}, #{warning}, #{positiveCnt}, #{failCnt},
                 #{failType}, #{failPeriod}, #{limitTxt},
-                #{q1ReviewSeq}, #{q1Txt}, #{q2ReviewSeq}, #{q2Txt})
+                #{q1ReviewSeq}, #{q1Txt}, #{q2ReviewSeq}, #{q2Txt},
+                #{recentCnt}, #{recentPosCnt}, #{recentFailCnt}, #{oldCnt}, #{oldPosCnt}, #{oldFailCnt})
     </insert>
 
     <insert id="insertItem" parameterType="map" useGeneratedKeys="true" keyProperty="itemSeq" keyColumn="ITEM_SEQ">

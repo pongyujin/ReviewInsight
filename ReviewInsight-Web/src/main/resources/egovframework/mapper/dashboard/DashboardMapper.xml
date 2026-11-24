@@ -10,7 +10,8 @@
                  WHERE h.STATUS_CD = 'DONE')                                              AS PRODUCT_CNT,
                (SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE USER_ID = #{userId})          AS MY_REQ_CNT,
                (SELECT COUNT(*) FROM ANALYSIS_HISTORY
-                 WHERE USER_ID = #{userId} AND REQ_DT &gt;= CURDATE())                    AS TODAY_CNT,
+                 WHERE USER_ID = #{userId}
+                   AND REQ_DT &gt;= GREATEST(CURDATE(), IFNULL((SELECT LIMIT_RESET_DT FROM USERS WHERE USER_ID = #{userId}), CURDATE()))) AS TODAY_CNT,
                (SELECT COUNT(*) FROM ANALYSIS_HISTORY
                  WHERE USER_ID = #{userId} AND STATUS_CD NOT IN ('DONE', 'FAILED'))       AS RUNNING_CNT
     </select>

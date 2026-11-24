@@ -94,6 +94,7 @@ public class AnalysisResultSaver {
             res.put("q" + (k + 1) + "ReviewSeq", q == null ? null : seq.get(str(q.get("reviewId"))));
             res.put("q" + (k + 1) + "Txt", q == null ? null : cut(str(q.get("text")), 500));
         }
+        putTrend(res, result);
         mapper.insertResult(res);
 
         // 아쉬운 점 · 좋은 점
@@ -139,6 +140,36 @@ public class AnalysisResultSaver {
             ev.add(evidence(rs, exactSpan(contentById.getOrDefault(str(c.get("reviewId")), ""), str(c.get("failureQuote"))), cut(detail, 300)));
         }
         insertEvidence(failSeq, ev);
+    }
+
+    /**
+     * 최근 변화: 분석한 표본 리뷰를 작성일로 "최근 3개월 / 그 전" 둘로 나눠
+     * 리뷰 수 · 만족(긍정) 수 · 고장(치명) 수를 센다. 작성일 없는 리뷰는 빼고 센다.
+     * 문구(늘었어요/비슷해요)는 조회할 때 AnalysisServiceImpl 이 정한다.
+     */
+    private static void putTrend(Map<String, Object> res, Map<String, Object> result) {
+        java.util.Set<String> failIds = new java.util.HashSet<>();
+        for (Object o : list(map(result.get("summary")).get("critical"))) failIds.add(str(map(o).get("reviewId")));
+
+        java.time.LocalDate cutoff = java.time.LocalDate.now().minusMonths(3);
+        int[] recent = new int[3], old = new int[3];             // [리뷰 수, 만족 수, 고장 수]
+        for (Object o : list(result.get("reviews"))) {
+            Map<String, Object> r = map(o);
+            String at = str(r.get("reviewedAt"));
+            if (at.length() < 10) continue;
+            java.time.LocalDate d;
+            try { d = java.time.LocalDate.parse(at.substring(0, 10)); } catch (Exception e) { continue; }
+            int[] t = d.isBefore(cutoff) ? old : recent;
+            t[0]++;
+            if ("긍정".equals(r.get("sentiment"))) t[1]++;
+            if (failIds.contains(str(r.get("reviewId")))) t[2]++;
+        }
+        res.put("recentCnt", recent[0]);
+        res.put("recentPosCnt", recent[1]);
+        res.put("recentFailCnt", recent[2]);
+        res.put("oldCnt", old[0]);
+        res.put("oldPosCnt", old[1]);
+        res.put("oldFailCnt", old[2]);
     }
 
     private long insertItem(long analysisSeq, String kind, String label, int mentions, int sort,

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- 관리자 · 회원 관리 (frm_AdminMember) -->
+<mapper namespace="egovframework.ri.admin.service.AdminMapper">
+
+    <select id="selectRole" parameterType="string" resultType="string">
+        SELECT USER_ROLE FROM USERS WHERE USER_ID = #{userId} AND USE_YN = 'Y'
+    </select>
+
+    <!-- 숫자 카드 4개에 쓰는 값 -->
+    <select id="selectMemberStat" resultType="map">
+        SELECT (SELECT COUNT(*) FROM USERS WHERE USER_ID &lt;&gt; 'system')                          AS TOTAL_CNT,
+               (SELECT COUNT(*) FROM USERS WHERE USER_ID &lt;&gt; 'system' AND USER_ROLE = 'ADMIN') AS ADMIN_CNT,
+               (SELECT COUNT(*) FROM USERS WHERE USER_ID &lt;&gt; 'system' AND USE_YN = 'N')      AS STOP_CNT,
+               (SELECT COUNT(*) FROM USERS WHERE LAST_LOGIN_DT &gt;= CURDATE())   AS LOGIN_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE REQ_DT &gt;= CURDATE()) AS REQ_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE REQ_DT &gt;= CURDATE() AND REUSED_SEQ IS NOT NULL)          AS REUSE_CNT
+    </select>
+
+    <!-- 회원 목록. 오늘 요청 수는 새 분석 요청과 같은 규칙 (한도 초기화 뒤부터) -->
+    <select id="selectMembers" parameterType="string" resultType="map">
+        SELECT u.USER_ID                                                    AS USER_ID,
+               u.USER_NM                                                    AS USER_NM,
+               u.USER_ROLE                                                  AS ROLE_CD,
+               u.USE_YN                                                     AS USE_YN,
+               IFNULL(DATE_FORMAT(u.LAST_LOGIN_DT, '%Y-%m-%d %H:%i'), '')   AS LAST_LOGIN_DT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY h
+                 WHERE h.USER_ID = u.USER_ID
+                   AND h.REQ_DT &gt;= GREATEST(CURDATE(), IFNULL(u.LIMIT_RESET_DT, CURDATE()))) AS TODAY_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY h WHERE h.USER_ID = u.USER_ID)       AS TOTAL_CNT
+          FROM USERS u
+         WHERE u.USER_ID &lt;&gt; 'system'          -- seed.sql 이 만든 내부용 계정 (로그인 불가)
+        <if test="keyword != null and keyword != ''">
+           AND (u.USER_ID LIKE CONCAT('%', #{keyword}, '%')
+             OR u.USER_NM LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+         ORDER BY CASE u.USER_ROLE WHEN 'ADMIN' THEN 0 ELSE 1 END, u.USE_YN DESC, u.USER_ID
+    </select>
+
+    <update id="updateRole" parameterType="map">
+        UPDATE USERS SET USER_ROLE = #{roleCd} WHERE USER_ID = #{userId} AND USER_ROLE &lt;&gt; #{roleCd}
+    </update>
+
+    <update id="updateUseYn" parameterType="map">
+        UPDATE USERS SET USE_YN = #{useYn} WHERE USER_ID = #{userId}
+    </update>
+
+    <update id="updateLimitReset" parameterType="string">
+        UPDATE USERS SET LIMIT_RESET_DT = NOW() WHERE USER_ID = #{userId}
+    </update>
+
+    <!-- ===================== 수집 현황 (frm_AdminCollect) ===================== -->
+
+    <!-- 숫자 카드: 최근 24시간 기준. 진행 중은 시간과 상관없이 지금 돌고 있는 것 -->
+    <select id="selectCollectStat" resultType="map">
+        SELECT (SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE REQ_DT &gt;= NOW() - INTERVAL 1 DAY)  AS REQ_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE REQ_DT &gt;= NOW() - INTERVAL 1 DAY AND REUSED_SEQ IS NOT NULL)          AS REUSE_CNT,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY WHERE STATUS_CD NOT IN ('DONE', 'FAILED')) AS RUN_CNT,
+               (SELECT IFNULL(MAX(STEP_TXT), '') FROM ANALYSIS_HISTORY
+                 WHERE STATUS_CD NOT IN ('DONE', 'FAILED'))                                     AS RUN_STEP,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE REQ_DT &gt;= NOW() - INTERVAL 1 DAY AND STATUS_CD = 'FAILED')            AS FAIL_CNT,
+               (SELECT ROUND(AVG(TIMESTAMPDIFF(SECOND, REQ_DT, DONE_DT))) FROM ANALYSIS_HISTORY
+                 WHERE REQ_DT &gt;= NOW() - INTERVAL 1 DAY AND STATUS_CD = 'DONE'
+                   AND REUSED_SEQ IS NULL AND DONE_DT IS NOT NULL)                              AS AVG_SEC,
+               (SELECT COUNT(*) FROM ANALYSIS_HISTORY
+                 WHERE REQ_DT &gt;= NOW() - INTERVAL 1 DAY AND STATUS_CD = 'DONE' AND REUSED_SEQ IS NULL) AS DONE_CNT
+    </select>
+
+    <!-- 오늘 수집·AI 사용량 (재사용 요청은 수집·AI 를 안 쓰므로 제외) -->
+    <select id="selectTodayUse" resultType="map">
+        SELECT IFNULL(SUM(COLLECTED_CNT), 0)    AS COLLECTED,
+               IFNULL(SUM(VALID_CNT), 0)        AS VALID,
+               IFNULL(SUM(EXCL_SPONSOR_CNT), 0) AS SPONSOR,
+               IFNULL(SUM(EXCL_NO_TEXT_CNT), 0) AS NO_TEXT,
+               IFNULL(SUM(AI_CALL_DONE), 0)     AS AI_CALLS,
+               COUNT(*)                         AS JOB_CNT
+          FROM ANALYSIS_HISTORY
+         WHERE REQ_DT &gt;= CURDATE() AND REUSED_SEQ IS NULL
+    </select>
+
+    <!-- 요청 목록: 최근 24시간 + 지금 진행 중. filter = ALL / RUN / FAIL -->
+    <select id="selectJobs" parameterType="string" resultType="map">
+        SELECT h.ANALYSIS_SEQ                                     AS ANALYSIS_SEQ,
+               DATE_FORMAT(h.REQ_DT, '%m.%d %H:%i')               AS REQ_TIME,
+               p.PRODUCT_NM                                       AS PRODUCT_NM,
+               p.MALL_PRODUCT_ID                                  AS MALL_PRODUCT_ID,
+               p.PRODUCT_URL                                      AS PRODUCT_URL,
+               h.USER_ID                                          AS USER_ID,
+               IFNULL(h.REQ_SAMPLE_CNT, 100)                      AS REQ_SAMPLE_CNT,
+               h.STATUS_CD                                        AS STATUS_CD,
+               h.PROGRESS_PCT                                     AS PROGRESS_PCT,
+               IFNULL(h.STEP_TXT, '')                             AS STEP_TXT,
+               IFNULL(h.ERROR_MSG, '')                            AS ERROR_MSG,
+               IFNULL(h.REUSED_SEQ, 0)                            AS REUSED_SEQ,
+               IFNULL(DATE_FORMAT(rh.DONE_DT, '%m.%d'), '')        AS REUSED_DT,
+               IFNULL(h.COLLECTED_CNT, -1)                        AS COLLECTED_CNT,
+               IFNULL(h.VALID_CNT, -1)                            AS VALID_CNT,
+               IFNULL(h.SAMPLE_CNT, -1)                           AS SAMPLE_CNT,
+               h.AI_CALL_DONE                                     AS AI_CALL_DONE,
+               IFNULL(h.AI_CALL_TOTAL, 0)                         AS AI_CALL_TOTAL,
+               IFNULL(TIMESTAMPDIFF(SECOND, h.REQ_DT, h.DONE_DT), -1) AS ELAPSED_SEC
+          FROM ANALYSIS_HISTORY h
+          JOIN PRODUCTS p              ON p.PRODUCT_SEQ   = h.PRODUCT_SEQ
+          LEFT JOIN ANALYSIS_HISTORY rh ON rh.ANALYSIS_SEQ = h.REUSED_SEQ
+         WHERE (h.REQ_DT &gt;= NOW() - INTERVAL 1 DAY OR h.STATUS_CD NOT IN ('DONE', 'FAILED'))
+        <choose>
+            <when test="filter == 'RUN'">  AND h.STATUS_CD NOT IN ('DONE', 'FAILED')</when>
+            <when test="filter == 'FAIL'"> AND h.STATUS_CD = 'FAILED'</when>
+        </choose>
+         ORDER BY h.ANALYSIS_SEQ DESC
+         LIMIT 50
+    </select>
+
+    <!-- 다시 시도할 요청의 주소·리뷰 수 -->
+    <select id="selectJobForRetry" parameterType="long" resultType="map">
+        SELECT h.STATUS_CD, p.PRODUCT_URL, IFNULL(h.REQ_SAMPLE_CNT, 100) AS REQ_SAMPLE_CNT
+          FROM ANALYSIS_HISTORY h JOIN PRODUCTS p ON p.PRODUCT_SEQ = h.PRODUCT_SEQ
+         WHERE h.ANALYSIS_SEQ = #{analysisSeq}
+    </select>
+</mapper>
