@@ -89,7 +89,6 @@
             </Format>
           </Formats>
         </Grid>
-        <Static id="sta_CsvNote" text="CSV로 리뷰 등록은 준비 중이에요. 리뷰 원문을 보관하지 않는 원칙에 맞춰 시연 범위에서 뺐어요." left="28" top="914" width="1172" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
       </Layout>
     </Layouts>
     <Objects>

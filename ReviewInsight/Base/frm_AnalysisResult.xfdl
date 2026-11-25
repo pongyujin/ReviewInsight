@@ -580,6 +580,8 @@ this.fn_popVisible = function(v)
     var sy = 0;
     try { if (v && this.vscrollbar) sy = this.vscrollbar.pos || 0; } catch (ex) { sy = 0; }
     // 순서 중요: 먼저 보이게 한 뒤 맨 앞으로 (숨은 상태에서는 앞으로 안 올라가서 흰 카드 뒤에 깔림)
+    // 덮개는 디자인 크기(1228×860)가 아니라 지금 화면 전체를 덮게 (넓은·높은 창에서 뒤가 눌리지 않게)
+    if (v) this.sta_PopDim.move(0, sy, this.getOffsetWidth(), this.getOffsetHeight());
     var order = ["sta_PopDim", "sta_PopBox", "sta_PopTitle", "sta_PopSub", "btn_PopLink", "btn_PopClose", "grd_Pop"];
     for (var i = 0; i < order.length; i++) {
         var c = this[order[i]];

@@ -61,10 +61,6 @@
         <Static id="sta_CntBg3" left="595" top="646" width="169" height="80" background="#FFFFFF" border="0px none" borderRadius="12px"/>
         <Static id="sta_CntLbl3" text="" left="609" top="660" width="140" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
         <Static id="sta_CntVal3" text="" left="609" top="684" width="140" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_CsvBg" left="28" top="768" width="760" height="84" background="transparent" border="1px dashed #C9C9CD" borderRadius="16px"/>
-        <Static id="sta_CsvTitle" text="자동 수집이 안 될 때" left="52" top="786" width="300" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Static id="sta_CsvDesc" text="관리자가 리뷰 CSV 파일을 등록하면 같은 방식으로 분석해요." left="52" top="810" width="520" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#4A4A4A" textAlign="left"/>
-        <Button id="btn_CsvReq" text="CSV 등록 요청" left="616" top="788" width="148" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" background="#FFFFFF" border="1px solid #1C1C1C" borderRadius="8px" onclick="btn_CsvReq_onclick" taborder="4"/>
         <Static id="sta_HistBg" left="808" top="152" width="392" height="520" background="#F9F9FA" border="0px none" borderRadius="16px"/>
         <Static id="sta_HistTitle" text="내 분석 요청" left="832" top="172" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Grid id="grd_Hist" taborder="5" left="832" top="204" width="344" height="400" binddataset="ds_Hist" background="transparent" border="0px none" selecttype="row" scrollbartype="none auto" oncelldblclick="grd_Hist_oncelldblclick">
@@ -351,12 +347,6 @@ this.btn_Analyze_onclick = function(obj, e)
     this.transaction("requestAnalysis", "svcUrl::analysis/requestAnalysis.do",
                      "ds_AnalyzeIn=ds_AnalyzeIn", "ds_Request=ds_Request",
                      "userId=" + nexacro.wrapQuote(app.gv_userId || ""), "fn_callback");
-};
-
-/* 자동 수집 실패 시 관리자에게 CSV 등록 요청 (아직 서버 없음) */
-this.btn_CsvReq_onclick = function(obj, e)
-{
-    this.alert("준비 중인 기능이에요.");
 };
 
 /* 내 분석 요청 더블클릭: 완료면 결과 화면, 아니면 그 요청의 진행 상태 보기 */

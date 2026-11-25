@@ -42,6 +42,9 @@ public class AnalysisController {
             String productId = NexacroRequest.parse(request).param("productId");
             out.dataset("ds_Screen", List.of(analysisService.selectScreen(productId)));
             out.dataset("ds_Item", analysisService.selectItems(productId));
+        } catch (NumberFormatException e) {                // IllegalArgumentException 이지만 메시지에 입력값이 들어 있음
+            e.printStackTrace();
+            out.error("분석 결과를 불러오지 못했어요.");
         } catch (IllegalStateException | IllegalArgumentException e) {
             out.error(e.getMessage());                     // "이 상품의 분석 결과가 아직 없어요." 같은 안내 문구
         } catch (Exception e) {
@@ -82,6 +85,9 @@ public class AnalysisController {
             out.dataset("ds_Evid",
                     List.of("ITEM_KEY", "RATING", "REVIEWED_AT", "CONTENT", "QUOTE", "DECO"), List.of("RATING"),
                     analysisService.selectEvidence(req.param("productId"), req.param("itemKey")));
+        } catch (NumberFormatException e) {
+            e.printStackTrace();
+            out.error("근거 리뷰를 불러오지 못했어요.");
         } catch (IllegalStateException | IllegalArgumentException e) {
             out.error(e.getMessage());                     // "항목 값이 올바르지 않아요." 같은 안내 문구
         } catch (Exception e) {
