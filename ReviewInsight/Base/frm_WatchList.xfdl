@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_WatchList" width="1228" height="1300" titletext="비교 목록" background="#FFFFFF" scrollbartype="none auto" onload="frm_WatchList_onload">
+  <Form id="frm_WatchList" width="1228" height="1300" titletext="비교 목록" background="#FFFFFF" scrollbartype="none auto" onload="frm_WatchList_onload" onsize="frm_WatchList_onsize">
     <Layouts>
       <Layout width="1228" height="1300">
         <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -123,8 +123,26 @@
 
 this.drawnIds = [];
 
+/* 창이 1228보다 넓으면 내용을 가운데로 (넥사크로 24에는 PC 화면 배율 기능이 없음).
+ * 이미 옮긴 만큼(centerX)을 빼고 옮기므로 여러 번 불러도 된다.
+ * 스크립트로 새로 만드는 칩은 fn_drawChips 에서 x 에 centerX 를 더한다. */
+this.centerX = 0;
+this.fn_center = function()
+{
+    var dx = Math.max(0, Math.floor((this.getOffsetWidth() - 1228) / 2));
+    var d = dx - this.centerX;
+    if (d == 0) return;
+    for (var i = 0; i < this.components.length; i++) {
+        var c = this.components[i], l = parseInt(c.left);
+        if (!isNaN(l)) c.set_left(l + d);
+    }
+    this.centerX = dx;
+};
+this.frm_WatchList_onsize = function(obj, e) { this.fn_center(); };
+
 this.frm_WatchList_onload = function(obj, e)
 {
+    this.fn_center();
     // 다른 화면에서 넘어왔을 때 왼쪽 메뉴 선택 표시 맞추기
     var left = nexacro.getApplication().mainframe.HFrameSet00.LeftFrame.form;
     if (left && left.fn_syncMenu) left.fn_syncMenu("frm_WatchList");
@@ -313,7 +331,7 @@ this.fn_drawChips = function(prefix, left, top, texts, borderColor)
         var w = t.length * 12 + 24;
         if (x + w > left + 528) break;            // 카드 밖으로 나가면 그만
         var id = "sta_Chip" + prefix + "_" + i;
-        var chip = new Static(id, x, top, w, 28, null, null);
+        var chip = new Static(id, x + this.centerX, top, w, 28, null, null);   // 가운데 정렬로 옮긴 만큼 더함
         this.addChild(id, chip);
         chip.set_text(t);
         chip.set_textAlign("center");

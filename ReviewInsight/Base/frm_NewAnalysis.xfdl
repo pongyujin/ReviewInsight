@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_NewAnalysis" width="1228" height="1100" titletext="새 상품 분석" background="#FFFFFF" onload="frm_NewAnalysis_onload" onclose="frm_NewAnalysis_onclose" ontimer="frm_NewAnalysis_ontimer">
+  <Form id="frm_NewAnalysis" width="1228" height="1100" titletext="새 상품 분석" background="#FFFFFF" onload="frm_NewAnalysis_onload" onsize="frm_NewAnalysis_onsize" onclose="frm_NewAnalysis_onclose" ontimer="frm_NewAnalysis_ontimer">
     <Layouts>
       <Layout width="1228" height="1100">
         <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -166,8 +166,25 @@ this.STATUS_TEXT = {
 /* ------------------------------------------------------------------
  * 화면 로드 / 닫기
  * ------------------------------------------------------------------ */
+/* 창이 1228보다 넓으면 내용을 가운데로 (넥사크로 24에는 PC 화면 배율 기능이 없음).
+ * 이미 옮긴 만큼(centerX)을 빼고 옮기므로 여러 번 불러도 된다. */
+this.centerX = 0;
+this.fn_center = function()
+{
+    var dx = Math.max(0, Math.floor((this.getOffsetWidth() - 1228) / 2));
+    var d = dx - this.centerX;
+    if (d == 0) return;
+    for (var i = 0; i < this.components.length; i++) {
+        var c = this.components[i], l = parseInt(c.left);
+        if (!isNaN(l)) c.set_left(l + d);
+    }
+    this.centerX = dx;
+};
+this.frm_NewAnalysis_onsize = function(obj, e) { this.fn_center(); };
+
 this.frm_NewAnalysis_onload = function(obj, e)
 {
+    this.fn_center();
     // 대시보드에서 URL 을 넣고 넘어온 경우: 주소를 채우고 리뷰 수만 고르게
     var app = nexacro.getApplication();
     if (app.gv_newUrl) {

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_AnalysisResult" width="1228" height="860" titletext="AI 분석 결과" background="#FFFFFF" scrollbartype="none auto" onload="frm_AnalysisResult_onload">
+  <Form id="frm_AnalysisResult" width="1228" height="860" titletext="AI 분석 결과" background="#FFFFFF" scrollbartype="none auto" onload="frm_AnalysisResult_onload" onsize="frm_AnalysisResult_onsize">
     <Layouts>
       <Layout width="1228" height="860">
         <!-- ========== 상단: 경로 + 상품명 + 버튼 ========== -->
@@ -132,8 +132,26 @@ this.productId = "";
 /* ------------------------------------------------------------------
  * 화면 로드
  * ------------------------------------------------------------------ */
+/* 창이 1228보다 넓으면 내용을 가운데로 (넥사크로 24에는 PC 화면 배율 기능이 없음).
+ * 이미 옮긴 만큼(centerX)을 빼고 옮기므로 여러 번 불러도 된다.
+ * 스크립트로 새로 만드는 Static 은 fn_addStatic 에서 x 에 centerX 를 더한다. */
+this.centerX = 0;
+this.fn_center = function()
+{
+    var dx = Math.max(0, Math.floor((this.getOffsetWidth() - 1228) / 2));
+    var d = dx - this.centerX;
+    if (d == 0) return;
+    for (var i = 0; i < this.components.length; i++) {
+        var c = this.components[i], l = parseInt(c.left);
+        if (!isNaN(l)) c.set_left(l + d);
+    }
+    this.centerX = dx;
+};
+this.frm_AnalysisResult_onsize = function(obj, e) { this.fn_center(); };
+
 this.frm_AnalysisResult_onload = function(obj, e)
 {
+    this.fn_center();
     var app = nexacro.getApplication();
     this.productId = app.gv_productId || "8658187977";   // 없으면 테스트 상품(미닉스)
     this.fn_search();
@@ -619,7 +637,7 @@ this.fn_esc = function(s)
 
 this.fn_addStatic = function(id, l, t, w, h)
 {
-    var obj = new Static(id, l, t, w, h, null, null);
+    var obj = new Static(id, l + this.centerX, t, w, h, null, null);   // 가운데 정렬로 옮긴 만큼 더함
     this.addChild(id, obj);
     obj.set_color("#1C1C1C");
     obj.set_font('normal 13px/normal "Pretendard"');
