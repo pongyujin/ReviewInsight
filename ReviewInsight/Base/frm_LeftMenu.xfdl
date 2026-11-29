@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_LeftMenu" width="212" height="900" titletext="왼쪽 메뉴" background="#FFFFFF" scrollbartype="none none" onload="frm_LeftMenu_onload">
+  <Form id="frm_LeftMenu" width="212" height="900" titletext="왼쪽 메뉴" background="#FFFFFF" scrollbartype="none none" onload="frm_LeftMenu_onload" onsize="frm_LeftMenu_onsize">
     <Layouts>
       <Layout width="212" height="900">
         <Static id="sta_Line" left="211" top="0" width="1" height="900" background="#EDEDED" border="0px none" borderRadius="0px"/>
@@ -48,7 +48,22 @@ this.frm_LeftMenu_onload = function(obj, e)
 {
     this.fn_setSelected(this.btn_Dash);
     this.fn_applyRole();
+    this.fn_placeBottom();
 };
+
+/* 창 높이에 맞춰 아래쪽(이름·로그아웃)을 바닥에 붙인다.
+ * 디자인은 높이 900 기준이라 낮은 화면(노트북 768 등)에서는 로그아웃이 안 보였다.
+ * 메뉴 버튼(맨 아래 내 계정 388+40)과 겹치지 않게 최소 위치를 둔다. */
+this.fn_placeBottom = function()
+{
+    var h = this.getOffsetHeight();
+    var top = Math.max(440, h - 64);         // 900 이면 836 (원래 위치)
+    this.sta_UserLine.set_top(top);
+    this.sta_UserNm.set_top(top + 16);
+    this.btn_Logout.set_top(top + 16);
+    this.sta_Line.set_height(Math.max(h, 900));
+};
+this.frm_LeftMenu_onsize = function(obj, e) { this.fn_placeBottom(); };
 
 /* 로그인한 회원 권한에 맞게 메뉴 정리 (로그인 화면에서 성공 후 호출)
  *  - 관리자(ADMIN): 관리자 메뉴 보이기

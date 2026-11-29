@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_NewAnalysis" width="1228" height="1100" titletext="새 상품 분석" background="#FFFFFF" onload="frm_NewAnalysis_onload" onsize="frm_NewAnalysis_onsize" onclose="frm_NewAnalysis_onclose" ontimer="frm_NewAnalysis_ontimer">
+  <Form id="frm_NewAnalysis" scrollbartype="auto auto" width="1228" height="1100" titletext="새 상품 분석" background="#FFFFFF" onload="frm_NewAnalysis_onload" onsize="frm_NewAnalysis_onsize" onclose="frm_NewAnalysis_onclose" ontimer="frm_NewAnalysis_ontimer">
     <Layouts>
       <Layout width="1228" height="1100">
         <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -63,12 +63,12 @@
         <Static id="sta_CntVal3" text="" left="609" top="684" width="140" height="28" font="bold 20px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
         <Static id="sta_HistBg" left="808" top="152" width="392" height="520" background="#F9F9FA" border="0px none" borderRadius="16px"/>
         <Static id="sta_HistTitle" text="내 분석 요청" left="832" top="172" width="200" height="20" font="bold 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left"/>
-        <Grid id="grd_Hist" taborder="5" left="832" top="204" width="344" height="400" binddataset="ds_Hist" background="transparent" border="0px none" selecttype="row" scrollbartype="none auto" oncelldblclick="grd_Hist_oncelldblclick">
+        <Grid id="grd_Hist" taborder="5" left="832" top="204" width="344" height="400" binddataset="ds_Hist" background="transparent" border="0px none" selecttype="row" scrollbartype="none auto" autofittype="col" oncelldblclick="grd_Hist_oncelldblclick">
           <Formats>
             <Format id="default">
-              <Columns><Column size="244"/><Column size="100"/></Columns>
+              <Columns><Column size="250"/><Column size="80"/></Columns>
               <Rows><Row size="30"/><Row size="34"/></Rows>
-              <Band id="body"><Cell row="0" text="bind:PRODUCT_NM" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" background="transparent" border="0px none"/><Cell row="1" text="bind:REQ_TIME" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/><Cell col="1" rowspan="2" text="bind:STATE" color="expr:STATE=='완료'?'#146C3E':STATE=='진행 중'?'#0B4F75':STATE=='실패'?'#9B1C1C':'#3A3A3A'" font="bold 12px/normal &quot;Pretendard&quot;" textAlign="right" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/></Band>
+              <Band id="body"><Cell row="0" text="bind:PRODUCT_NM" color="#1C1C1C" font="bold 13px/normal &quot;Pretendard&quot;" textAlign="left" background="transparent" border="0px none"/><Cell row="1" text="bind:REQ_TIME" color="#6B6B6B" font="normal 12px/normal &quot;Pretendard&quot;" textAlign="left" verticalAlign="top" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/><Cell col="1" rowspan="2" text="bind:STATE" color="expr:STATE=='완료'?'#146C3E':STATE=='진행 중'?'#0B4F75':STATE=='실패'?'#9B1C1C':'#3A3A3A'" font="bold 12px/normal &quot;Pretendard&quot;" textAlign="right" padding="0px 8px 0px 0px" background="transparent" border="0px none, 0px none, 1px solid #E8E8EA"/></Band>
             </Format>
           </Formats>
         </Grid>
@@ -139,6 +139,7 @@
 this.POLL_TIMER_ID = 1;      // 상태 새로고침 타이머 번호
 this.POLL_INTERVAL = 3000;   // 3초마다
 this.reqId = "";             // 지금 보고 있는 요청 번호 (빈 값이면 가장 최근 요청)
+this.pollFail = 0;           // 진행 상태 조회가 연속으로 실패한 횟수
 this.lastStatus = "";        // 직전 상태 (끝나는 순간을 알아채려고)
 
 // 단계 종류별 색 (완료 / 진행 중 / 대기)
@@ -212,10 +213,20 @@ this.fn_searchStatus = function()
 this.fn_callback = function(svcId, errorCode, errorMsg)
 {
     if (errorCode < 0) {
+        // 진행 상태 새로고침은 분석과 상관없이 잠깐 실패할 수 있다(통신 끊김·서버 바쁨).
+        // 분석은 서버에서 계속 돌고 있으니 5번 연속 실패할 때까지는 알리지 않고 다시 시도한다.
+        if (svcId == "selectStatus" && this.reqId != "" && ++this.pollFail < 5) {
+            trace("[frm_NewAnalysis] 진행 상태 조회 실패 " + this.pollFail + "번째: " + errorCode + " " + errorMsg);
+            this.setTimer(this.POLL_TIMER_ID, this.POLL_INTERVAL);
+            return;
+        }
+        this.pollFail = 0;
         this.killTimer(this.POLL_TIMER_ID);
-        this.alert(errorMsg || "서버 요청 중 오류가 발생했어요.");
+        this.alert((errorMsg || "서버 요청 중 오류가 발생했어요.")
+                   + (svcId == "selectStatus" ? "\n분석은 서버에서 계속 진행될 수 있어요. 잠시 뒤 이 화면을 다시 열어 확인해 주세요." : ""));
         return;
     }
+    if (svcId == "selectStatus") this.pollFail = 0;
     switch (svcId) {
         case "requestAnalysis":   // 접수됨 → 그 요청을 보면서 3초마다 새로고침
             this.reqId = this.ds_Request.getColumn(0, "REQ_ID");

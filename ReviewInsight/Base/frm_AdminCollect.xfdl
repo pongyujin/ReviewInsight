@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_AdminCollect" width="1228" height="960" titletext="수집 현황" background="#FFFFFF" onload="frm_AdminCollect_onload" onsize="frm_AdminCollect_onsize" ontimer="frm_AdminCollect_ontimer" scrolltype="vertical">
+  <Form id="frm_AdminCollect" scrollbartype="auto auto" width="1228" height="960" titletext="수집 현황" background="#FFFFFF" onload="frm_AdminCollect_onload" onsize="frm_AdminCollect_onsize" ontimer="frm_AdminCollect_ontimer" scrolltype="vertical">
     <Layouts>
       <Layout width="1228" height="960">
         <Static id="sta_Path1" text="관리자" left="28" top="22" width="50" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>

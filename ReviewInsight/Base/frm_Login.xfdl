@@ -3,7 +3,7 @@
   <Form id="frm_Login" width="1440" height="900" titletext="로그인" background="#F9F9FA" onload="frm_Login_onload" onsize="frm_Login_onsize" scrolltype="vertical">
     <Layouts>
       <Layout width="1440" height="900">
-        <Div id="div_Card" taborder="0" left="520" top="120" width="400" height="520" background="transparent" border="0px none">
+        <Div id="div_Card" taborder="0" left="520" top="120" width="400" height="540" background="transparent" border="0px none">
           <Layouts>
             <Layout>
               <Static id="sta_LogoMark" text="R" left="0" top="0" width="28" height="28" font="bold 13px/normal &quot;Pretendard&quot;" color="#FFFFFF" textAlign="center" background="#1C1C1C" borderRadius="8px" border="0px none"/>
@@ -18,9 +18,9 @@
               <Button id="btn_Login" text="로그인" left="32" top="310" width="336" height="44" font="bold 14px/normal &quot;Pretendard&quot;" color="#FFFFFF" background="#1C1C1C" border="0px none" borderRadius="8px" taborder="2"/>
               <Static id="sta_NoAcct" text="계정이 없나요?" left="72" top="376" width="150" height="20" font="normal 13px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="right"/>
               <Static id="sta_GoSignup" text="회원가입" left="230" top="376" width="80" height="20" font="bold 13px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" cursor="pointer"/>
-              <Static id="sta_DemoBg" text="" left="0" top="452" width="400" height="64" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" background="#E3F5FF" borderRadius="12px" border="0px none"/>
+              <Static id="sta_DemoBg" text="" left="0" top="452" width="400" height="84" font="normal 14px/normal &quot;Pretendard&quot;" color="#1C1C1C" textAlign="left" background="#E3F5FF" borderRadius="12px" border="0px none"/>
               <Static id="sta_DemoTitle" text="시연용 계정" left="16" top="464" width="360" height="18" font="bold 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
-              <Static id="sta_DemoTxt" text="일반 demo01 / 관리자 admin01 · 비밀번호는 발표 자료 참고" left="16" top="484" width="370" height="18" font="normal 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
+              <Static id="sta_DemoTxt" text="아이디 : user01, user02(오늘 한도 다 씀), admin01(관리자)&#10;비밀번호 : 셋 다 demo1234" left="16" top="484" width="370" height="38" wordWrap="char" verticalAlign="top" font="normal 12px/normal &quot;Pretendard&quot;" color="#0B4F75" textAlign="left"/>
             </Layout>
           </Layouts>
         </Div>

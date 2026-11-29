@@ -140,6 +140,11 @@ public class AnalysisServiceImpl implements AnalysisService {
         } else if (itemKey != null && itemKey.indexOf(':') > 0) {
             kind = itemKey.substring(0, itemKey.indexOf(':'));
             label = itemKey.substring(itemKey.indexOf(':') + 1);
+            // 화면이 encodeURIComponent 로 보낸 이름 되돌리기 (%EB%86%92... → 높은 가격). '+' 는 화면에서 %2B 로 온다
+            if (label.indexOf('%') >= 0) {
+                try { label = java.net.URLDecoder.decode(label, java.nio.charset.StandardCharsets.UTF_8); }
+                catch (IllegalArgumentException e) { throw new IllegalArgumentException("항목 값이 올바르지 않아요."); }
+            }
         } else {
             throw new IllegalArgumentException("항목 값이 올바르지 않아요.");
         }

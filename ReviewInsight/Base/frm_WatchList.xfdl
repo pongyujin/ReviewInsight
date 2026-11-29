@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_WatchList" width="1228" height="1300" titletext="비교 목록" background="#FFFFFF" scrollbartype="none auto" onload="frm_WatchList_onload" onsize="frm_WatchList_onsize">
+  <Form id="frm_WatchList" width="1228" height="1300" titletext="비교 목록" background="#FFFFFF" scrollbartype="auto auto" onload="frm_WatchList_onload" onsize="frm_WatchList_onsize">
     <Layouts>
       <Layout width="1228" height="1300">
         <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>

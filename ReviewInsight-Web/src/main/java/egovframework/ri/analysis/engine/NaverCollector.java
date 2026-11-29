@@ -82,6 +82,11 @@ public class NaverCollector {
             String status = String.valueOf(run.get("status"));
             if (!"SUCCEEDED".equals(status) && !"TIMED-OUT".equals(status))
                 throw new IllegalStateException("리뷰 수집이 실패했어요 (Apify " + status + ")");
+            // 액터 무료 실행 횟수(25번)를 다 쓰면 실행은 "성공"인데 리뷰 없이 안내 문구만 남긴다
+            String sm = str(run.get("statusMessage"));
+            if (sm.contains("Free plan") || sm.contains("Upgrade your plan"))
+                throw new IllegalStateException("리뷰 수집 서비스(Apify) 액터의 무료 실행 횟수를 다 써서 새 상품을 수집할 수 없어요. "
+                        + "이미 분석한 상품은 결과를 볼 수 있어요.");
 
             // 상품 정보 (기본 데이터셋 첫 행)
             List<Object> prod = Json.list(Json.parse(get("/datasets/" + run.get("defaultDatasetId") + "/items?clean=true&limit=1"
@@ -105,9 +110,18 @@ public class NaverCollector {
             }
 
             // 리뷰 데이터셋 찾기
+            // 액터가 리뷰를 하나도 못 받으면 리뷰 데이터셋 목록(__STORAGE_ALIASES_MAPPING)을 만들지 않아 404 가 온다.
+            // 그때는 이 정렬은 리뷰 0개로 보고 넘어간다 (둘 다 0개면 runJob 이 "리뷰를 하나도 받지 못했어요"로 끝냄)
             String reviewsDs = null;
-            Object alias = Json.map(Json.parse(get("/key-value-stores/" + run.get("defaultKeyValueStoreId")
-                    + "/records/__STORAGE_ALIASES_MAPPING"))).entrySet().stream()
+            String aliasJson;
+            try {
+                aliasJson = get("/key-value-stores/" + run.get("defaultKeyValueStoreId") + "/records/__STORAGE_ALIASES_MAPPING");
+            } catch (IllegalStateException e) {
+                if (!String.valueOf(e.getMessage()).contains("HTTP 404")) throw e;
+                System.out.println("[NaverCollector] " + label(sort) + ": 리뷰 데이터셋 없음 (액터가 리뷰를 못 받음) run=" + run.get("id"));
+                aliasJson = "{}";
+            }
+            Object alias = Json.map(Json.parse(aliasJson)).entrySet().stream()
                     .filter(e -> e.getKey().startsWith("Dataset,reviews")).map(Map.Entry::getValue).findFirst().orElse(null);
             if (alias != null) reviewsDs = String.valueOf(alias);
             if (reviewsDs == null) { if (onRun != null) onRun.run(); continue; }

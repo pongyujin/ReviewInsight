@@ -118,7 +118,7 @@ public class AnalysisJobService {
                 int done = runs.incrementAndGet();
                 update(seq, null, 5 + 10 * done, "Apify로 네이버 리뷰 수집 (" + done + " / 2)", null);
             });
-            if (col.reviews.isEmpty()) throw new IllegalStateException("리뷰를 하나도 받지 못했어요. 주소를 확인하거나 잠시 후 다시 시도해 주세요.");
+            if (col.reviews.isEmpty()) throw new IllegalStateException("이 상품은 리뷰를 하나도 받지 못했어요. 리뷰가 없거나 수집이 막힌 상품일 수 있어요. 다른 상품으로 해 주세요.");
 
             Map<String, Object> pu = new HashMap<>();
             pu.put("productSeq", productSeq);

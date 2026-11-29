@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FDL version="2.1">
-  <Form id="frm_Dashboard" width="1228" height="920" titletext="대시보드" background="#FFFFFF" onload="frm_Dashboard_onload" onsize="frm_Dashboard_onsize">
+  <Form id="frm_Dashboard" scrollbartype="auto auto" width="1228" height="920" titletext="대시보드" background="#FFFFFF" onload="frm_Dashboard_onload" onsize="frm_Dashboard_onsize">
     <Layouts>
       <Layout width="1228" height="920">
         <Static id="sta_Path1" text="분석" left="28" top="22" width="36" height="20" font="normal 14px/normal &quot;Pretendard&quot;" color="#6B6B6B" textAlign="left"/>
@@ -262,7 +262,10 @@ this.fn_drawCards = function()
         this["img_Card" + i].set_visible(img != "");
         this["sta_CardNoImg" + i].set_visible(img == "");
 
-        this["sta_CardNm" + i].set_text(ds.getColumn(i, "PRODUCT_NM") || "");
+        // 상품명은 두 줄까지만 (세 줄째가 반쯤 잘려 보이던 문제). 전체 이름은 마우스를 올리면 보임
+        var nm = ds.getColumn(i, "PRODUCT_NM") || "";
+        this["sta_CardNm" + i].set_text(this.fn_cutName(nm, 23));
+        this["sta_CardNm" + i].set_tooltiptext(nm);
         this["sta_CardDt" + i].set_text(dt.length >= 10 ? dt.substr(5) : dt);    // 2026.11.22 → 11.22
         this["sta_CardPos" + i].set_text("만족 " + pos + " / " + valid + "개");
         if (label == "") {
@@ -284,6 +287,17 @@ this.fn_barW = function(n, total)
 };
 
 /* 카드 누르기 → 그 상품의 분석 결과 (컴포넌트 이름 끝 숫자가 카드 번호) */
+/* 글자 폭을 대략 세어(한글 1, 영문·숫자·기호 0.55) max 를 넘으면 자르고 … 를 붙인다 */
+this.fn_cutName = function(s, max)
+{
+    var w = 0;
+    for (var k = 0; k < s.length; k++) {
+        w += (s.charCodeAt(k) < 128) ? 0.55 : 1;
+        if (w > max) return s.substr(0, k) + "…";
+    }
+    return s;
+};
+
 this.fn_cardClick = function(obj, e)
 {
     var i = nexacro.toNumber(obj.name.substr(obj.name.length - 1));
