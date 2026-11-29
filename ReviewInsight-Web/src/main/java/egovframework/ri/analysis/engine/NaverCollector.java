@@ -38,7 +38,7 @@ public class NaverCollector {
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(20)).build();
 
     public NaverCollector() {
-        token = System.getenv("APIFY_TOKEN");
+        token = egovframework.ri.cmmn.ApiKeys.get("APIFY_TOKEN");
         if (token == null || token.isBlank())
             throw new IllegalStateException("서버 환경변수 APIFY_TOKEN 이 없어요.");
     }

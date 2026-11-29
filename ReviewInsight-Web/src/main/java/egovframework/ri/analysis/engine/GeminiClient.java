@@ -28,7 +28,7 @@ public class GeminiClient {
 
     /** maxTry: 화면이 답을 기다리는 호출(AI에게 물어보기)은 적게 잡아 오래 매달리지 않게 */
     public GeminiClient(Runnable onCall, int maxTry) {
-        this.key = System.getenv("GEMINI_API_KEY");
+        this.key = egovframework.ri.cmmn.ApiKeys.get("GEMINI_API_KEY");
         if (key == null || key.isBlank())
             throw new IllegalStateException("서버 환경변수 GEMINI_API_KEY 가 없어요.");
         this.onCall = onCall;

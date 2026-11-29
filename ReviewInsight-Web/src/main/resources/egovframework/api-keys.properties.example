@@ -1,0 +1,5 @@
+# 이 파일을 복사해 api-keys.properties 로 이름을 바꾸고 값을 넣으면
+# Tomcat 환경 변수 없이도 새 상품 분석·AI에게 물어보기가 동작한다.
+# (환경 변수가 있으면 환경 변수가 먼저)
+GEMINI_API_KEY=
+APIFY_TOKEN=
