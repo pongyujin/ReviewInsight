@@ -29,7 +29,7 @@
 | DB | MariaDB + MyBatis (DB 이름 `review_insight`) |
 | AI | Gemini API, 모델 `gemini-3.5-flash-lite` |
 | 리뷰 수집 | Apify 액터 `zen-studio~naver-product-detail-scraper` (1회 상한 `maxTotalChargeUsd=0.6`) |
-| 코드 관리 | GitHub 비공개 저장소 `pongyujin/reviewinsight`, GitHub Desktop |
+| 코드 관리 | GitHub 공개 저장소 `pongyujin/reviewinsight`, GitHub Desktop |
 
 ## 3. 작업 장소
 
@@ -114,7 +114,7 @@ HANDOVER.md             옛 인수인계 (이 파일이 더 최신)
 - **이클립스 워크스페이스의 `.metadata` 아래(학교 `C:\ws-review\.metadata` 등)는 열지 않는다** (실행 설정에 API 키가 있음).
 - DB 비밀번호는 git에 안 올라가는 `db-local.properties`에만. 이 파일도 열거나 출력하지 않는다.
 - 비밀번호는 BCrypt 해시로만 저장.
-- 리뷰 원문 JSON은 git에 넣지 않는다. 옛 커밋에 원문이 있으니 저장소는 비공개 유지.
+- 리뷰 원문 JSON은 git에 넣지 않는다. (2026-12 공개 전환 때 옛 커밋의 원문 파일과 seed.sql 옛 버전의 리뷰 본문은 기록에서 지웠다.)
 - 사이트 봇 차단을 우회하는 수집기(스텔스, 캡차 우회, IP 바꾸기)는 만들지 않는다.
 - 공용 PC: 끝나면 Tomcat Environment 키 삭제, GitHub Desktop 로그아웃, Claude Code `/logout`.
 
